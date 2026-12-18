@@ -13,7 +13,7 @@ import * as ig from './instagram.js';
 const cfg = YAML.parse(await fs.readFile(path.join(ROOT, 'config.yaml'), 'utf8'));
 const profile = { ad: cfg.profil.ad, unvan: cfg.profil.unvan };
 const renderProfile = { name: cfg.profil.ad, title: cfg.profil.unvan, disclaimer: cfg.profil.uyari };
-const SERIES_NAME = { 'klinik-not': 'Klinik Not', literaturden: 'Literatürden', sorulariniz: 'Sorularınız' };
+const SERIES_NAME = { 'klinik-not': 'Klinik Not', literaturden: 'Literatürden', 'sik-sorulanlar': 'Sık Sorulanlar' };
 const KIND_NAME = { story: 'story', post: 'gönderi' };
 const INTERVAL = { story: cfg.takvim.story_her_kac_gunde, post: cfg.takvim.gonderi_her_kac_gunde };
 const PUBLISH_HOUR = cfg.takvim.yayin_saati;
@@ -58,7 +58,7 @@ function headline(d) {
 
 function draftText(d) {
   const c = d.content;
-  let t = `📝 <b>${tg.escHtml(headline(d))}</b>\nKonu: ${tg.escHtml(d.topic)}\nYayın: ${trDate(d.date)}, ${PUBLISH_HOUR}:00 (onaylarsanız)`;
+  let t = `📝 <b>${tg.escHtml(headline(d))}</b>${d.article ? ' · 📄 makaleden' : ''}\nKonu: ${tg.escHtml(d.topic)}\nYayın: ${trDate(d.date)}, ${PUBLISH_HOUR}:00 (onaylarsanız)`;
   if (d.kind === 'post') t += `\n\n<b>Açıklama metni:</b>\n<blockquote expandable>${tg.escHtml(c.caption)}\n\n${tg.escHtml(c.hashtags.join(' '))}</blockquote>`;
   if (c.source) t += `\n\n⚠️ Kaynak: <i>${tg.escHtml(c.source)}</i> — lütfen doğrulayın.`;
   if (d.overflow?.length) t += `\n\n⚠️ Metin görsele tam sığmamış olabilir: ${tg.escHtml(d.overflow.join(', '))}`;
@@ -66,9 +66,25 @@ function draftText(d) {
   return t;
 }
 
+// Makaleyi (Telegram'daki PDF ya da bağlantı) yapay zekâya verilecek biçimde yükler.
+// Makaleler depoya kaydedilmez; her üretimde kaynağından yeniden alınır.
+async function loadArticle(ref) {
+  if (!ref) return undefined;
+  if (ref.fileId) return { type: 'pdf', base64: (await tg.downloadFile(ref.fileId)).toString('base64') };
+  const res = await fetch(ref.url, { headers: { 'user-agent': 'Mozilla/5.0 (makale-ozet)' }, redirect: 'follow' });
+  const type = res.headers.get('content-type') || '';
+  if (type.includes('pdf')) return { type: 'pdf', base64: Buffer.from(await res.arrayBuffer()).toString('base64') };
+  const html = await res.text();
+  const text = html.replace(/<(script|style|noscript|svg|nav|footer|header)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#?\w+;/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80000);
+  if (!res.ok || text.length < 800) throw new Error('Makale sayfasına erişilemedi ya da sayfada yeterli metin yok. Makalenin PDF dosyasını gönderebilirsiniz.');
+  return { type: 'text', text, url: ref.url };
+}
+
 async function buildAndSend(d, feedback) {
-  const args = { kind: d.kind, series: d.series, topic: d.topic, history: usedTopics().filter((t) => t !== d.topic), feedback, previous: feedback ? d.content : undefined, profile };
+  const args = { kind: d.kind, series: d.series, topic: d.topic, history: usedTopics().filter((t) => t !== d.topic), feedback, previous: feedback ? d.content : undefined, profile, article: await loadArticle(d.article) };
   let content = await generator.generate(args);
+  if (d.article) d.topic = content.label;
   d.topic ??= content.label;
   const dir = path.join(ROOT, 'drafts', d.id);
   const oldFiles = d.images || [];
@@ -90,12 +106,16 @@ async function buildAndSend(d, feedback) {
   console.log(`Taslak hazır: ${d.id} (${d.topic}) -> ${d.images.join(', ')}`);
 }
 
-async function createDraft(kind, { extra = false } = {}) {
+async function createDraft(kind, { extra = false, article } = {}) {
   const sched = state[kind];
-  let series = cfg.seriler[sched.seriesIdx++ % cfg.seriler.length];
-  // Aynı gün story ve gönderi aynı seriden olmasın.
-  if (drafts().some((x) => x.date === today && x.kind !== kind && x.series === series && x.status !== 'cancelled')) {
+  let series;
+  if (article) series = 'literaturden'; // Makaleler Literatürden serisinde, takvim sırasını bozmadan
+  else {
     series = cfg.seriler[sched.seriesIdx++ % cfg.seriler.length];
+    // Aynı gün story ve gönderi aynı seriden olmasın.
+    if (drafts().some((x) => x.date === today && x.kind !== kind && x.series === series && x.status !== 'cancelled')) {
+      series = cfg.seriler[sched.seriesIdx++ % cfg.seriler.length];
+    }
   }
   // Aynı türde bekleyen eski taslak varsa süresi dolar (yalnızca takvimli üretimde).
   if (!extra) {
@@ -107,8 +127,8 @@ async function createDraft(kind, { extra = false } = {}) {
   }
   let id = `${today}-${kind}`;
   for (let i = 2; state.drafts[id]; i++) id = `${today}-${kind}-${i}`;
-  const { topic, requested } = pickTopic(series);
-  const d = { id, kind, series, date: today, topic, requested, status: 'new', createdAt: new Date().toISOString() };
+  const { topic, requested } = article ? { topic: null, requested: false } : pickTopic(series);
+  const d = { id, kind, series, date: today, topic, requested, article, status: 'new', createdAt: new Date().toISOString() };
   d.number = seriesNumber(series, id);
   state.drafts[id] = d;
   try {
@@ -127,6 +147,8 @@ const HELP = `Komutlar:
 /konu <konu> — sıradaki içeriğin konusunu belirler
 /story — hemen ek bir story taslağı hazırlar
 /gonderi — hemen ek bir gönderi taslağı hazırlar
+
+📄 Makale paylaşmak için PDF dosyasını gönderin ya da bağlantısını yapıştırın (PubMed bağlantıları en iyi sonucu verir). Varsayılan olarak gönderi hazırlanır; story isterseniz mesaja "story" yazın.
 
 Taslaktaki düğmelerle onaylayabilir, yeniden ürettirebilir veya iptal edebilirsiniz. Düzeltme için taslak mesajını yanıtlayın.`;
 
@@ -156,7 +178,19 @@ async function handleCallback(q) {
 }
 
 async function handleMessage(m) {
-  const text = (m.text || '').trim();
+  const text = (m.text || m.caption || '').trim();
+  // Makale: PDF dosyası ya da bağlantı. Mesajda "story" geçerse story, yoksa gönderi hazırlanır.
+  const kindFor = () => (/story/i.test(text) ? 'story' : 'post');
+  if (m.document) {
+    if (m.document.mime_type !== 'application/pdf') return tg.send('Yalnızca PDF makale dosyaları kabul ediliyor.');
+    await tg.send(`📄 Makale alındı, ${KIND_NAME[kindFor()]} taslağı hazırlanıyor…`);
+    return createDraft(kindFor(), { extra: true, article: { fileId: m.document.file_id, name: m.document.file_name } });
+  }
+  const url = text.match(/https?:\/\/\S+/)?.[0];
+  if (url && !m.reply_to_message) {
+    await tg.send(`🔗 Bağlantı alındı, ${KIND_NAME[kindFor()]} taslağı hazırlanıyor…`);
+    return createDraft(kindFor(), { extra: true, article: { url } });
+  }
   const replyTo = m.reply_to_message?.message_id;
   const target = replyTo && drafts().find((d) => d.tgMessageId === replyTo && d.status === 'pending');
   if (target) {

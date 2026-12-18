@@ -3,7 +3,7 @@
 Doç. Dr. Çağrı Büyükkasap'ın Instagram hesabı için:
 
 - **2 günde bir story**, **3 günde bir kaydırmalı gönderi** taslağı hazırlar.
-- Seriler sırayla döner: **Klinik Not**, **Literatürden**, **Sorularınız**.
+- Seriler sırayla döner: **Klinik Not**, **Literatürden**, **Sık Sorulanlar**.
 - Her taslağı **Telegram**'dan onaya gönderir. Onaylanmayan içerik yayınlanmaz.
 - Onaylananları **20:00**'de Instagram'da yayınlar.
 

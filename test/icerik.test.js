@@ -12,7 +12,7 @@ const profile = { name: 'Doç. Dr. Çağrı Büyükkasap', title: 'Genel Cerrahi
 const out = await fs.mkdtemp(path.join(os.tmpdir(), 'ig-'));
 
 for (const kind of ['story', 'post']) {
-  for (const series of ['klinik-not', 'literaturden', 'sorulariniz']) {
+  for (const series of ['klinik-not', 'literaturden', 'sik-sorulanlar']) {
     test(`${kind} / ${series}`, async () => {
       const content = JSON.parse(await fs.readFile(`test/fixtures/${kind}-${series}.json`, 'utf8'));
       assert.deepEqual(validate(specFor(kind, series), content), []);

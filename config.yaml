@@ -14,8 +14,8 @@ takvim:
   # Onaylanan içerikler bu saatte (Türkiye saati) ya da sonrasında yayınlanır.
   yayin_saati: 20
 
-# Seriler sırayla döner: Klinik Not → Literatürden → Sorularınız → ...
-seriler: [klinik-not, literaturden, sorulariniz]
+# Seriler sırayla döner: Klinik Not → Literatürden → Sık Sorulanlar → ...
+seriler: [klinik-not, literaturden, sik-sorulanlar]
 
 # Konu havuzu. Her seri için sıradaki kullanılmamış konu seçilir.
 # Havuz biterse yapay zekâ yeni konu önerir.
@@ -42,7 +42,7 @@ konular:
     - Ameliyat sonrası erken mobilizasyonun önemi
     - Ameliyat öncesi sigarayı bırakmanın komplikasyonlara etkisi
     - Laparoskopik ve açık cerrahi karşılaştırması
-  sorulariniz:
+  sik-sorulanlar:
     - Kasık fıtığı kendiliğinden geçer mi?
     - Safra kesesi alınınca sindirim bozulur mu?
     - Ameliyattan sonra ne zaman banyo yapabilirim?

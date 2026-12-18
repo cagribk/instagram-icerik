@@ -15,7 +15,9 @@ Kurulum 5 adımdan oluşur. Her adımı bitirince bir sonrakine geçin.
 
 1. Instagram'da **Profil → ☰ → Hesap türü ve araçlar** yolunu izleyin.
 2. **Profesyonel hesaba geç** seçeneğine dokunun. Kategori olarak "Doktor" seçebilirsiniz, hesap türü **İşletme** veya **İçerik Üreticisi** olabilir.
-3. Bir **Facebook sayfası** oluşturun ya da var olan sayfanızı bağlayın. Bunu Instagram'da **Profili düzenle → Sayfa** bölümünden yapabilirsiniz.
+3. Instagram profesyonel hesaba geçerken Facebook'tan söz etmez; bu adımı ayrıca yapmak gerekir. Otomatik paylaşım izni Meta'nın Facebook üzerinden işleyen sisteminden alındığı için hesabın bir **Facebook sayfasına** bağlı olması şart:
+   - Facebook'ta **Sayfalar → Yeni Sayfa Oluştur** yolunu izleyin. Sayfa adı olarak adınızı, kategori olarak "Doktor" seçebilirsiniz. Sayfayı kullanmanız gerekmez, yalnızca bağlantı için var olacak.
+   - Sayfanın **Ayarlar → Bağlı hesaplar → Instagram** bölümünden Instagram hesabınızı bağlayın. Menü adları sürüme göre biraz farklı olabilir.
 
 ## Adım 2: Telegram botunu oluşturun
 
@@ -71,6 +73,10 @@ Telegram'dan bota `/story` yazın. Sistemin bir sonraki çalışmasında bir sto
 | `/story` | Takvimi beklemeden ek bir story taslağı hazırlar |
 | `/gonderi` | Takvimi beklemeden ek bir gönderi taslağı hazırlar |
 | *Taslağı yanıtlamak* | Notunuza göre taslağı düzeltir (ör. "daha sade yaz") |
+| *PDF dosyası göndermek* | Makaleden **Literatürden** gönderisi hazırlar (dosya açıklamasına "story" yazarsanız story hazırlar) |
+| *Bağlantı yapıştırmak* | Makale bağlantısından aynı şekilde taslak hazırlar (PubMed bağlantıları en iyi sonucu verir; erişilemeyen sayfalar için PDF gönderin) |
+
+Makaleler depoya kaydedilmez; yalnızca taslak hazırlamak için okunur.
 
 ## Ayarları değiştirmek
 

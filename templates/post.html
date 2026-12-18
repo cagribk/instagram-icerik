@@ -49,26 +49,26 @@ li b{font-weight:800} li i{font-style:normal;color:var(--accent);font-weight:700
 .t-literaturden .box{color:#12302a;font-weight:600}
 .t-literaturden .src{font-size:24px;color:rgba(241,234,216,.6);margin-top:20px;line-height:1.4}
 
-/* ---------- Sorularınız ---------- */
-.t-sorulariniz{--bg:#fbfaf7;--ink:#1d1d1f;--accent:#e4572e;--muted:#4a4a4e;--serif:Fraunces,serif;--hw:800;--radius:28px}
-.t-sorulariniz .frame{position:absolute;right:-30px;top:40px;font-family:Fraunces,serif;font-weight:800;font-size:640px;line-height:.8;color:#e4572e;opacity:.1}
-.t-sorulariniz .frame:after{content:"?"}
-.t-sorulariniz .top{letter-spacing:.06em;text-transform:none;font-size:30px;font-weight:800}
-.t-sorulariniz .top .ln{display:none}
-.t-sorulariniz .top .pg{margin-left:auto;color:#8e8e93}
-.t-sorulariniz h1{font-weight:300;letter-spacing:-.025em}
-.t-sorulariniz h1 i{font-style:normal;font-weight:800;color:var(--ink)}
-.t-sorulariniz .kicker,.t-sorulariniz .swipe{font-family:Manrope;font-style:normal;font-weight:700}
-.t-sorulariniz .lead{font-family:Manrope;font-size:38px}
-.t-sorulariniz .box{background:#fdebe5;color:#1d1d1f}
-.t-sorulariniz .name{font-family:Manrope;font-weight:800;font-size:36px}
-.t-sorulariniz h2 i,.t-sorulariniz .big i{font-style:normal}
+/* ---------- Sık Sorulanlar ---------- */
+.t-sik-sorulanlar{--bg:#fbfaf7;--ink:#1d1d1f;--accent:#e4572e;--muted:#4a4a4e;--serif:Fraunces,serif;--hw:800;--radius:28px}
+.t-sik-sorulanlar .frame{position:absolute;right:-30px;top:40px;font-family:Fraunces,serif;font-weight:800;font-size:640px;line-height:.8;color:#e4572e;opacity:.1}
+.t-sik-sorulanlar .frame:after{content:"?"}
+.t-sik-sorulanlar .top{letter-spacing:.06em;text-transform:none;font-size:30px;font-weight:800}
+.t-sik-sorulanlar .top .ln{display:none}
+.t-sik-sorulanlar .top .pg{margin-left:auto;color:#8e8e93}
+.t-sik-sorulanlar h1{font-weight:300;letter-spacing:-.025em}
+.t-sik-sorulanlar h1 i{font-style:normal;font-weight:800;color:var(--ink)}
+.t-sik-sorulanlar .kicker,.t-sik-sorulanlar .swipe{font-family:Manrope;font-style:normal;font-weight:700}
+.t-sik-sorulanlar .lead{font-family:Manrope;font-size:38px}
+.t-sik-sorulanlar .box{background:#fdebe5;color:#1d1d1f}
+.t-sik-sorulanlar .name{font-family:Manrope;font-weight:800;font-size:36px}
+.t-sik-sorulanlar h2 i,.t-sik-sorulanlar .big i{font-style:normal}
 </style></head><body>
 <div id="root"></div>
 <script>
 window.render = (d) => {
   const c = d.content, n = c.slides.length + 2, t = 't-' + d.series;
-  const label = { 'klinik-not': 'Klinik Not', 'literaturden': 'Literatürden', 'sorulariniz': 'Sorularınız' }[d.series];
+  const label = { 'klinik-not': 'Klinik Not', 'literaturden': 'Literatürden', 'sik-sorulanlar': 'Sık Sorulanlar' }[d.series];
   const top = (i) => `<div class="top"><span class="lbl">${label}</span><span class="ln"></span><span class="pg">${i}/${n}</span></div>`;
   const foot = (extra = '') => `<div class="foot"><div class="name">${esc(d.profile.name)}<small>${esc(d.profile.title)}</small></div>${extra}</div>`;
   const kicker = d.series === 'klinik-not' ? `No. ${String(d.number).padStart(2, '0')} — ${esc(c.label)}` : esc(c.label);

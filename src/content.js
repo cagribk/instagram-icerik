@@ -42,7 +42,7 @@ const SPECS = {
     warn: str(110, 'Kişiselleştirme uyarısı / sınırlılık.'),
     source: str(90, 'Kaynak: yalnızca var olduğundan emin olduğunuz kılavuz/kurum adı ve yılı. Emin değilseniz boş bırakın.'),
   },
-  'story:sorulariniz': {
+  'story:sik-sorulanlar': {
     label: str(20, 'Konu etiketi, ör. "Fıtık"'),
     title_light: str(30, 'Sorunun ilk kısmı (ince yazılır), ör. "Kasık fıtığı"'),
     title_bold: str(40, 'Sorunun devamı (kalın yazılır), ör. "kendiliğinden geçer mi?"'),
@@ -99,7 +99,7 @@ export function validate(spec, value, path = '') {
 const SERIES_DESC = {
   'klinik-not': 'KLİNİK NOT: Hastalara yönelik bilgilendirme. Bir hastalık/durum hakkında ne bilmeleri, ne zaman hekime başvurmaları gerektiği.',
   literaturden: 'LİTERATÜRDEN: Güncel kılavuzlar ve bilimsel bulgular, halkın anlayacağı dilde. Akademik kimliği yansıtır; sayılar ve kaynak yalnızca kesin biliniyorsa.',
-  sorulariniz: 'SORULARINIZ: Hastaların sık sorduğu bir soruya net, samimi cevap.',
+  'sik-sorulanlar': 'SIK SORULANLAR: Hastaların sık sorduğu bir soruya net, samimi cevap.',
 };
 
 function systemPrompt(profile) {
@@ -117,10 +117,19 @@ Kurallar:
 - Alanlardaki karakter sınırlarına uyun; metin görsele sığmak zorunda.`;
 }
 
-function userPrompt({ kind, series, topic, history, feedback, previous, errors }) {
+const ARTICLE_RULES = `Bu içerik, hekimin paylaştığı makaleye dayanacak (makale ektedir).
+- Makalenin asıl sorusunu, çalışma türünü (ör. randomize kontrollü çalışma, meta-analiz, kohort) ve ana bulgusunu doğru aktarın.
+- Sayıları yalnızca makalede yazdığı gibi kullanın; yuvarlarsanız anlamı değişmesin.
+- Bulguyu abartmayın, tek çalışmadan kesin genelleme yapmayın; önemli bir sınırlılığı belirtin.
+- "source" alanına makalenin kendisinden aldığınız bilgiyle "İlk yazar ve ark., Dergi kısaltması, Yıl" yazın.
+- Konu etiketini (label) makalenin konusuna göre belirleyin.`;
+
+function userPrompt({ kind, series, topic, history, feedback, previous, errors, article }) {
   let s = `Hazırlanacak içerik: ${kind === 'post' ? 'Instagram kaydırmalı gönderi (kapak + 2 içerik karesi + özet karesi)' : 'Instagram story (tek görsel)'}\n`;
   s += `Seri: ${SERIES_DESC[series]}\n`;
-  s += topic ? `Konu: ${topic}\n` : `Konu: Genel cerrahi alanından, aşağıdaki geçmiş konulardan farklı, hastalar için faydalı bir konu seçin.\n`;
+  if (article) s += `\n${ARTICLE_RULES}\n`;
+  else s += topic ? `Konu: ${topic}\n` : `Konu: Genel cerrahi alanından, aşağıdaki geçmiş konulardan farklı, hastalar için faydalı bir konu seçin.\n`;
+  if (article?.type === 'text') s += `\nMakale (${article.url}) sayfasının metni:\n<makale>\n${article.text}\n</makale>\n`;
   if (history?.length) s += `\nDaha önce işlenen konular (tekrar etmeyin, aynı açıdan ele almayın):\n- ${history.slice(-30).join('\n- ')}\n`;
   if (previous) s += `\nÖnceki taslak:\n${JSON.stringify(previous, null, 2)}\n`;
   if (feedback) s += `\nHekimin düzeltme isteği (mutlaka uygulayın): ${feedback}\n`;
@@ -130,7 +139,7 @@ function userPrompt({ kind, series, topic, history, feedback, previous, errors }
 
 const client = () => new Anthropic();
 
-export async function generate({ kind, series, topic, history, feedback, previous, profile }) {
+export async function generate({ kind, series, topic, history, feedback, previous, profile, article }) {
   const spec = specFor(kind, series);
   let errors = [];
   for (let attempt = 1; attempt <= 3; attempt++) {
@@ -142,7 +151,10 @@ export async function generate({ kind, series, topic, history, feedback, previou
       thinking: { type: 'adaptive' },
       output_config: { effort: 'high', format: { type: 'json_schema', schema: spec.schema } },
       system: systemPrompt(profile),
-      messages: [{ role: 'user', content: userPrompt({ kind, series, topic, history, feedback, previous, errors }) }],
+      messages: [{ role: 'user', content: [
+        ...(article?.type === 'pdf' ? [{ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: article.base64 } }] : []),
+        { type: 'text', text: userPrompt({ kind, series, topic, history, feedback, previous, errors, article }) },
+      ] }],
     });
     if (response.stop_reason === 'refusal') throw new Error('Yapay zekâ bu konuda içerik üretmeyi reddetti: ' + (response.stop_details?.explanation || 'neden belirtilmedi'));
     if (response.stop_reason === 'max_tokens') { errors = ['Yanıt yarıda kesildi, daha kısa yazın.']; continue; }

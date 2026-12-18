@@ -52,3 +52,11 @@ export const keyboard = (id) => ({
 export const getUpdates = (offset) => call('getUpdates', { offset, timeout: 0, allowed_updates: ['message', 'callback_query'] });
 export const answerCallback = (id, text) => call('answerCallbackQuery', { callback_query_id: id, text }).catch(() => {});
 export const editText = (messageId, text) => call('editMessageText', { chat_id: CHAT_ID, message_id: messageId, text, parse_mode: 'HTML', disable_web_page_preview: true }).catch((e) => console.warn(e.message));
+
+// Telegram'a gönderilen dosyayı indirir (en fazla 20 MB).
+export async function downloadFile(fileId) {
+  const { file_path } = await call('getFile', { file_id: fileId });
+  const res = await fetch(`${process.env.TELEGRAM_API_BASE || 'https://api.telegram.org'}/file/bot${TOKEN}/${file_path}`);
+  if (!res.ok) throw new Error('Dosya Telegram\'dan indirilemedi');
+  return Buffer.from(await res.arrayBuffer());
+}
