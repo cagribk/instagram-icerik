@@ -272,8 +272,13 @@ async function publishDue() {
   const due = drafts().filter((d) => d.status === 'approved' && d.date <= today).sort((a, b) => a.date.localeCompare(b.date));
   for (const d of due) {
     if (!ig.enabled()) {
-      d.status = 'not-published';
-      await tg.send(`ℹ️ ${tg.escHtml(headline(d))} onaylandı ama Instagram bağlantısı henüz kurulmadığı için yayınlanmadı.`);
+      // Instagram bağlantısı yokken: paylaşıma hazır paket gönderilir, elle paylaşılır.
+      d.status = 'manual';
+      await tg.sendPhotos(d.images.map((f) => path.join(ROOT, f)));
+      let t = `📲 <b>Paylaşma zamanı</b> — ${tg.escHtml(headline(d))}\nGörselleri kaydedip Instagram'da ${d.kind === 'story' ? 'story olarak' : 'tek gönderide (sırasıyla)'} paylaşın.`;
+      if (d.kind === 'post') t += `\n\nAçıklama (dokunup kopyalayın):\n<code>${tg.escHtml(`${d.content.caption}\n\n${d.content.hashtags.join(' ')}`)}</code>`;
+      await tg.send(t);
+      await save(state);
       continue;
     }
     try {
