@@ -256,6 +256,17 @@ function imageUrl(rel) {
   return `https://raw.githubusercontent.com/${repo}/${branch}/${rel.split(path.sep).join('/')}`;
 }
 
+// Instagram anahtarı 60 günde dolar; haftada bir kendiliğinden yenilenir.
+async function maintainInstagram() {
+  if (!ig.enabled()) return;
+  try {
+    const days = await ig.maintainToken();
+    if (days < 10) await tg.send(`⚠️ Instagram anahtarının süresi ${days} gün içinde doluyor ve yenilenemedi. Meta panelinden yeni anahtar üretip GitHub'da IG_ACCESS_TOKEN'ı güncelleyin.`);
+  } catch (e) {
+    console.warn(e.message); // Yeni üretilmiş anahtar ilk 24 saatte yenilenemez; sorun değil.
+  }
+}
+
 async function publishDue() {
   if (hour < PUBLISH_HOUR) return;
   const due = drafts().filter((d) => d.status === 'approved' && d.date <= today).sort((a, b) => a.date.localeCompare(b.date));
@@ -309,6 +320,7 @@ try {
         await save(state);
       }
     }
+    await maintainInstagram();
     await publishDue();
     await cleanup();
   }

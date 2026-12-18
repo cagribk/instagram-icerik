@@ -1,21 +1,31 @@
-name: Instagram kurulumu (tek seferlik)
+name: Instagram bağlantı testi
 
 on:
   workflow_dispatch: {}
 
+permissions:
+  contents: write
+
 jobs:
-  kurulum:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Süresiz anahtarı al ve Telegram'a gönder
+      - name: Bağlantıyı dene, sonucu Telegram'a gönder
         run: node src/kurulum-instagram.js
         env:
-          META_APP_ID: ${{ secrets.META_APP_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
-          META_SHORT_TOKEN: ${{ secrets.META_SHORT_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Yenilenen anahtarı (şifreli) kaydet
+        if: always()
+        run: |
+          git config user.name "instagram-bot"
+          git config user.email "instagram-bot@users.noreply.github.com"
+          git add -A data
+          git diff --cached --quiet || git commit -m "Instagram anahtarı yenilendi (şifreli)"
+          git pull --rebase --quiet && git push

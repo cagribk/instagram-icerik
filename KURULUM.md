@@ -11,13 +11,11 @@ Kurulum 5 adımdan oluşur. Her adımı bitirince bir sonrakine geçin.
 
 ---
 
-## Adım 1: Instagram'ı profesyonel hesaba çevirin
+## Adım 1: Instagram'ı İşletme hesabı yapın
 
-1. Instagram'da **Profil → ☰ → Hesap türü ve araçlar** yolunu izleyin.
-2. **Profesyonel hesaba geç** seçeneğine dokunun. Kategori olarak "Doktor" seçebilirsiniz, hesap türü **İşletme** veya **İçerik Üreticisi** olabilir.
-3. Instagram profesyonel hesaba geçerken Facebook'tan söz etmez; bu adımı ayrıca yapmak gerekir. Otomatik paylaşım izni Meta'nın Facebook üzerinden işleyen sisteminden alındığı için hesabın bir **Facebook sayfasına** bağlı olması şart:
-   - Facebook'ta **Sayfalar → Yeni Sayfa Oluştur** yolunu izleyin. Sayfa adı olarak adınızı, kategori olarak "Doktor" seçebilirsiniz. Sayfayı kullanmanız gerekmez, yalnızca bağlantı için var olacak.
-   - Sayfanın **Ayarlar → Bağlı hesaplar → Instagram** bölümünden Instagram hesabınızı bağlayın. Menü adları sürüme göre biraz farklı olabilir.
+Instagram'da **Profil → ☰ → Hesap türü ve araçlar** yolunu izleyin ve hesabı **İşletme** hesabına çevirin. Kategori olarak "Doktor" seçebilirsiniz.
+
+Hesap **İçerik Üreticisi** türündeyse **İşletme hesabına geç** seçeneğini kullanın. Story'leri otomatik paylaşabilen tek hesap türü İşletme hesabı. Facebook sayfası **gerekmez**.
 
 ## Adım 2: Telegram botunu oluşturun
 
@@ -44,19 +42,29 @@ Bu noktadan sonra taslaklar Telegram'a gelmeye başlar. Instagram bağlantısı 
 
 ## Adım 4: Instagram bağlantısı (Meta geliştirici uygulaması)
 
-1. **developers.facebook.com** adresine Facebook hesabınızla girin ve **My Apps → Create App** yolunu izleyin.
-2. Kullanım amacı olarak **"Other" → "Business"** seçin, ya da sizden istenirse Instagram ile içerik yayınlama senaryosunu seçin.
-3. Uygulama ayarlarında **App settings → Basic** sayfasından **App ID** ve **App Secret** değerlerini alın.
-4. **Tools → Graph API Explorer** sayfasını açın:
-   - Sağ tarafta uygulamanızı seçin.
-   - *Permissions* bölümüne şunları ekleyin: `instagram_basic`, `instagram_content_publish`, `pages_show_list`, `pages_read_engagement`, `business_management`
-   - **Generate Access Token** düğmesine basın ve çıkan pencerede sayfanızı ve Instagram hesabınızı seçip onaylayın.
-   - Oluşan anahtarı kopyalayın. Bu anahtar kısa süreli, yaklaşık 1 saat geçerli.
-5. GitHub'da şu gizli değişkenleri ekleyin: `META_APP_ID`, `META_APP_SECRET`, `META_SHORT_TOKEN`
-6. **Actions → Instagram kurulumu (tek seferlik) → Run workflow** yolunu izleyin. Telegram'a **IG_USER_ID** ve **IG_ACCESS_TOKEN** bilgileri gelir. Bu anahtar süresizdir.
-7. Bu ikisini GitHub'da gizli değişken olarak ekleyin, ardından **Telegram mesajını silin**. İsterseniz `META_SHORT_TOKEN` değişkenini de silebilirsiniz.
+Meta'nın geliştirici sitesine girmek için bir Facebook hesabı gerekiyor. Bu hesabı başka hiçbir şey için kullanmanız gerekmez.
 
-Uygulama "geliştirme modunda" kalabilir. Sadece kendi hesabınıza paylaşım yapacağınız için Meta'nın inceleme sürecine gerek yok.
+1. **facebook.com** adresinde bir hesap açın. Profilinizi gizli tutabilirsiniz.
+2. **developers.facebook.com** adresine bu hesapla girin, **Get Started** ile geliştirici kaydını tamamlayın. Telefon veya e-posta doğrulaması istenebilir.
+3. **My Apps → Create App** yolunu izleyin:
+   - Uygulama adı olarak örneğin `instagram-icerik` yazın.
+   - Kullanım amacı (use case) olarak **"Manage messaging & content on Instagram"** seçeneğini seçin. Adı biraz farklı olabilir; Instagram içerik yönetimi geçen seçenek doğru olan.
+   - İşletme portföyü (business portfolio) sorulursa **"I don't want to connect a business portfolio yet"** seçeneğini seçin.
+4. Uygulama panelinde **Instagram → API setup with Instagram login** bölümüne girin.
+5. **Generate access tokens** kısmında **Add account** ile Instagram hesabınızla giriş yapın ve izin verin. Ardından hesabın yanındaki **Generate token** düğmesine basın ve çıkan **anahtarı kopyalayın**.
+6. **App settings → Basic** sayfasında **App secret** satırındaki **Show** düğmesine basın ve bu değeri kopyalayın.
+7. GitHub'da iki gizli değişken ekleyin:
+
+| Ad | Değer |
+|---|---|
+| `IG_ACCESS_TOKEN` | 5. adımda kopyaladığınız anahtar |
+| `META_APP_SECRET` | 6. adımdaki App secret |
+
+8. **Actions → Instagram bağlantı testi → Run workflow** yolunu izleyin. Telegram'a **"✅ Instagram bağlandı: @hesabınız"** mesajı gelmeli.
+
+Instagram anahtarı 60 gün geçerli. Sistem onu haftada bir kendiliğinden yeniler ve şifreli olarak saklar. Yenileme bir sebeple başarısız olursa süre dolmadan size Telegram'dan haber verir.
+
+Uygulama "geliştirme modunda" kalabilir. Yalnızca kendi hesabınıza paylaşım yapacağınız için Meta'nın inceleme sürecine gerek yok.
 
 ## Adım 5: Deneme
 

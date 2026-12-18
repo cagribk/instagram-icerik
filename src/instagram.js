@@ -1,21 +1,87 @@
-// Instagram Graph API (Facebook Login yolu) ile story ve kaydırmalı gönderi yayını.
-// Gerekli: IG_USER_ID (Instagram işletme hesabı kimliği), IG_ACCESS_TOKEN (süresiz Sayfa erişim anahtarı).
-const VERSION = process.env.GRAPH_API_VERSION || 'v23.0';
-const BASE = `${process.env.GRAPH_API_BASE || 'https://graph.facebook.com'}/${VERSION}`;
-const USER = process.env.IG_USER_ID;
-const TOKEN = process.env.IG_ACCESS_TOKEN;
-export const enabled = () => Boolean(USER && TOKEN);
+// Instagram API (Instagram ile giriş yöntemi — Facebook sayfası gerekmez).
+// Gerekli gizli değişkenler:
+//   IG_ACCESS_TOKEN  : Meta geliştirici panelinde üretilen uzun süreli anahtar (60 gün geçerli)
+//   META_APP_SECRET  : Uygulamanın gizli anahtarı — yenilenen anahtarı şifreli saklamak için kullanılır
+// Anahtar 60 günde bir dolduğu için sistem onu kendiliğinden yeniler ve
+// data/ig-token.enc dosyasında ŞİFRELİ saklar (depo herkese açık olsa da okunamaz).
+import crypto from 'node:crypto';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { ROOT } from './state.js';
 
+const VERSION = process.env.GRAPH_API_VERSION || 'v23.0';
+const BASE = `${process.env.GRAPH_API_BASE || 'https://graph.instagram.com'}/${VERSION}`;
+const ROOT_BASE = process.env.GRAPH_API_BASE || 'https://graph.instagram.com';
+const ENV_TOKEN = process.env.IG_ACCESS_TOKEN;
+const SECRET = process.env.META_APP_SECRET;
+const TOKEN_FILE = path.join(ROOT, 'data', 'ig-token.enc');
+
+export const enabled = () => Boolean(ENV_TOKEN && SECRET);
+
+// ---- Şifreli anahtar deposu ----
+const key = () => crypto.createHash('sha256').update('ig-token:' + SECRET).digest();
+const hash = (s) => crypto.createHash('sha256').update(s).digest('hex').slice(0, 16);
+
+function encrypt(obj) {
+  const iv = crypto.randomBytes(12);
+  const c = crypto.createCipheriv('aes-256-gcm', key(), iv);
+  const data = Buffer.concat([c.update(JSON.stringify(obj), 'utf8'), c.final()]);
+  return Buffer.concat([iv, c.getAuthTag(), data]).toString('base64');
+}
+function decrypt(b64) {
+  const buf = Buffer.from(b64, 'base64');
+  const d = crypto.createDecipheriv('aes-256-gcm', key(), buf.subarray(0, 12));
+  d.setAuthTag(buf.subarray(12, 28));
+  return JSON.parse(Buffer.concat([d.update(buf.subarray(28)), d.final()]).toString('utf8'));
+}
+
+async function readStored() {
+  try { return decrypt((await fs.readFile(TOKEN_FILE, 'utf8')).trim()); } catch { return null; }
+}
+
+let cached;
+async function token() {
+  if (cached) return cached;
+  const stored = await readStored();
+  // GitHub'daki anahtar değiştirildiyse (yeniden üretildiyse) yenisi geçerlidir.
+  cached = stored && stored.source === hash(ENV_TOKEN) ? stored.token : ENV_TOKEN;
+  return cached;
+}
+
+// Anahtarı yeniler (en az 24 saatlik olmalı). Kalan gün sayısını döndürür.
+export async function maintainToken({ force = false } = {}) {
+  const stored = await readStored();
+  const current = await token();
+  const fresh = stored && stored.source === hash(ENV_TOKEN);
+  const refreshedAt = fresh ? new Date(stored.refreshedAt) : null;
+  const ageDays = refreshedAt ? (Date.now() - refreshedAt) / 86400000 : Infinity;
+  if (!force && ageDays < 7) return Math.round((new Date(stored.expiresAt) - Date.now()) / 86400000);
+  const url = `${ROOT_BASE}/refresh_access_token?${new URLSearchParams({ grant_type: 'ig_refresh_token', access_token: current })}`;
+  const json = await (await fetch(url)).json();
+  if (json.error) throw new Error(`Instagram anahtarı yenilenemedi: ${json.error.message}`);
+  const now = new Date();
+  const record = { token: json.access_token, source: hash(ENV_TOKEN), refreshedAt: now.toISOString(), expiresAt: new Date(now.getTime() + json.expires_in * 1000).toISOString() };
+  await fs.mkdir(path.dirname(TOKEN_FILE), { recursive: true });
+  await fs.writeFile(TOKEN_FILE, encrypt(record) + '\n');
+  cached = record.token;
+  return Math.round(json.expires_in / 86400);
+}
+
+// ---- API ----
 async function api(method, pathname, params = {}) {
-  const url = new URL(`${BASE}/${pathname}`);
-  const body = new URLSearchParams({ ...params, access_token: TOKEN });
+  const body = new URLSearchParams({ ...params, access_token: await token() });
   const res = method === 'GET'
-    ? await fetch(`${url}?${body}`)
-    : await fetch(url, { method: 'POST', body });
+    ? await fetch(`${BASE}/${pathname}?${body}`)
+    : await fetch(`${BASE}/${pathname}`, { method: 'POST', body });
   const json = await res.json();
   if (json.error) throw new Error(`Instagram hatası: ${json.error.message} (kod ${json.error.code})`);
   return json;
 }
+
+export const me = () => api('GET', 'me', { fields: 'user_id,username,account_type' });
+
+let userId;
+async function uid() { return (userId ??= (await me()).user_id); }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -31,22 +97,22 @@ async function waitReady(id) {
 
 async function publish(creationId) {
   await waitReady(creationId);
-  const { id } = await api('POST', `${USER}/media_publish`, { creation_id: creationId });
+  const { id } = await api('POST', `${await uid()}/media_publish`, { creation_id: creationId });
   return id;
 }
 
 export async function publishStory(imageUrl) {
-  const { id } = await api('POST', `${USER}/media`, { image_url: imageUrl, media_type: 'STORIES' });
+  const { id } = await api('POST', `${await uid()}/media`, { image_url: imageUrl, media_type: 'STORIES' });
   return publish(id);
 }
 
 export async function publishCarousel(imageUrls, caption) {
   const children = [];
   for (const url of imageUrls) {
-    const { id } = await api('POST', `${USER}/media`, { image_url: url, is_carousel_item: 'true' });
+    const { id } = await api('POST', `${await uid()}/media`, { image_url: url, is_carousel_item: 'true' });
     children.push(id);
   }
   for (const c of children) await waitReady(c);
-  const { id } = await api('POST', `${USER}/media`, { media_type: 'CAROUSEL', children: children.join(','), caption });
+  const { id } = await api('POST', `${await uid()}/media`, { media_type: 'CAROUSEL', children: children.join(','), caption });
   return publish(id);
 }
