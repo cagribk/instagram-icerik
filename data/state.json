@@ -1,13 +1,111 @@
 {
   "tgOffset": 862035688,
   "story": {
-    "next": "2026-12-18",
-    "seriesIdx": 0
-  },
-  "post": {
-    "next": "2026-12-18",
+    "next": "2026-12-20",
     "seriesIdx": 1
   },
+  "post": {
+    "next": "2026-12-21",
+    "seriesIdx": 2
+  },
   "topicQueue": [],
-  "drafts": {}
+  "drafts": {
+    "2026-12-18-story": {
+      "id": "2026-12-18-story",
+      "kind": "story",
+      "series": "klinik-not",
+      "date": "2026-12-18",
+      "topic": "Safra kesesi taşı ve ne zaman ameliyat gerektiği",
+      "requested": false,
+      "status": "pending",
+      "createdAt": "2026-12-18T19:29:40.747Z",
+      "number": 1,
+      "version": 1,
+      "content": {
+        "label": "Safra kesesi taşı",
+        "title": "Safra kesesi taşı olan herkes *ameliyat* mı olmalı?",
+        "lead": "Hayır; karar, taşın belirti verip vermediğine ve muayene bulgularına göre verilir.",
+        "items": [
+          "**Belirti vermeyen taşlar** çoğu zaman ameliyat gerektirmez; genellikle izlem yeterlidir.",
+          "Tekrarlayan sağ üst karın ağrısı (safra koliği) varsa genellikle **kapalı (laparoskopik) ameliyat** önerilir.",
+          "**Ateş, sarılık veya saatlerce geçmeyen şiddetli ağrı** varsa vakit kaybetmeden acil servise başvurun."
+        ]
+      },
+      "overflow": [],
+      "images": [
+        "drafts/2026-12-18-story/v1-1.jpg"
+      ],
+      "photoIds": [
+        7
+      ],
+      "tgMessageId": 8
+    },
+    "2026-12-18-post": {
+      "id": "2026-12-18-post",
+      "kind": "post",
+      "series": "literaturden",
+      "date": "2026-12-18",
+      "topic": "Ameliyat öncesi açlık süreleri (güncel anestezi kılavuzları)",
+      "requested": false,
+      "status": "pending",
+      "createdAt": "2026-12-18T19:30:05.515Z",
+      "number": 1,
+      "version": 1,
+      "content": {
+        "label": "LİTERATÜRDEN",
+        "cover_title": "Ameliyat öncesi *açlık* kaç saat?",
+        "cover_lead": "“Gece yarısından sonra hiçbir şey yok” kuralı artık genel geçer değil.",
+        "slides": [
+          {
+            "heading": "Ne zaman *ne kadar*?",
+            "style": "numbered",
+            "points": [
+              "**Berrak sıvı:** 2 saat öncesine kadar",
+              "**Anne sütü:** 4 saat önce kesilir",
+              "**Hafif yemek, süt, mama:** 6 saat önce",
+              "**Yağlı yemek, et:** 8 saat veya daha önce"
+            ],
+            "box": "Berrak sıvı: su, posasız meyve suyu, sütsüz çay/kahve."
+          },
+          {
+            "heading": "Uzun açlık *neden* önerilmiyor?",
+            "style": "check",
+            "points": [
+              "Amaç: **aspirasyonu** (mide içeriğinin akciğere kaçması) önlemek",
+              "Uzun açlık **susuzluk ve halsizlik** yapabilir",
+              "**Diyabet, reflü, gebelik, acil ameliyat** süreleri değiştirebilir"
+            ],
+            "box": "Ekibinizin talimatı her zaman önceliklidir."
+          }
+        ],
+        "summary": "Hedef uzun değil, *güvenli* açlık.",
+        "cta": "**Kaydedin**; ameliyat olacak yakınınızla **paylaşın**.",
+        "source": "ASA, 2017; ASA, 2023",
+        "caption": "“Gece yarısından sonra hiçbir şey yok” kuralını çoğumuz biliriz. Güncel anestezi kılavuzları sağlıklı bireylerde daha kısa süreler öneriyor. 🩺\n\nAmaç, mide içeriğinin akciğere kaçmasını (aspirasyon) önlemek. Gereğinden uzun açlık ise susuzluk ve halsizlik yapabilir.\n\nDiyabet, reflü, gebelik, acil ameliyat ve bazı ilaçlar bu süreleri değiştirebilir. Kullandığınız tüm ilaçları ekibinize söyleyin. 💧\n\nℹ️ Genel bilgilendirme amaçlıdır. Size özel talimatı ameliyat ve anestezi ekibiniz verir.",
+        "hashtags": [
+          "#ameliyatöncesi",
+          "#açlıksüresi",
+          "#anestezi",
+          "#genelcerrahi",
+          "#hastabilgilendirme",
+          "#literatürden",
+          "#sağlıklıbilgi"
+        ]
+      },
+      "overflow": [],
+      "images": [
+        "drafts/2026-12-18-post/v1-1.jpg",
+        "drafts/2026-12-18-post/v1-2.jpg",
+        "drafts/2026-12-18-post/v1-3.jpg",
+        "drafts/2026-12-18-post/v1-4.jpg"
+      ],
+      "photoIds": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "tgMessageId": 13
+    }
+  }
 }
