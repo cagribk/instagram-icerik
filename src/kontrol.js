@@ -23,6 +23,8 @@ if (token) {
       body: JSON.stringify({ offset: state.tgOffset || 0, limit: 1, timeout: 0 }),
     });
     const json = await res.json();
+    if (!json.ok) console.log(`Telegram hatası: ${json.description} (TELEGRAM_BOT_TOKEN doğru mu?)`);
+    else console.log(json.result.length ? 'Telegram: yeni mesaj var.' : 'Telegram: yeni mesaj yok.');
     if (json.result?.length) reasons.push('Telegram mesajı');
   } catch { reasons.push('Telegram kontrol edilemedi'); }
 }
