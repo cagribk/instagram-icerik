@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; }
+  body {
+    font-family: "Inter", sans-serif;
+    --bg1: #0d2236; --bg2: #123a57; --ink: #ffffff; --muted: rgba(255,255,255,.72);
+    --accent: #4fd1c5; --card: rgba(255,255,255,.07); --line: rgba(255,255,255,.14);
+    background: radial-gradient(1200px 900px at 85% 0%, var(--bg2), var(--bg1) 70%);
+    color: var(--ink);
+    overflow: hidden;
+    position: relative;
+  }
+  body.light {
+    --bg1: #f6f3ee; --bg2: #ffffff; --ink: #132a3e; --muted: #4f6273;
+    --accent: #0f8f86; --card: #ffffff; --line: #e3ddd3;
+  }
+  /* Instagram üst/alt arayüz alanları için güvenli boşluk */
+  .wrap { position: absolute; inset: 210px 84px 250px 84px; display: flex; flex-direction: column; }
+
+  .deco { position: absolute; border-radius: 50%; border: 2px solid var(--line); }
+  .d1 { width: 760px; height: 760px; right: -330px; top: -260px; }
+  .d2 { width: 520px; height: 520px; right: -210px; top: -140px; border-color: var(--accent); opacity: .35; }
+
+  .tag {
+    align-self: flex-start; font-size: 30px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent); padding: 14px 26px; border: 2px solid var(--accent); border-radius: 100px;
+  }
+  h1 { font-family: "Inter Display", "Inter", sans-serif; font-size: 96px; line-height: 1.04; font-weight: 700; letter-spacing: -.02em; margin-top: 48px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lead { font-size: 38px; line-height: 1.4; color: var(--muted); margin-top: 32px; }
+
+  .list { margin-top: 56px; display: flex; flex-direction: column; gap: 24px; }
+  .item { display: flex; gap: 30px; align-items: flex-start; background: var(--card); border: 2px solid var(--line); border-radius: 32px; padding: 32px 36px; }
+  body.light .item { box-shadow: 0 10px 30px rgba(19,42,62,.06); }
+  .num { flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--accent); color: var(--bg1); font-weight: 700; font-size: 32px; display: grid; place-items: center; }
+  body.light .num { color: #fff; }
+  .item p { font-size: 34px; line-height: 1.38; }
+  .item b { font-weight: 700; }
+
+  .foot { margin-top: auto; display: flex; align-items: center; gap: 28px; padding-top: 40px; border-top: 2px solid var(--line); }
+  .avatar { flex: none; width: 104px; height: 104px; border-radius: 50%; background: var(--accent); color: var(--bg1); display: grid; place-items: center; font-weight: 700; font-size: 38px; }
+  body.light .avatar { color: #fff; }
+  .who .name { font-size: 38px; font-weight: 700; }
+  .who .role { font-size: 30px; color: var(--muted); margin-top: 6px; }
+  .note { position: absolute; left: 84px; right: 84px; bottom: 150px; font-size: 24px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body class="dark">
+  <div class="deco d1"></div><div class="deco d2"></div>
+  <div class="wrap">
+    <div class="tag">Hasta Bilgilendirme</div>
+    <h1>Safra kesesi taşı:<br>her taş <em>ameliyat</em><br>gerektirir mi?</h1>
+    <p class="lead">Kısa cevap: Hayır. Karar, taşın belirti verip vermediğine göre verilir.</p>
+
+    <div class="list">
+      <div class="item"><div class="num">1</div><p><b>Belirti vermeyen taşlar</b> çoğu zaman yalnızca takip edilir.</p></div>
+      <div class="item"><div class="num">2</div><p><b>Ağrı</b> (özellikle yağlı yemek sonrası sağ üst karında, sırta vuran), <b>kese iltihabı, pankreatit</b> veya <b>sarılık</b> varsa ameliyat önerilir.</p></div>
+      <div class="item"><div class="num">3</div><p>Ameliyat genellikle <b>kapalı (laparoskopik)</b> yöntemle yapılır; çoğu hasta kısa sürede günlük hayatına döner.</p></div>
+    </div>
+
+    <div class="foot">
+      <div class="avatar">AS</div>
+      <div class="who">
+        <div class="name">Doç. Dr. Ad Soyad</div>
+        <div class="role">Genel Cerrahi · @kullaniciadi</div>
+      </div>
+    </div>
+  </div>
+  <div class="note">Bu paylaşım bilgilendirme amaçlıdır; tanı ve tedavi için hekiminize başvurunuz.</div>
+</body>
+</html>

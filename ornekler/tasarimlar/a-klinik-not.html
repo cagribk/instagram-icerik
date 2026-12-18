@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px}
+body{background:#f4ece1;color:#3a1520;font-family:Manrope,sans-serif;position:relative;overflow:hidden}
+.frame{position:absolute;inset:48px;border:3px solid #7a1f33;border-radius:8px}
+.frame:after{content:"";position:absolute;inset:14px;border:1px solid rgba(122,31,51,.35);border-radius:4px}
+.wrap{position:absolute;inset:220px 120px 250px 120px;display:flex;flex-direction:column}
+.series{display:flex;align-items:center;gap:22px;font-size:28px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#7a1f33}
+.series:after{content:"";flex:1;height:2px;background:#7a1f33;opacity:.4}
+.no{font-family:Fraunces,serif;font-style:italic;font-weight:500;font-size:34px;color:#7a1f33;margin-top:26px;opacity:.8}
+h1{font-family:Fraunces,serif;font-weight:600;font-size:104px;line-height:1.02;letter-spacing:-.015em;margin-top:30px}
+h1 i{font-weight:500;color:#7a1f33}
+.lead{font-family:Fraunces,serif;font-size:42px;line-height:1.38;margin-top:44px;color:#5a2a35}
+ol{list-style:none;margin-top:60px;display:flex;flex-direction:column;gap:42px}
+li{display:grid;grid-template-columns:84px 1fr;font-size:35px;line-height:1.42}
+li span{font-family:Fraunces,serif;font-size:56px;font-weight:600;color:#7a1f33;line-height:1}
+li b{font-weight:700}
+.sig{margin-top:auto;display:flex;align-items:center;gap:30px}
+.mono{width:112px;height:112px;border-radius:50%;border:3px solid #7a1f33;display:grid;place-items:center;font-family:Fraunces,serif;font-size:44px;font-weight:600;color:#7a1f33}
+.name{font-family:Fraunces,serif;font-size:44px;font-weight:600}
+.role{font-size:28px;letter-spacing:.12em;text-transform:uppercase;color:#7a1f33;margin-top:8px;font-weight:500}
+.note{position:absolute;left:120px;right:120px;bottom:150px;font-size:23px;color:#7d5a62;text-align:center}
+</style></head><body>
+<div class="frame"></div>
+<div class="wrap">
+  <div class="series">Klinik Not</div>
+  <div class="no">No. 01 — Safra kesesi</div>
+  <h1>Her safra taşı <i>ameliyat</i> gerektirir mi?</h1>
+  <p class="lead">Kısa cevap: Hayır. Belirleyici olan, taşın şikâyete yol açıp açmadığıdır.</p>
+  <ol>
+    <li><span>1</span><div><b>Belirti vermeyen taşlar</b> çoğu zaman yalnızca takip edilir.</div></li>
+    <li><span>2</span><div><b>Ağrı</b> (özellikle yağlı yemek sonrası, sağ üst karında, sırta vuran), <b>kese iltihabı, pankreatit</b> veya <b>sarılık</b> varsa ameliyat önerilir.</div></li>
+    <li><span>3</span><div>Ameliyat genellikle <b>kapalı (laparoskopik)</b> yöntemle yapılır.</div></li>
+  </ol>
+  <div class="sig"><div style="border-left:4px solid #7a1f33;padding-left:28px"><div class="name">Doç. Dr. Çağrı Büyükkasap</div><div class="role">Genel Cerrahi Uzmanı</div></div></div>
+</div>
+<div class="note">Bilgilendirme amaçlıdır; tanı ve tedavi için hekiminize başvurunuz.</div>
+</body></html>

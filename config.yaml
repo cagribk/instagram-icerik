@@ -1,0 +1,52 @@
+# ─────────────────────────────────────────────────────────────
+#  Instagram otomatik içerik ayarları
+#  Bu dosyayı GitHub üzerinden düzenleyebilirsiniz.
+# ─────────────────────────────────────────────────────────────
+
+profil:
+  ad: "Doç. Dr. Çağrı Büyükkasap"
+  unvan: "Genel Cerrahi Uzmanı"
+  uyari: "Bilgilendirme amaçlıdır; tanı ve tedavi için hekiminize başvurunuz."
+
+takvim:
+  story_her_kac_gunde: 2
+  gonderi_her_kac_gunde: 3
+  # Onaylanan içerikler bu saatte (Türkiye saati) ya da sonrasında yayınlanır.
+  yayin_saati: 20
+
+# Seriler sırayla döner: Klinik Not → Literatürden → Sorularınız → ...
+seriler: [klinik-not, literaturden, sorulariniz]
+
+# Konu havuzu. Her seri için sıradaki kullanılmamış konu seçilir.
+# Havuz biterse yapay zekâ yeni konu önerir.
+# Telegram'dan "/konu Pilonidal sinüs" yazarak da sıraya konu ekleyebilirsiniz.
+konular:
+  klinik-not:
+    - Safra kesesi taşı ve ne zaman ameliyat gerektiği
+    - Apandisit belirtileri
+    - Kasık fıtığında ameliyat zamanlaması
+    - Göbek fıtığı
+    - Hemoroid tedavi seçenekleri
+    - Anal fissür
+    - Pilonidal sinüs
+    - Tiroid nodülleri ve ameliyat kararı
+    - Meme kitlesi fark edildiğinde yapılması gerekenler
+    - Kolon kanseri taraması ve kolonoskopi
+    - Median arkuat ligament sendromu (MALS)
+    - Obezite cerrahisine kimler uygundur
+  literaturden:
+    - Ameliyat öncesi açlık süreleri (güncel anestezi kılavuzları)
+    - Ameliyat sonrası hızlandırılmış iyileşme (ERAS) protokolleri
+    - Komplike olmayan apandisitte antibiyotik tedavisi
+    - Kasık fıtığı onarımında yöntem seçimi
+    - Ameliyat sonrası erken mobilizasyonun önemi
+    - Ameliyat öncesi sigarayı bırakmanın komplikasyonlara etkisi
+    - Laparoskopik ve açık cerrahi karşılaştırması
+  sorulariniz:
+    - Kasık fıtığı kendiliğinden geçer mi?
+    - Safra kesesi alınınca sindirim bozulur mu?
+    - Ameliyattan sonra ne zaman banyo yapabilirim?
+    - Ameliyat sonrası ne zaman araba kullanabilirim?
+    - Laparoskopik ameliyat iz bırakır mı?
+    - Hemoroid kendiliğinden geçer mi?
+    - Ameliyattan sonra ne zaman spora başlayabilirim?

@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;font-family:Manrope,sans-serif;color:#3a1520}
+.s{width:1080px;height:1350px;background:#f4ece1;position:relative;overflow:hidden;margin-bottom:20px}
+.frame{position:absolute;inset:40px;border:3px solid #7a1f33;border-radius:8px}
+.frame:after{content:"";position:absolute;inset:12px;border:1px solid rgba(122,31,51,.35);border-radius:4px}
+.in{position:absolute;inset:120px 110px 110px 110px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:22px;font-size:26px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#7a1f33}
+.top .ln{flex:1;height:2px;background:#7a1f33;opacity:.4}
+.top .pg{letter-spacing:.08em;font-weight:500;opacity:.8}
+.no{font-family:Fraunces,serif;font-style:italic;font-weight:500;font-size:34px;color:#7a1f33;margin-top:24px;opacity:.85}
+h1{font-family:Fraunces,serif;font-weight:600;font-size:112px;line-height:1.0;letter-spacing:-.015em;margin-top:40px}
+h1 i{font-weight:500;color:#7a1f33}
+h2{font-family:Fraunces,serif;font-weight:600;font-size:88px;line-height:1.05;letter-spacing:-.01em;margin-top:40px}
+h2 i{font-weight:500;color:#7a1f33}
+p.t{font-size:40px;line-height:1.45;margin-top:30px}
+b{font-weight:700}
+.swipe{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end}
+.name{font-family:Fraunces,serif;font-size:38px;font-weight:600;border-left:4px solid #7a1f33;padding-left:24px}
+.name small{display:block;font-family:Manrope;font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:#7a1f33;font-weight:500;margin-top:6px}
+.arrow{font-family:Fraunces,serif;font-style:italic;font-size:36px;color:#7a1f33}
+ul{list-style:none;margin-top:60px;display:flex;flex-direction:column;gap:46px}
+ul li{display:grid;grid-template-columns:80px 1fr;font-size:44px;line-height:1.38;align-items:start}
+ul li span{font-family:Fraunces,serif;font-size:52px;font-weight:600;color:#7a1f33;line-height:.9}
+.x li span{font-family:Manrope;font-size:46px;font-weight:700}
+.box{margin-top:auto;font-weight:500;background:#7a1f33;color:#f4ece1;padding:34px 38px;font-size:33px;line-height:1.42;border-radius:6px}
+.diagram{display:flex;gap:50px;align-items:center;margin-top:70px}
+.diagram svg{flex:none}
+.steps{display:flex;flex-direction:column;gap:44px;font-size:38px;line-height:1.4}
+.steps .k{font-family:Fraunces,serif;font-style:italic;color:#7a1f33;font-size:30px;display:block}
+.big{font-family:Fraunces,serif;font-weight:600;font-size:100px;line-height:1.08;margin-top:50px}
+.big i{font-weight:500;color:#7a1f33}
+.cta{margin-top:56px;font-size:40px;line-height:1.45}
+.note{font-size:22px;color:#7d5a62;margin-top:26px}
+</style></head><body>
+
+<!-- 1: Kapak -->
+<section class="s"><div class="frame"></div><div class="in">
+  <div class="top">Klinik Not<span class="ln"></span><span class="pg">1/6</span></div>
+  <div class="no">No. 02 — Apandisit</div>
+  <h1>Karın ağrısı ne zaman <i>apandisit</i> olabilir?</h1>
+  <p class="t" style="font-family:Fraunces,serif;font-size:42px;color:#5a2a35;margin-top:44px">Erken fark etmek, basit bir ameliyatla karmaşık bir tablo arasındaki farkı belirleyebilir.</p>
+  <div class="swipe"><div class="name">Doç. Dr. Çağrı Büyükkasap<small>Genel Cerrahi Uzmanı</small></div><div class="arrow">kaydırın →</div></div>
+</div></section>
+
+<!-- 2: Ağrının yolculuğu -->
+<section class="s"><div class="frame"></div><div class="in">
+  <div class="top">Klinik Not<span class="ln"></span><span class="pg">2/6</span></div>
+  <h2>Ağrının <i>yer değiştirmesi</i> tipiktir</h2>
+  <div class="diagram">
+    <svg width="380" height="520" viewBox="0 0 380 520">
+      <path d="M70 20 C40 120 30 200 40 300 C50 420 110 500 190 500 C270 500 330 420 340 300 C350 200 340 120 310 20" fill="none" stroke="#7a1f33" stroke-width="4" stroke-linecap="round"/>
+      <line x1="190" y1="60" x2="190" y2="470" stroke="#7a1f33" stroke-opacity=".25" stroke-width="2" stroke-dasharray="8 10"/>
+      <line x1="50" y1="260" x2="330" y2="260" stroke="#7a1f33" stroke-opacity=".25" stroke-width="2" stroke-dasharray="8 10"/>
+      <circle cx="190" cy="260" r="11" fill="#3a1520"/>
+      <circle cx="190" cy="260" r="34" fill="#7a1f33" fill-opacity=".18"/>
+      <path d="M166 290 Q135 330 142 368" fill="none" stroke="#7a1f33" stroke-width="5" stroke-linecap="round"/>
+      <path d="M156 356 L142 376 L128 354" fill="none" stroke="#7a1f33" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="140" cy="390" r="0"/>
+      <circle cx="140" cy="395" r="38" fill="#7a1f33" fill-opacity=".85"/>
+      <text x="190" y="225" text-anchor="middle" font-family="Manrope" font-size="24" fill="#3a1520">göbek</text>
+      <text x="175" y="452" text-anchor="middle" font-family="Manrope" font-size="24" font-weight="700" fill="#7a1f33">sağ alt karın</text>
+    </svg>
+    <div class="steps">
+      <div><span class="k">Başlangıçta</span>Göbek çevresinde ya da mide bölgesinde belirsiz bir ağrı</div>
+      <div><span class="k">Saatler içinde</span><b>Sağ alt karına</b> yerleşen, giderek artan ağrı</div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:auto">Şekil karşıdan bakıştır: kişinin sağ tarafı görselin solundadır. Her hastada bu klasik seyir görülmeyebilir.</p>
+</div></section>
+
+<!-- 3: Eşlik eden belirtiler -->
+<section class="s"><div class="frame"></div><div class="in">
+  <div class="top">Klinik Not<span class="ln"></span><span class="pg">3/6</span></div>
+  <h2>Ağrıya sıklıkla <i>eşlik edenler</i></h2>
+  <ul>
+    <li><span>1</span><div><b>İştahsızlık</b> — en sık ve en erken bulgulardan biridir</div></li>
+    <li><span>2</span><div><b>Bulantı</b>, bazen kusma</div></li>
+    <li><span>3</span><div><b>Hafif ateş</b></div></li>
+    <li><span>4</span><div><b>Yürürken, öksürürken</b> veya araç sarsıldığında artan ağrı</div></li>
+  </ul>
+  <div class="box">Bu belirtiler başka hastalıklarda da görülebilir. Tanıyı muayene ve tetkikler koyar.</div>
+</div></section>
+
+<!-- 4: Yapmayın -->
+<section class="s"><div class="frame"></div><div class="in">
+  <div class="top">Klinik Not<span class="ln"></span><span class="pg">4/6</span></div>
+  <h2>Şüphe varsa <i>bunları yapmayın</i></h2>
+  <ul class="x">
+    <li><span>✕</span><div>Ağrı kesiciyle ağrıyı bastırıp <b>beklemek</b></div></li>
+    <li><span>✕</span><div><b>Müshil</b> veya lavman kullanmak</div></li>
+    <li><span>✕</span><div>Karına <b>sıcak</b> uygulamak</div></li>
+  </ul>
+  <div class="box">Bunlar tanıyı geciktirebilir; gecikme apandisin delinmesine ve iyileşmenin uzamasına yol açabilir.</div>
+</div></section>
+
+<!-- 5: Tedavi -->
+<section class="s"><div class="frame"></div><div class="in">
+  <div class="top">Klinik Not<span class="ln"></span><span class="pg">5/6</span></div>
+  <h2>Tedavi <i>nasıl</i> yapılır?</h2>
+  <p class="t" style="margin-top:44px">Tanı; muayene, kan tahlili ve gerektiğinde ultrason veya tomografi ile konur.</p>
+  <ul>
+    <li><span>1</span><div>Standart tedavi <b>ameliyattır</b>; çoğunlukla <b>kapalı (laparoskopik)</b> yöntemle yapılır.</div></li>
+    <li><span>2</span><div>Seçilmiş, komplike olmayan bazı hastalarda <b>antibiyotik tedavisi</b> de bir seçenek olabilir.</div></li>
+  </ul>
+  <p class="note" style="margin-top:auto">Hangi yolun uygun olduğuna muayene ve tetkiklere göre hekiminiz karar verir.</p>
+</div></section>
+
+<!-- 6: Özet -->
+<section class="s"><div class="frame"></div><div class="in">
+  <div class="top">Klinik Not<span class="ln"></span><span class="pg">6/6</span></div>
+  <div class="big">Sağ alt karında artan ağrı + iştahsızlık = <i>vakit kaybetmeden</i> hekime.</div>
+  <p class="cta">Bu notu <b>kaydedin</b>; ihtiyacı olabilecek biriyle <b>paylaşın</b>.</p>
+  <div class="swipe"><div class="name">Doç. Dr. Çağrı Büyükkasap<small>Genel Cerrahi Uzmanı</small></div></div>
+  <p class="note">Bilgilendirme amaçlıdır; tanı ve tedavi için hekiminize başvurunuz.</p>
+</div></section>
+</body></html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="lib.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{margin:0}
+/* ---------- Ortak iskelet (1080x1350) ---------- */
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Manrope,sans-serif}
+.content{position:absolute;inset:120px 110px 110px 110px;display:flex;flex-direction:column;overflow:hidden}
+.top{display:flex;align-items:center;gap:22px;font-size:26px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+.top .ln{flex:1;height:2px;background:var(--accent);opacity:.4}
+.top .pg{letter-spacing:.08em;font-weight:500;opacity:.8}
+.kicker{font-family:var(--serif);font-style:italic;font-size:34px;color:var(--accent);margin-top:24px;opacity:.9}
+h1{font-family:var(--serif);font-weight:var(--hw);font-size:104px;line-height:1.02;letter-spacing:-.015em;margin-top:36px}
+h1 i,h2 i,.big i{color:var(--accent)}
+h2{font-family:var(--serif);font-weight:var(--hw);font-size:84px;line-height:1.05;letter-spacing:-.01em;margin-top:40px}
+.lead{font-family:var(--serif);font-size:42px;line-height:1.38;margin-top:44px;color:var(--muted)}
+ul{list-style:none;margin-top:56px;display:flex;flex-direction:column;gap:44px}
+ul li{display:grid;grid-template-columns:80px 1fr;font-size:42px;line-height:1.38;align-items:start}
+ul li .m{font-family:var(--serif);font-size:54px;font-weight:600;color:var(--accent);line-height:.95}
+ul.dont li .m,ul.check li .m{font-family:Manrope;font-size:46px;font-weight:800}
+li b{font-weight:800} li i{font-style:normal;color:var(--accent);font-weight:700}
+.box{margin-top:auto;background:var(--accent);color:var(--bg);padding:34px 38px;font-size:33px;line-height:1.42;border-radius:var(--radius);font-weight:500}
+.box:empty{display:none}
+.big{font-family:var(--serif);font-weight:var(--hw);font-size:96px;line-height:1.08;margin-top:50px}
+.cta{margin-top:56px;font-size:40px;line-height:1.45}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;padding-top:30px}
+.name{font-family:var(--serif);font-size:40px;font-weight:600;border-left:4px solid var(--accent);padding-left:24px}
+.name small{display:block;font-family:Manrope;font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-top:6px}
+.swipe{font-family:var(--serif);font-style:italic;font-size:36px;color:var(--accent)}
+.note{font-size:22px;color:var(--muted);margin-top:24px;opacity:.85}
+
+/* ---------- Klinik Not ---------- */
+.t-klinik-not{--bg:#f4ece1;--ink:#3a1520;--accent:#7a1f33;--muted:#5a2a35;--serif:Fraunces,serif;--hw:600;--radius:6px}
+.t-klinik-not .frame{position:absolute;inset:40px;border:3px solid #7a1f33;border-radius:8px}
+.t-klinik-not .frame:after{content:"";position:absolute;inset:12px;border:1px solid rgba(122,31,51,.35);border-radius:4px}
+.t-klinik-not h1 i,.t-klinik-not h2 i,.t-klinik-not .big i{font-weight:500}
+
+/* ---------- Literatürden ---------- */
+.t-literaturden{--bg:#12302a;--ink:#f1ead8;--accent:#c9a961;--muted:rgba(241,234,216,.8);--serif:"DM Serif Display",serif;--hw:400;--radius:0}
+.t-literaturden .frame{position:absolute;inset:0;background-image:linear-gradient(rgba(201,169,97,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(201,169,97,.08) 1px,transparent 1px);background-size:60px 60px}
+.t-literaturden .frame:after{content:"";position:absolute;left:64px;top:110px;bottom:110px;width:4px;background:repeating-linear-gradient(#c9a961 0 26px,transparent 26px 46px)}
+.t-literaturden .content{left:130px}
+.t-literaturden .top{color:#12302a}
+.t-literaturden .top .lbl{background:#c9a961;padding:10px 20px;font-weight:800}
+.t-literaturden .top .ln{background:#c9a961}
+.t-literaturden .top .pg{color:#c9a961}
+.t-literaturden .lead{font-family:Manrope;font-size:38px}
+.t-literaturden .box{color:#12302a;font-weight:600}
+.t-literaturden .src{font-size:24px;color:rgba(241,234,216,.6);margin-top:20px;line-height:1.4}
+
+/* ---------- Sorularınız ---------- */
+.t-sorulariniz{--bg:#fbfaf7;--ink:#1d1d1f;--accent:#e4572e;--muted:#4a4a4e;--serif:Fraunces,serif;--hw:800;--radius:28px}
+.t-sorulariniz .frame{position:absolute;right:-30px;top:40px;font-family:Fraunces,serif;font-weight:800;font-size:640px;line-height:.8;color:#e4572e;opacity:.1}
+.t-sorulariniz .frame:after{content:"?"}
+.t-sorulariniz .top{letter-spacing:.06em;text-transform:none;font-size:30px;font-weight:800}
+.t-sorulariniz .top .ln{display:none}
+.t-sorulariniz .top .pg{margin-left:auto;color:#8e8e93}
+.t-sorulariniz h1{font-weight:300;letter-spacing:-.025em}
+.t-sorulariniz h1 i{font-style:normal;font-weight:800;color:var(--ink)}
+.t-sorulariniz .kicker,.t-sorulariniz .swipe{font-family:Manrope;font-style:normal;font-weight:700}
+.t-sorulariniz .lead{font-family:Manrope;font-size:38px}
+.t-sorulariniz .box{background:#fdebe5;color:#1d1d1f}
+.t-sorulariniz .name{font-family:Manrope;font-weight:800;font-size:36px}
+.t-sorulariniz h2 i,.t-sorulariniz .big i{font-style:normal}
+</style></head><body>
+<div id="root"></div>
+<script>
+window.render = (d) => {
+  const c = d.content, n = c.slides.length + 2, t = 't-' + d.series;
+  const label = { 'klinik-not': 'Klinik Not', 'literaturden': 'Literatürden', 'sorulariniz': 'Sorularınız' }[d.series];
+  const top = (i) => `<div class="top"><span class="lbl">${label}</span><span class="ln"></span><span class="pg">${i}/${n}</span></div>`;
+  const foot = (extra = '') => `<div class="foot"><div class="name">${esc(d.profile.name)}<small>${esc(d.profile.title)}</small></div>${extra}</div>`;
+  const kicker = d.series === 'klinik-not' ? `No. ${String(d.number).padStart(2, '0')} — ${esc(c.label)}` : esc(c.label);
+  const marks = { numbered: (i) => i + 1, dont: () => '✕', check: () => '✓' };
+  const slides = [];
+  slides.push(`${top(1)}<div class="kicker">${kicker}</div><h1>${fmt(c.cover_title)}</h1><p class="lead">${fmt(c.cover_lead)}</p>${foot('<div class="swipe">kaydırın →</div>')}`);
+  c.slides.forEach((s, k) => {
+    const m = marks[s.style] || marks.numbered;
+    slides.push(`${top(k + 2)}<h2>${fmt(s.heading)}</h2><ul class="${esc(s.style)}">${s.points.map((p, i) => `<li><span class="m">${m(i)}</span><div>${fmt(p)}</div></li>`).join('')}</ul><div class="box">${fmt(s.box || '')}</div>`);
+  });
+  const src = d.series === 'literaturden' && c.source ? `<p class="src">Kaynak: ${esc(c.source)}</p>` : '';
+  slides.push(`${top(n)}<div class="big">${fmt(c.summary)}</div><p class="cta">${fmt(c.cta)}</p>${src}${foot()}<p class="note">${esc(d.profile.disclaimer)}</p>`);
+  document.getElementById('root').innerHTML = slides.map((s) => `<section class="slide ${t}"><div class="frame"></div><div class="content">${s}</div></section>`).join('');
+};
+</script></body></html>

@@ -1,0 +1,269 @@
+// Ana akış — GitHub Actions her çalıştığında:
+// 1) Telegram'daki onay / düzeltme / komutları işler
+// 2) Zamanı gelen story veya gönderi için taslak üretip onaya gönderir
+// 3) Yayın saati geldiyse onaylanmış içerikleri Instagram'da yayınlar
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import YAML from 'yaml';
+import { ROOT, load, save, nowTR, addDays } from './state.js';
+import { render } from './render.js';
+import * as tg from './telegram.js';
+import * as ig from './instagram.js';
+
+const cfg = YAML.parse(await fs.readFile(path.join(ROOT, 'config.yaml'), 'utf8'));
+const profile = { ad: cfg.profil.ad, unvan: cfg.profil.unvan };
+const renderProfile = { name: cfg.profil.ad, title: cfg.profil.unvan, disclaimer: cfg.profil.uyari };
+const SERIES_NAME = { 'klinik-not': 'Klinik Not', literaturden: 'Literatürden', sorulariniz: 'Sorularınız' };
+const KIND_NAME = { story: 'story', post: 'gönderi' };
+const INTERVAL = { story: cfg.takvim.story_her_kac_gunde, post: cfg.takvim.gonderi_her_kac_gunde };
+const PUBLISH_HOUR = cfg.takvim.yayin_saati;
+
+const { today, hour } = nowTR(process.env.FAKE_NOW ? new Date(process.env.FAKE_NOW) : new Date());
+
+// İçerik üretici: test için MOCK_CONTENT=1 ile örnek dosyalar kullanılır.
+const generator = process.env.MOCK_CONTENT
+  ? { generate: async ({ kind, series }) => JSON.parse(await fs.readFile(path.join(ROOT, 'test', 'fixtures', `${kind === 'post' ? 'post' : 'story'}-${series}.json`), 'utf8')), shorten: null }
+  : await import('./content.js');
+
+const state = await load();
+state.tgOffset ??= 0;
+state.story ??= { next: today, seriesIdx: 0 };
+state.post ??= { next: today, seriesIdx: 1 }; // Gönderi farklı seriden başlar
+state.topicQueue ??= [];
+state.drafts ??= {};
+
+const drafts = () => Object.values(state.drafts);
+const trDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+
+// ───────────────────────── Taslak üretimi ─────────────────────────
+
+function usedTopics() {
+  return drafts().filter((d) => !['cancelled', 'expired'].includes(d.status)).map((d) => d.topic).filter(Boolean);
+}
+
+function pickTopic(series) {
+  if (state.topicQueue.length) return { topic: state.topicQueue.shift(), requested: true };
+  const used = new Set(usedTopics());
+  return { topic: (cfg.konular?.[series] || []).find((t) => !used.has(t)) || null, requested: false };
+}
+
+function seriesNumber(series, exceptId) {
+  return 1 + drafts().filter((d) => d.series === series && d.id !== exceptId && ['pending', 'approved', 'published'].includes(d.status)).length;
+}
+
+function headline(d) {
+  const no = d.series === 'klinik-not' ? ` No. ${String(d.number).padStart(2, '0')}` : '';
+  return `${SERIES_NAME[d.series]}${no} · ${KIND_NAME[d.kind]}`;
+}
+
+function draftText(d) {
+  const c = d.content;
+  let t = `📝 <b>${tg.escHtml(headline(d))}</b>\nKonu: ${tg.escHtml(d.topic)}\nYayın: ${trDate(d.date)}, ${PUBLISH_HOUR}:00 (onaylarsanız)`;
+  if (d.kind === 'post') t += `\n\n<b>Açıklama metni:</b>\n<blockquote expandable>${tg.escHtml(c.caption)}\n\n${tg.escHtml(c.hashtags.join(' '))}</blockquote>`;
+  if (c.source) t += `\n\n⚠️ Kaynak: <i>${tg.escHtml(c.source)}</i> — lütfen doğrulayın.`;
+  if (d.overflow?.length) t += `\n\n⚠️ Metin görsele tam sığmamış olabilir: ${tg.escHtml(d.overflow.join(', '))}`;
+  t += `\n\n✏️ Düzeltme için bu mesajı <b>yanıtlayıp</b> notunuzu yazın (ör. "3. maddeyi daha sade yaz").`;
+  return t;
+}
+
+async function buildAndSend(d, feedback) {
+  const args = { kind: d.kind, series: d.series, topic: d.topic, history: usedTopics().filter((t) => t !== d.topic), feedback, previous: feedback ? d.content : undefined, profile };
+  let content = await generator.generate(args);
+  d.topic ??= content.label;
+  const dir = path.join(ROOT, 'drafts', d.id);
+  const oldFiles = d.images || [];
+  d.version = (d.version || 0) + 1;
+  let out = await render({ kind: d.kind, series: d.series, number: d.number, content, profile: renderProfile }, dir, `v${d.version}`);
+  if (out.overflow.length && generator.shorten) {
+    content = await generator.shorten({ ...args, previous: content }, out.overflow);
+    out = await render({ kind: d.kind, series: d.series, number: d.number, content, profile: renderProfile }, dir, `v${d.version}`);
+  }
+  for (const f of oldFiles) await fs.rm(path.join(ROOT, f), { force: true });
+  d.content = content;
+  d.overflow = out.overflow;
+  d.images = out.files.map((f) => path.relative(ROOT, f));
+  d.status = 'pending';
+  if (d.tgMessageId) await tg.editText(d.tgMessageId, `🔄 Bu taslak yenilendi; yeni sürüm aşağıda.`);
+  if (tg.enabled()) await tg.sendPhotos(out.files);
+  const msg = await tg.send(draftText(d), { reply_markup: tg.keyboard(d.id) });
+  d.tgMessageId = msg.message_id;
+  console.log(`Taslak hazır: ${d.id} (${d.topic}) -> ${d.images.join(', ')}`);
+}
+
+async function createDraft(kind, { extra = false } = {}) {
+  const sched = state[kind];
+  let series = cfg.seriler[sched.seriesIdx++ % cfg.seriler.length];
+  // Aynı gün story ve gönderi aynı seriden olmasın.
+  if (drafts().some((x) => x.date === today && x.kind !== kind && x.series === series && x.status !== 'cancelled')) {
+    series = cfg.seriler[sched.seriesIdx++ % cfg.seriler.length];
+  }
+  // Aynı türde bekleyen eski taslak varsa süresi dolar (yalnızca takvimli üretimde).
+  if (!extra) {
+    for (const old of drafts().filter((x) => x.kind === kind && x.status === 'pending')) {
+      old.status = 'expired';
+      if (old.requested) state.topicQueue.unshift(old.topic); // İstediğiniz konu kaybolmasın.
+      await tg.editText(old.tgMessageId, `⌛ ${tg.escHtml(headline(old))} — ${tg.escHtml(old.topic)}\nSüresi doldu, yerine yeni taslak hazırlandı.`);
+    }
+  }
+  let id = `${today}-${kind}`;
+  for (let i = 2; state.drafts[id]; i++) id = `${today}-${kind}-${i}`;
+  const { topic, requested } = pickTopic(series);
+  const d = { id, kind, series, date: today, topic, requested, status: 'new', createdAt: new Date().toISOString() };
+  d.number = seriesNumber(series, id);
+  state.drafts[id] = d;
+  try {
+    await buildAndSend(d);
+  } catch (e) {
+    d.status = 'failed';
+    d.error = e.message;
+    throw e;
+  }
+}
+
+// ───────────────────────── Telegram güncellemeleri ─────────────────────────
+
+const HELP = `Komutlar:
+/durum — bekleyen ve onaylı içerikler
+/konu <konu> — sıradaki içeriğin konusunu belirler
+/story — hemen ek bir story taslağı hazırlar
+/gonderi — hemen ek bir gönderi taslağı hazırlar
+
+Taslaktaki düğmelerle onaylayabilir, yeniden ürettirebilir veya iptal edebilirsiniz. Düzeltme için taslak mesajını yanıtlayın.`;
+
+function statusText() {
+  const list = (st) => drafts().filter((d) => d.status === st).map((d) => `• ${headline(d)} — ${d.topic} (${trDate(d.date)})`).join('\n') || '—';
+  return `<b>Onay bekleyen</b>\n${tg.escHtml(list('pending'))}\n\n<b>Onaylı, yayın sırasında</b>\n${tg.escHtml(list('approved'))}\n\n<b>Sıradaki</b>\nStory: ${trDate(state.story.next)} · Gönderi: ${trDate(state.post.next)}\nKonu sırası: ${tg.escHtml(state.topicQueue.join(', ') || '—')}`;
+}
+
+async function handleCallback(q) {
+  const [action, id] = (q.data || '').split(':');
+  const d = state.drafts[id];
+  if (!d || d.status !== 'pending') return tg.answerCallback(q.id, 'Bu taslak artık beklemede değil.');
+  if (action === 'ok') {
+    d.status = 'approved';
+    d.approvedAt = new Date().toISOString();
+    const when = d.date <= today && hour >= PUBLISH_HOUR ? 'birkaç dakika içinde' : `${trDate(d.date < today ? today : d.date)} ${PUBLISH_HOUR}:00'de`;
+    await tg.answerCallback(q.id, 'Onaylandı');
+    await tg.editText(d.tgMessageId, `✅ <b>Onaylandı</b> — ${tg.escHtml(headline(d))}\nKonu: ${tg.escHtml(d.topic)}\nYayın: ${when}.`);
+  } else if (action === 'no') {
+    d.status = 'cancelled';
+    await tg.answerCallback(q.id, 'İptal edildi');
+    await tg.editText(d.tgMessageId, `❌ <b>İptal edildi</b> — ${tg.escHtml(headline(d))}\nKonu: ${tg.escHtml(d.topic)}`);
+  } else if (action === 're') {
+    await tg.answerCallback(q.id, 'Yeniden üretiliyor…');
+    await buildAndSend(d);
+  }
+}
+
+async function handleMessage(m) {
+  const text = (m.text || '').trim();
+  const replyTo = m.reply_to_message?.message_id;
+  const target = replyTo && drafts().find((d) => d.tgMessageId === replyTo && d.status === 'pending');
+  if (target) {
+    await tg.send(`🔄 Notunuza göre yeniden hazırlanıyor: “${tg.escHtml(text)}”`);
+    return buildAndSend(target, text);
+  }
+  if (text.startsWith('/konu')) {
+    const topic = text.replace(/^\/konu(@\w+)?/, '').trim();
+    if (!topic) return tg.send('Kullanım: /konu Pilonidal sinüs');
+    state.topicQueue.push(topic);
+    return tg.send(`📌 Konu sıraya eklendi: ${tg.escHtml(topic)}`);
+  }
+  if (text.startsWith('/durum')) return tg.send(statusText());
+  if (text.startsWith('/story')) return createDraft('story', { extra: true });
+  if (text.startsWith('/gonderi')) return createDraft('post', { extra: true });
+  return tg.send(HELP);
+}
+
+async function processUpdates() {
+  if (!tg.enabled()) return;
+  const updates = await tg.getUpdates(state.tgOffset);
+  for (const u of updates) {
+    state.tgOffset = u.update_id + 1;
+    const chatId = String(u.message?.chat.id ?? u.callback_query?.message?.chat.id ?? '');
+    // Kurulum modu: sohbet kimliği henüz kaydedilmediyse kimliği bildir.
+    if (!tg.CHAT_ID) {
+      if (u.message) await tg.send(`Merhaba! Sohbet kimliğiniz: <code>${chatId}</code>\nBunu GitHub'da TELEGRAM_CHAT_ID olarak kaydedin.`, {}, chatId);
+      continue;
+    }
+    if (chatId !== String(tg.CHAT_ID)) continue; // Yalnızca sizin sohbetiniz dinlenir.
+    try {
+      if (u.callback_query) await handleCallback(u.callback_query);
+      else if (u.message) await handleMessage(u.message);
+    } catch (e) {
+      console.error(e);
+      await tg.send(`⚠️ İşlem sırasında hata: ${tg.escHtml(e.message)}`);
+    }
+    await save(state);
+  }
+}
+
+// ───────────────────────── Yayın ─────────────────────────
+
+function imageUrl(rel) {
+  const repo = process.env.GITHUB_REPOSITORY;
+  const branch = process.env.GITHUB_REF_NAME || 'main';
+  return `https://raw.githubusercontent.com/${repo}/${branch}/${rel.split(path.sep).join('/')}`;
+}
+
+async function publishDue() {
+  if (hour < PUBLISH_HOUR) return;
+  const due = drafts().filter((d) => d.status === 'approved' && d.date <= today).sort((a, b) => a.date.localeCompare(b.date));
+  for (const d of due) {
+    if (!ig.enabled()) {
+      d.status = 'not-published';
+      await tg.send(`ℹ️ ${tg.escHtml(headline(d))} onaylandı ama Instagram bağlantısı henüz kurulmadığı için yayınlanmadı.`);
+      continue;
+    }
+    try {
+      const urls = d.images.map(imageUrl);
+      d.mediaId = d.kind === 'story'
+        ? await ig.publishStory(urls[0])
+        : await ig.publishCarousel(urls, `${d.content.caption}\n\n${d.content.hashtags.join(' ')}`);
+      d.status = 'published';
+      d.publishedAt = new Date().toISOString();
+      await tg.send(`📢 <b>Yayınlandı</b> — ${tg.escHtml(headline(d))}\nKonu: ${tg.escHtml(d.topic)}`);
+    } catch (e) {
+      d.publishErrors = (d.publishErrors || 0) + 1;
+      if (d.publishErrors >= 3) d.status = 'failed';
+      await tg.send(`⚠️ Yayınlanamadı (${d.publishErrors}. deneme): ${tg.escHtml(headline(d))}\n${tg.escHtml(e.message)}`);
+    }
+    await save(state);
+  }
+}
+
+// Yayınlanan / iptal edilen taslakların görsellerini 3 gün sonra siler (depo şişmesin).
+async function cleanup() {
+  const limit = addDays(today, -3);
+  for (const d of drafts()) {
+    if (['pending', 'approved'].includes(d.status) || d.date > limit || !d.images?.length) continue;
+    await fs.rm(path.join(ROOT, 'drafts', d.id), { recursive: true, force: true });
+    d.images = [];
+  }
+}
+
+// ───────────────────────── Çalıştır ─────────────────────────
+
+try {
+  console.log(`Türkiye: ${today} saat ${hour}`);
+  await processUpdates();
+  if (tg.enabled() && !tg.CHAT_ID) {
+    console.log('TELEGRAM_CHAT_ID tanımlı değil: yalnızca kurulum modu çalıştı.');
+  } else {
+    for (const kind of ['story', 'post']) {
+      if (today >= state[kind].next) {
+        await createDraft(kind); // Hata olursa takvim ilerlemez, sonraki çalışmada tekrar denenir.
+        state[kind].next = addDays(today, INTERVAL[kind]);
+        await save(state);
+      }
+    }
+    await publishDue();
+    await cleanup();
+  }
+} catch (e) {
+  console.error(e);
+  await tg.send(`⚠️ Sistemde hata oluştu: ${tg.escHtml(e.message)}`).catch(() => {});
+  process.exitCode = 1;
+} finally {
+  await save(state);
+}

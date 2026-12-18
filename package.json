@@ -1,0 +1,16 @@
+{
+  "name": "instagram-icerik",
+  "private": true,
+  "type": "module",
+  "description": "Instagram story ve gönderilerini üretir, Telegram'dan onay alır, Instagram'da yayınlar.",
+  "scripts": {
+    "run": "node src/main.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "playwright": "1.63.0",
+    "yaml": "^2.6.0"
+  }
+}
