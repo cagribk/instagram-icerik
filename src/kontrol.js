@@ -8,9 +8,12 @@ const publishHour = Number(fs.readFileSync('config.yaml', 'utf8').match(/yayin_s
 const { today, hour } = nowTR();
 const reasons = [];
 
-if (!state.story || today >= state.story.next) reasons.push('story zamanı');
-if (!state.post || today >= state.post.next) reasons.push('gönderi zamanı');
-if (hour >= publishHour && Object.values(state.drafts || {}).some((d) => d.status === 'approved' && d.date <= today)) reasons.push('yayın zamanı');
+// Kurulum tamamlanmadan takvimli iş yapılmaz (boşuna hata e-postası gelmesin).
+const ready = Boolean(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID && process.env.HAS_ANTHROPIC_KEY === 'true');
+if (!ready) console.log('Kurulum henüz tamamlanmadı: yalnızca Telegram mesajlarına bakılıyor.');
+if (ready && (!state.story || today >= state.story.next)) reasons.push('story zamanı');
+if (ready && (!state.post || today >= state.post.next)) reasons.push('gönderi zamanı');
+if (ready && hour >= publishHour && Object.values(state.drafts || {}).some((d) => d.status === 'approved' && d.date <= today)) reasons.push('yayın zamanı');
 
 const token = process.env.TELEGRAM_BOT_TOKEN;
 if (token) {

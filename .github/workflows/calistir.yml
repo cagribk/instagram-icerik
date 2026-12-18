@@ -30,6 +30,8 @@ jobs:
         run: node src/kontrol.js
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          HAS_ANTHROPIC_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
 
       - name: Paket önbelleği
         if: steps.kontrol.outputs.gerekli == 'true' || github.event_name == 'workflow_dispatch'

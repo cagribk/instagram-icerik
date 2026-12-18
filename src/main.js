@@ -297,7 +297,9 @@ async function cleanup() {
 try {
   console.log(`Türkiye: ${today} saat ${hour}`);
   await processUpdates();
-  if (tg.enabled() && !tg.CHAT_ID) {
+  if (!tg.enabled() || (!process.env.ANTHROPIC_API_KEY && !process.env.MOCK_CONTENT)) {
+    console.log('Kurulum tamamlanmadı (Telegram veya yapay zekâ anahtarı eksik): taslak üretilmedi.');
+  } else if (!tg.CHAT_ID) {
     console.log('TELEGRAM_CHAT_ID tanımlı değil: yalnızca kurulum modu çalıştı.');
   } else {
     for (const kind of ['story', 'post']) {
