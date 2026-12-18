@@ -2,8 +2,9 @@ name: Instagram içerik
 
 on:
   schedule:
-    # Türkiye saatiyle 08:00–22:00 arası her 2 saatte bir (UTC 05–19)
-    - cron: "7 5-19/2 * * *"
+    # Türkiye saatiyle yaklaşık 08:00–23:00 arası her 10 dakikada bir kontrol.
+    # Yapılacak iş yoksa birkaç saniyede biter.
+    - cron: "*/10 5-20 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -23,14 +24,30 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
-      - run: npm ci
+      - name: Yapılacak iş var mı?
+        id: kontrol
+        run: node src/kontrol.js
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
 
-      - name: Tarayıcıyı kur
-        run: npx playwright install --with-deps chromium
+      - name: Paket önbelleği
+        if: steps.kontrol.outputs.gerekli == 'true' || github.event_name == 'workflow_dispatch'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+          key: deps-${{ hashFiles('package-lock.json') }}
+
+      - name: Kurulum
+        if: steps.kontrol.outputs.gerekli == 'true' || github.event_name == 'workflow_dispatch'
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
 
       - name: Çalıştır
+        if: steps.kontrol.outputs.gerekli == 'true' || github.event_name == 'workflow_dispatch'
         run: node src/main.js
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -40,7 +57,7 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
 
       - name: Durumu kaydet
-        if: always()
+        if: always() && (steps.kontrol.outputs.gerekli == 'true' || github.event_name == 'workflow_dispatch')
         run: |
           git config user.name "instagram-bot"
           git config user.email "instagram-bot@users.noreply.github.com"

@@ -2,10 +2,10 @@
 
 Sistem şöyle çalışır:
 
-1. GitHub, Türkiye saatiyle **08:00–22:00** arasında her 2 saatte bir sistemi kendiliğinden çalıştırır.
+1. GitHub, Türkiye saatiyle **08:00–23:00** arasında her 10 dakikada bir yapılacak iş olup olmadığını kontrol eder. Telegram mesajlarınıza genellikle 10–20 dakika içinde cevap gelir.
 2. Zamanı gelen story veya gönderiyi yapay zekâ yazar ve görseller hazırlanır.
 3. Taslak **Telegram**'a gelir: **✅ Onayla / 🔄 Yeniden üret / ❌ İptal**
-4. Onayladığınız içerik saat **20:00**'de Instagram'da yayınlanır. Onay 20:00'den sonra gelirse sistemin bir sonraki çalışmasında, en geç 2 saat içinde yayınlanır.
+4. Onayladığınız içerik saat **20:00**'de Instagram'da yayınlanır. Onay 20:00'den sonra gelirse birkaç dakika içinde yayınlanır.
 
 Kurulum 5 adımdan oluşur. Her adımı bitirince bir sonrakine geçin.
 
@@ -72,7 +72,9 @@ Telegram'dan bota `/story` yazın. Sistemin bir sonraki çalışmasında bir sto
 | `/konu Pilonidal sinüs` | Sıradaki içeriğin konusunu belirler |
 | `/story` | Takvimi beklemeden ek bir story taslağı hazırlar |
 | `/gonderi` | Takvimi beklemeden ek bir gönderi taslağı hazırlar |
-| *Taslağı yanıtlamak* | Notunuza göre taslağı düzeltir (ör. "daha sade yaz") |
+| **✏️ Düzeltme iste** düğmesi | Ne değişsin diye sorar, yanıtınıza göre taslağı yeniden hazırlar |
+| *Taslağa ya da görsele yanıt vermek* | Yazdığınız nota göre o taslağı düzeltir (ör. "başlığı kısalt, 2. maddeyi sadeleştir") |
+| *Serbest mesaj yazmak* | Onay bekleyen tek taslak varsa düzeltme olarak ona uygulanır |
 | *PDF dosyası göndermek* | Makaleden **Literatürden** gönderisi hazırlar (dosya açıklamasına "story" yazarsanız story hazırlar) |
 | *Bağlantı yapıştırmak* | Makale bağlantısından aynı şekilde taslak hazırlar (PubMed bağlantıları en iyi sonucu verir; erişilemeyen sayfalar için PDF gönderin) |
 

@@ -132,7 +132,7 @@ function userPrompt({ kind, series, topic, history, feedback, previous, errors, 
   if (article?.type === 'text') s += `\nMakale (${article.url}) sayfasının metni:\n<makale>\n${article.text}\n</makale>\n`;
   if (history?.length) s += `\nDaha önce işlenen konular (tekrar etmeyin, aynı açıdan ele almayın):\n- ${history.slice(-30).join('\n- ')}\n`;
   if (previous) s += `\nÖnceki taslak:\n${JSON.stringify(previous, null, 2)}\n`;
-  if (feedback) s += `\nHekimin düzeltme isteği (mutlaka uygulayın): ${feedback}\n`;
+  if (feedback) s += `\nHekimin düzeltme isteği (mutlaka uygulayın; istenmeyen kısımları önceki taslaktaki gibi koruyun): ${feedback}\n`;
   if (errors?.length) s += `\nÖnceki denemede şu sorunlar vardı, düzeltin:\n- ${errors.join('\n- ')}\n`;
   return s;
 }

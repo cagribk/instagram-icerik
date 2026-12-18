@@ -46,6 +46,8 @@ export const keyboard = (id) => ({
     { text: '✅ Onayla', callback_data: `ok:${id}` },
     { text: '🔄 Yeniden üret', callback_data: `re:${id}` },
     { text: '❌ İptal', callback_data: `no:${id}` },
+  ], [
+    { text: '✏️ Düzeltme iste', callback_data: `ed:${id}` },
   ]],
 });
 

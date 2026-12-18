@@ -62,7 +62,7 @@ function draftText(d) {
   if (d.kind === 'post') t += `\n\n<b>Açıklama metni:</b>\n<blockquote expandable>${tg.escHtml(c.caption)}\n\n${tg.escHtml(c.hashtags.join(' '))}</blockquote>`;
   if (c.source) t += `\n\n⚠️ Kaynak: <i>${tg.escHtml(c.source)}</i> — lütfen doğrulayın.`;
   if (d.overflow?.length) t += `\n\n⚠️ Metin görsele tam sığmamış olabilir: ${tg.escHtml(d.overflow.join(', '))}`;
-  t += `\n\n✏️ Düzeltme için bu mesajı <b>yanıtlayıp</b> notunuzu yazın (ör. "3. maddeyi daha sade yaz").`;
+  t += `\n\n✏️ Düzeltme için <b>✏️ Düzeltme iste</b> düğmesine basın ya da bu mesajı yanıtlayıp yazın (ör. "3. maddeyi daha sade yaz").`;
   return t;
 }
 
@@ -100,7 +100,10 @@ async function buildAndSend(d, feedback) {
   d.images = out.files.map((f) => path.relative(ROOT, f));
   d.status = 'pending';
   if (d.tgMessageId) await tg.editText(d.tgMessageId, `🔄 Bu taslak yenilendi; yeni sürüm aşağıda.`);
-  if (tg.enabled()) await tg.sendPhotos(out.files);
+  if (tg.enabled()) {
+    const sent = await tg.sendPhotos(out.files);
+    d.photoIds = [sent].flat().map((x) => x.message_id); // Görsele yanıt verilirse de düzeltme sayılır
+  }
   const msg = await tg.send(draftText(d), { reply_markup: tg.keyboard(d.id) });
   d.tgMessageId = msg.message_id;
   console.log(`Taslak hazır: ${d.id} (${d.topic}) -> ${d.images.join(', ')}`);
@@ -171,6 +174,10 @@ async function handleCallback(q) {
     d.status = 'cancelled';
     await tg.answerCallback(q.id, 'İptal edildi');
     await tg.editText(d.tgMessageId, `❌ <b>İptal edildi</b> — ${tg.escHtml(headline(d))}\nKonu: ${tg.escHtml(d.topic)}`);
+  } else if (action === 'ed') {
+    await tg.answerCallback(q.id, 'Düzeltmenizi yazın');
+    const ask = await tg.send(`✏️ <b>${tg.escHtml(d.topic)}</b> için ne değişsin?\nBu mesajı yanıtlayarak yazın. Birden fazla isteği tek mesajda yazabilirsiniz.\nÖrnek: <i>"Başlığı daha kısa yap, 2. maddede laparoskopik yerine kapalı ameliyat de, kaynağı kaldır."</i>`, { reply_markup: { force_reply: true, input_field_placeholder: 'Düzeltme isteğiniz…' } });
+    (d.promptIds ??= []).push(ask.message_id);
   } else if (action === 're') {
     await tg.answerCallback(q.id, 'Yeniden üretiliyor…');
     await buildAndSend(d);
@@ -192,7 +199,8 @@ async function handleMessage(m) {
     return createDraft(kindFor(), { extra: true, article: { url } });
   }
   const replyTo = m.reply_to_message?.message_id;
-  const target = replyTo && drafts().find((d) => d.tgMessageId === replyTo && d.status === 'pending');
+  const pending = drafts().filter((d) => d.status === 'pending');
+  const target = replyTo && pending.find((d) => [d.tgMessageId, ...(d.photoIds || []), ...(d.promptIds || [])].includes(replyTo));
   if (target) {
     await tg.send(`🔄 Notunuza göre yeniden hazırlanıyor: “${tg.escHtml(text)}”`);
     return buildAndSend(target, text);
@@ -206,6 +214,14 @@ async function handleMessage(m) {
   if (text.startsWith('/durum')) return tg.send(statusText());
   if (text.startsWith('/story')) return createDraft('story', { extra: true });
   if (text.startsWith('/gonderi')) return createDraft('post', { extra: true });
+  // Komut olmayan serbest mesaj: tek bekleyen taslak varsa ona düzeltme olarak uygulanır.
+  if (text && !text.startsWith('/')) {
+    if (pending.length === 1) {
+      await tg.send(`🔄 “${tg.escHtml(pending[0].topic)}” taslağı notunuza göre yeniden hazırlanıyor: “${tg.escHtml(text)}”`);
+      return buildAndSend(pending[0], text);
+    }
+    if (pending.length > 1) return tg.send('Birden fazla taslak onay bekliyor. Hangisini düzeltmek istiyorsanız o taslağın mesajını <b>yanıtlayarak</b> yazın ya da altındaki ✏️ düğmesine basın.');
+  }
   return tg.send(HELP);
 }
 
