@@ -1,5 +1,5 @@
 {
-  "tgOffset": 862035705,
+  "tgOffset": 862035707,
   "story": {
     "next": "2026-12-20",
     "seriesIdx": 1
@@ -17,7 +17,7 @@
       "date": "2026-12-18",
       "topic": "Robotik Cerrahi",
       "requested": false,
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-18T19:29:40.747Z",
       "number": 1,
       "version": 3,
@@ -38,7 +38,8 @@
       "photoIds": [
         35
       ],
-      "tgMessageId": 36
+      "tgMessageId": 36,
+      "approvedAt": "2026-12-19T15:29:49.115Z"
     },
     "2026-12-18-post": {
       "id": "2026-12-18-post",
