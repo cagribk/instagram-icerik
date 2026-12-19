@@ -22,7 +22,7 @@ export const tokenType = () => (ENV_TOKEN.startsWith('IG') ? 'instagram' : 'face
 const DEFAULT_HOST = tokenType() === 'instagram' ? 'https://graph.instagram.com' : 'https://graph.facebook.com';
 const ROOT_BASE = process.env.GRAPH_API_BASE || DEFAULT_HOST;
 const BASE = `${ROOT_BASE}/${VERSION}`;
-const IG_USER_ID = (process.env.IG_USER_ID || '').trim() || '17841448805689455'; // @drcagribuyukkasap
+const IG_USER_ID = (process.env.IG_USER_ID || '').trim(); // boşsa anahtardan bulunur
 
 export const enabled = () => Boolean(ENV_TOKEN && (tokenType() === 'facebook' || SECRET));
 
@@ -87,9 +87,43 @@ async function api(method, pathname, params = {}) {
   return json;
 }
 
+const raw = async (pathname, params) => (await fetch(`${BASE}/${pathname}?${new URLSearchParams(params)}`)).json();
+
+// Sistem kullanıcısı anahtarında Instagram hesap kimliğini Meta'ya sorarak bulur.
+// Not: Paneldeki "Instagram ile giriş" kimliği, Facebook Graph tarafındaki kimlikten farklı olabilir.
+let fbId;
+async function discoverFbId() {
+  if (IG_USER_ID) return IG_USER_ID;
+  if (fbId) return fbId;
+  const t = await token();
+  const dbg = await raw('debug_token', { input_token: t, access_token: t });
+  for (const sc of dbg.data?.granular_scopes || []) {
+    if (/^instagram_(content_publish|basic)$/.test(sc.scope) && sc.target_ids?.length) return (fbId = sc.target_ids[0]);
+  }
+  const acc = await raw('me/accounts', { fields: 'instagram_business_account{id,username}', access_token: t });
+  const page = (acc.data || []).find((p) => p.instagram_business_account);
+  if (page) return (fbId = page.instagram_business_account.id);
+  throw new Error('Anahtarın erişebildiği bir Instagram hesabı bulunamadı. Meta panelindeki yapılandırmada (Configure your app) Instagram hesabının varlık (asset) olarak seçildiğinden emin olun.');
+}
+
+// Teşhis: anahtar türü, izinler ve erişilebilen hesaplar (anahtarın kendisini göstermez).
+export async function diagnose() {
+  const t = await token();
+  const out = [`Anahtar başlangıcı: ${t.slice(0, 3)}…, uzunluk ${t.length}`];
+  const tryIt = async (label, fn) => { try { out.push(`${label}: ${JSON.stringify(await fn()).slice(0, 400)}`); } catch (e) { out.push(`${label}: HATA ${e.message}`); } };
+  if (tokenType() === 'facebook') {
+    await tryIt('debug_token', async () => { const d = (await raw('debug_token', { input_token: t, access_token: t })).data || {}; return { type: d.type, app: d.application, valid: d.is_valid, expires: d.expires_at, scopes: d.scopes, granular: d.granular_scopes, error: d.error?.message }; });
+    await tryIt('me', () => raw('me', { fields: 'id,name', access_token: t }));
+    await tryIt('me/accounts', () => raw('me/accounts', { fields: 'name,instagram_business_account{id,username}', access_token: t }));
+  }
+  const ig = await fetch(`https://graph.instagram.com/${VERSION}/me?${new URLSearchParams({ fields: 'user_id,username,account_type', access_token: t })}`).then((r) => r.json()).catch((e) => ({ error: e.message }));
+  out.push(`graph.instagram.com/me: ${JSON.stringify(ig).slice(0, 300)}`);
+  return out.join('\n');
+}
+
 export async function me() {
   if (tokenType() === 'facebook') {
-    const r = await api('GET', IG_USER_ID, { fields: 'id,username' });
+    const r = await api('GET', await discoverFbId(), { fields: 'id,username' });
     return { user_id: r.id, username: r.username, account_type: 'BUSINESS' };
   }
   return api('GET', 'me', { fields: 'user_id,username,account_type' });
@@ -97,7 +131,7 @@ export async function me() {
 
 let userId;
 async function uid() {
-  if (tokenType() === 'facebook') return IG_USER_ID;
+  if (tokenType() === 'facebook') return discoverFbId();
   return (userId ??= (await me()).user_id);
 }
 

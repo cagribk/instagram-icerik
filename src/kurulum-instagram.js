@@ -16,6 +16,9 @@ try {
   console.log(`Bağlandı: @${info.username} (${info.account_type || 'tür bilinmiyor'})`);
 } catch (e) {
   console.error('Instagram bağlantı hatası:', e.message);
-  await tg.send(`⚠️ Instagram bağlantısı kurulamadı: ${tg.escHtml(e.message)}`).catch(() => {});
+  let diag = '';
+  try { diag = await ig.diagnose(); } catch (d) { diag = d.message; }
+  console.error(diag);
+  await tg.send(`⚠️ Instagram bağlantısı kurulamadı: ${tg.escHtml(e.message)}\n\n<b>Teşhis</b> (bunu Claude'a iletebilirsiniz, anahtarın kendisi yok):\n<pre>${tg.escHtml(diag).slice(0, 3000)}</pre>`).catch(() => {});
   process.exitCode = 1;
 }

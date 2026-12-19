@@ -59,7 +59,7 @@ Meta'nın geliştirici sitesine girmek için bir Facebook hesabı gerekiyor. Bu 
 9. **Actions → Instagram bağlantı testi → Run workflow** yolunu izleyin. Telegram'a **"✅ Instagram bağlandı: @hesabınız"** mesajı gelmeli.
 
 Sistem iki tür anahtarla çalışır:
-- **EAA…** ile başlayan sistem kullanıcısı anahtarı (yukarıdaki yol) süresizdir; başka bir şey gerekmez. Instagram hesap kimliği koddadır, farklı bir hesap için `IG_USER_ID` gizli değişkeniyle değiştirilebilir.
+- **EAA…** ile başlayan sistem kullanıcısı anahtarı (yukarıdaki yol) süresizdir; başka bir şey gerekmez. Instagram hesap kimliği anahtardan otomatik bulunur; gerekirse `IG_USER_ID` gizli değişkeniyle elle verilebilir.
 - **IG…** ile başlayan eski tip Instagram anahtarı 60 gün geçerlidir. Bu durumda **App settings → Basic → App secret** değerini de `META_APP_SECRET` olarak ekleyin; sistem anahtarı haftada bir yeniler ve şifreli saklar.
 
 Uygulama "geliştirme modunda" kalabilir. Yalnızca kendi hesabınıza paylaşım yapacağınız için Meta'nın inceleme sürecine gerek yok.
