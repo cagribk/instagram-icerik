@@ -52,6 +52,25 @@ const SPECS = {
     alert_title: str(22, 'Uyarı kutusu başlığı, ör. "Acil başvurun"'),
     alert_text: str(110, 'Ne zaman hekime/acile başvurulmalı.' + BOLD),
   },
+  'story:genel-cerrahi-notlari': {
+    label: str(28, 'Konu etiketi, ör. "Akut pankreatit"'),
+    title: str(64, 'Spot bilginin başlığı; soru ya da net bir ifade.' + EMPH),
+    items: strArr(3, 135, 'Tam 3 spot bilgi; sınavda ve klinikte işe yarayan, kısa ve net.' + BOLD + ' Vurgu için *tek yıldız* da kullanabilirsiniz.'),
+    tip: str(130, '"Akılda kalsın" kutusu: sık yapılan bir hata, ayırıcı bir ipucu ya da kısaltma (mnemonik).' + BOLD),
+    source: str(90, 'PDF\'in kaynağı (kitap/bölüm/kılavuz adı) PDF\'te yazdığı şekliyle; belirtilmemişse boş bırakın.'),
+  },
+  'story:son-makaleler': {
+    label: str(30, 'Kısa etiket: konu ve çalışma türü, ör. "Obezite cerrahisi · RCT"'),
+    title: str(80, 'Makalenin ana sorusu ya da çarpıcı bulgusu.' + EMPH),
+    lead: str(130, 'Ana bulgunun bir-iki cümlelik özeti.' + BOLD),
+    facts: objArr(2, {
+      value: str(5, 'Büyük gösterilecek kısa sayı, ör. "5" veya "%30"'),
+      unit: str(6, 'Kısa birim, ör. "yıl", "hasta"; boş olabilir'),
+      text: str(60, 'Sayının ne anlama geldiği'),
+    }, 'Makaleden tam 2 öne çıkan sayısal bilgi'),
+    warn: str(110, 'Çalışmanın önemli bir sınırlılığı.'),
+    source: str(90, 'Makale künyesi: "İlk yazar ve ark., Dergi kısaltması, Yıl"'),
+  },
   post: {
     label: str(30, 'Kısa konu etiketi'),
     cover_title: str(60, 'Kapak başlığı.' + EMPH),
@@ -100,7 +119,15 @@ const SERIES_DESC = {
   'klinik-not': 'KLİNİK NOT: Hastalara yönelik bilgilendirme. Bir hastalık/durum hakkında ne bilmeleri, ne zaman hekime başvurmaları gerektiği.',
   literaturden: 'LİTERATÜRDEN: Güncel kılavuzlar ve bilimsel bulgular, halkın anlayacağı dilde. Akademik kimliği yansıtır; sayılar ve kaynak yalnızca kesin biliniyorsa.',
   'sik-sorulanlar': 'SIK SORULANLAR: Hastaların sık sorduğu bir soruya net, samimi cevap.',
+  'genel-cerrahi-notlari': 'GENEL CERRAHİ NOTLARI: Hedef kitle TIP FAKÜLTESİ ÖĞRENCİLERİ (hastalar değil). Ekteki ders notu / kitap bölümünden sınavda ve klinikte işe yarayacak önemli spot bilgiler. Tıbbi terimler serbesttir, halk dilinde açıklama gerekmez; dil net, akılda kalıcı ve öğretici olsun.',
+  'son-makaleler': 'SON MAKALELER: Hekimin paylaştığı güncel bir makalenin kısa ve doğru özeti. Okur hem meslektaşlar hem de meraklı hastalar; terimleri kısa açıklayın.',
 };
+
+const NOTE_RULES = `Bu içerik, hekimin paylaştığı ders notu / kitap bölümüne (ekteki PDF) dayanacak.
+- Bilgileri YALNIZCA bu metinden alın; metinde olmayan sayı, eşik değer ya da bilgi eklemeyin.
+- Metinden tek bir konu/alt başlık seçin ve ondan 3 önemli spot bilgi çıkarın; konuyu dağıtmayın.
+- Aşağıda "Bu PDF'ten daha önce işlenen başlıklar" varsa onları tekrar etmeyin; metnin farklı bir bölümünü seçin.
+- "source" alanına PDF'te yazan kitap/bölüm/kılavuz adını yazın; yoksa boş bırakın.`;
 
 function systemPrompt(profile) {
   return `Siz, ${profile.ad} (${profile.unvan}) adına Instagram içeriği hazırlayan bir tıbbi içerik editörüsünüz. Her içerik yayından önce hekimin kendisi tarafından kontrol edilip onaylanacak.
@@ -129,12 +156,12 @@ const ARTICLE_RULES = `Bu içerik, hekimin paylaştığı makaleye dayanacak (ma
 function userPrompt({ kind, series, topic, history, feedback, previous, errors, article }) {
   let s = `Hazırlanacak içerik: ${kind === 'post' ? 'Instagram kaydırmalı gönderi (kapak + 2 içerik karesi + özet karesi)' : 'Instagram story (tek görsel)'}\n`;
   s += `Seri: ${SERIES_DESC[series]}\n`;
-  if (article) s += `\n${ARTICLE_RULES}\n`;
+  if (article) s += `\n${series === 'genel-cerrahi-notlari' ? NOTE_RULES : ARTICLE_RULES}\n`;
   else s += topic
     ? `Konu: ${topic}\nKonu bir hastalık, ameliyat ya da tedavi alanıdır; bu seriye uygun, belirli ve ilgi çekici bir açı seçin (ör. hastalık nedir, kimlere uygulanır, iyileşme süreci, güncel kanıt, sık sorulan bir soru). Aynı alan daha önce başka bir seride işlendiyse farklı bir açıdan ele alın.\n`
     : `Konu: Hekimin ilgi alanlarından, aşağıdaki geçmiş konulardan farklı, hastalar için faydalı bir konu seçin.\n`;
   if (article?.type === 'text') s += `\nMakale (${article.url}) sayfasının metni:\n<makale>\n${article.text}\n</makale>\n`;
-  if (history?.length) s += `\nDaha önce işlenen konular (tekrar etmeyin, aynı açıdan ele almayın):\n- ${history.slice(-30).join('\n- ')}\n`;
+  if (history?.length) s += `\n${series === 'genel-cerrahi-notlari' ? "Bu PDF'ten daha önce işlenen başlıklar" : 'Daha önce işlenen konular'} (tekrar etmeyin, aynı açıdan ele almayın):\n- ${history.slice(-30).join('\n- ')}\n`;
   if (previous) s += `\nÖnceki taslak:\n${JSON.stringify(previous, null, 2)}\n`;
   if (feedback) s += `\nHekimin düzeltme isteği (mutlaka uygulayın; istenmeyen kısımları önceki taslaktaki gibi koruyun): ${feedback}\n`;
   if (errors?.length) s += `\nÖnceki denemede şu sorunlar vardı, düzeltin:\n- ${errors.join('\n- ')}\n`;

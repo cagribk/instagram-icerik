@@ -14,7 +14,10 @@ const cfg = YAML.parse(await fs.readFile(path.join(ROOT, 'config.yaml'), 'utf8')
 const AREAS = Object.entries(cfg.alanlar || {}).flatMap(([cat, list]) => (list || []).map((t) => ({ cat, t })));
 const profile = { ad: cfg.profil.ad, unvan: cfg.profil.unvan, alanlar: Object.keys(cfg.alanlar || {}) };
 const renderProfile = { name: cfg.profil.ad, title: cfg.profil.unvan, disclaimer: cfg.profil.uyari };
-const SERIES_NAME = { 'klinik-not': 'Klinik Not', literaturden: 'Literatürden', 'sik-sorulanlar': 'Sık Sorulanlar' };
+const SERIES_NAME = { 'klinik-not': 'Klinik Not', literaturden: 'Literatürden', 'sik-sorulanlar': 'Sık Sorulanlar', 'genel-cerrahi-notlari': 'Genel Cerrahi Notları', 'son-makaleler': 'Son Makaleler' };
+// Normal story olmayan akşamlar sırayla bu iki seriye ayrılır.
+const EXTRA = ['genel-cerrahi-notlari', 'son-makaleler'];
+const NOTE_CAPTION = /\b(not|notu|notlar|notları|ders|kitap)\b|genel cerrahi/i;
 const KIND_NAME = { story: 'story', post: 'gönderi' };
 const INTERVAL = { story: cfg.takvim.story_her_kac_gunde, post: cfg.takvim.gonderi_her_kac_gunde };
 const PUBLISH_HOUR = cfg.takvim.yayin_saati;
@@ -32,6 +35,8 @@ state.story ??= { next: today, seriesIdx: 0 };
 state.post ??= { next: today, seriesIdx: 1 }; // Gönderi farklı seriden başlar
 state.topicQueue ??= [];
 state.drafts ??= {};
+state.library ??= []; // Genel Cerrahi Notları için PDF'ler: { fileId, name, addedAt, uses }
+state.extra ??= { next: addDays(state.story.next, 1), idx: 0 };
 
 const drafts = () => Object.values(state.drafts);
 // Tarihi geçmiş taslak ilk uygun akşam yayınlanır; gösterilen tarih de odur.
@@ -74,7 +79,7 @@ function seriesNumber(series, exceptId) {
 }
 
 function headline(d) {
-  const no = d.series === 'klinik-not' ? ` No. ${String(d.number).padStart(2, '0')}` : '';
+  const no = ['klinik-not', 'genel-cerrahi-notlari'].includes(d.series) ? ` No. ${String(d.number).padStart(2, '0')}` : '';
   return `${SERIES_NAME[d.series]}${no} · ${KIND_NAME[d.kind]}`;
 }
 
@@ -104,7 +109,10 @@ async function loadArticle(ref) {
 }
 
 async function buildAndSend(d, feedback) {
-  const args = { kind: d.kind, series: d.series, topic: d.topic, history: usedTopics(), feedback, previous: feedback ? d.content : undefined, profile, article: await loadArticle(d.article) };
+  const history = d.series === 'genel-cerrahi-notlari'
+    ? liveDrafts().filter((x) => x.id !== d.id && x.article?.fileId && x.article.fileId === d.article?.fileId).map((x) => x.topic)
+    : usedTopics();
+  const args = { kind: d.kind, series: d.series, topic: d.topic, history, feedback, previous: feedback ? d.content : undefined, profile, article: await loadArticle(d.article) };
   let content = await generator.generate(args);
   if (d.article) d.topic = content.label;
   d.topic ??= content.label;
@@ -131,10 +139,11 @@ async function buildAndSend(d, feedback) {
   console.log(`Taslak hazır: ${d.id} (${d.topic}) -> ${d.images.join(', ')}`);
 }
 
-async function createDraft(kind, { extra = false, article } = {}) {
+async function createDraft(kind, { extra = false, article, series: forced } = {}) {
   const sched = state[kind];
   let series;
-  if (article) series = 'literaturden'; // Makaleler Literatürden serisinde, takvim sırasını bozmadan
+  if (forced) series = forced;
+  else if (article) series = 'literaturden'; // Makaleler Literatürden serisinde, takvim sırasını bozmadan
   else {
     series = cfg.seriler[sched.seriesIdx++ % cfg.seriler.length];
     // Aynı gün story ve gönderi aynı seriden olmasın.
@@ -144,7 +153,7 @@ async function createDraft(kind, { extra = false, article } = {}) {
   }
   // Aynı türde bekleyen eski taslak varsa süresi dolar (yalnızca takvimli üretimde).
   if (!extra) {
-    for (const old of drafts().filter((x) => x.kind === kind && x.status === 'pending')) {
+    for (const old of drafts().filter((x) => x.kind === kind && x.status === 'pending' && !EXTRA.includes(x.series))) {
       old.status = 'expired';
       if (old.requested) state.topicQueue.unshift(old.topic); // İstediğiniz konu kaybolmasın.
       await tg.editText(old.tgMessageId, `⌛ ${tg.escHtml(headline(old))} — ${tg.escHtml(old.topic)}\nSüresi doldu, yerine yeni taslak hazırlandı.`);
@@ -165,6 +174,47 @@ async function createDraft(kind, { extra = false, article } = {}) {
   }
 }
 
+// ───────────────────────── Genel Cerrahi Notları / Son Makaleler ─────────────────────────
+
+// Kitaplıktan en az kullanılan PDF'i seçip story taslağı hazırlar.
+async function createNoteDraft() {
+  if (!state.library.length) return false;
+  const pdf = [...state.library].sort((a, b) => a.uses - b.uses || a.addedAt.localeCompare(b.addedAt))[0];
+  pdf.uses++;
+  await tg.send(`📚 <b>Genel Cerrahi Notları</b> taslağı hazırlanıyor (${tg.escHtml(pdf.name || 'PDF')})…`);
+  await createDraft('story', { extra: true, series: 'genel-cerrahi-notlari', article: { fileId: pdf.fileId, name: pdf.name } });
+  return true;
+}
+
+// Normal story olmayan akşamlar: sırayla Genel Cerrahi Notları ve Son Makaleler.
+async function runExtra() {
+  const ex = state.extra;
+  if (state.awaiting && state.awaiting.date < today) state.awaiting = null; // sırası geçen bekleme kapanır
+  const regularStoryToday = state.story.next === today || drafts().some((d) => d.kind === 'story' && !EXTRA.includes(d.series) && d.date === today && !['cancelled', 'expired'].includes(d.status));
+  if (today >= ex.next) {
+    if (regularStoryToday) { ex.next = addDays(today, 1); return; } // normal story günüyle çakışmasın
+    const series = EXTRA[ex.idx % EXTRA.length];
+    if (series === 'genel-cerrahi-notlari') {
+      if (!(await createNoteDraft())) {
+        state.awaiting = { series, date: today };
+        await tg.send('📚 Bu akşam <b>Genel Cerrahi Notları</b> story\'si var ama kitaplıkta PDF yok.\nDers notu ya da kitap bölümü PDF\'i gönderin; açıklamasına <b>not</b> yazın.');
+      }
+    } else {
+      state.awaiting = { series, date: today, reminded: false };
+      await tg.send(`📰 Bu akşam <b>Son Makaleler</b> story'si var.\nGüncel bir makalenin PDF'ini gönderin, taslağı hazırlayayım (yayın ${PUBLISH_HOUR}:00'de).`);
+    }
+    ex.idx++;
+    ex.next = addDays(today, 2);
+    await save(state);
+  }
+  // Öğleden sonra ikinci hatırlatma
+  const aw = state.awaiting;
+  if (aw?.series === 'son-makaleler' && aw.date === today && !aw.reminded && hour >= 17) {
+    aw.reminded = true;
+    await tg.send(`⏰ Hatırlatma: Bu akşamki <b>Son Makaleler</b> story'si için makale PDF'i bekleniyor.`);
+  }
+}
+
 // ───────────────────────── Telegram güncellemeleri ─────────────────────────
 
 const HELP = `Komutlar:
@@ -173,13 +223,17 @@ const HELP = `Komutlar:
 /story — hemen ek bir story taslağı hazırlar
 /gonderi — hemen ek bir gönderi taslağı hazırlar
 
-📄 Makale paylaşmak için PDF dosyasını gönderin ya da bağlantısını yapıştırın (PubMed bağlantıları en iyi sonucu verir). Varsayılan olarak gönderi hazırlanır; story isterseniz mesaja "story" yazın.
+📚 Genel Cerrahi Notları: ders notu / kitap bölümü PDF'ini açıklamasına "not" yazarak gönderin; kitaplığa eklenir ve sırası gelen akşamlarda buradan story hazırlanır.
+
+📰 Son Makaleler: sırası gelen akşam size hatırlatılır; o gün göndereceğiniz makale PDF'i bu story'ye dönüşür. Açıklamaya "son makale" yazarak her zaman da gönderebilirsiniz.
+
+📄 Diğer makaleler: PDF ya da bağlantı gönderin; Literatürden gönderisi hazırlanır. Story isterseniz mesaja "story" yazın.
 
 Taslaktaki düğmelerle onaylayabilir, yeniden ürettirebilir veya iptal edebilirsiniz. Düzeltme için taslak mesajını yanıtlayın.`;
 
 function statusText() {
   const list = (st) => drafts().filter((d) => d.status === st).map((d) => `• ${headline(d)} — ${d.topic} (${trDate(pubDate(d))})`).join('\n') || '—';
-  return `<b>Onay bekleyen</b>\n${tg.escHtml(list('pending'))}\n\n<b>Onaylı, yayın sırasında</b>\n${tg.escHtml(list('approved'))}\n\n<b>Sıradaki</b>\nStory: ${trDate(state.story.next)} · Gönderi: ${trDate(state.post.next)}\nKonu sırası: ${tg.escHtml(state.topicQueue.join(', ') || '—')}`;
+  return `<b>Onay bekleyen</b>\n${tg.escHtml(list('pending'))}\n\n<b>Onaylı, yayın sırasında</b>\n${tg.escHtml(list('approved'))}\n\n<b>Sıradaki</b>\nStory: ${trDate(state.story.next)} · Gönderi: ${trDate(state.post.next)}\nEk story (${SERIES_NAME[EXTRA[state.extra.idx % EXTRA.length]]}): ${trDate(state.extra.next)}\nKitaplık: ${state.library.length} PDF\nKonu sırası: ${tg.escHtml(state.topicQueue.join(', ') || '—')}`;
 }
 
 async function handleCallback(q) {
@@ -210,6 +264,13 @@ async function handleCallback(q) {
 const RETOPIC = /(başka|farklı|yeni)\s+(bir\s+)?konu|konuyu\s+değiştir|konu\s+değiş/i;
 
 async function revise(d, text) {
+  if (RETOPIC.test(text) && d.series === 'genel-cerrahi-notlari') {
+    await tg.send(`🔀 Aynı PDF'ten farklı bir başlık hazırlanıyor…`);
+    return buildAndSend(d, `Bu PDF'ten tamamen farklı bir konu/alt başlık seçin ("${d.topic}" olmasın). ${text}`);
+  }
+  if (RETOPIC.test(text) && d.series === 'son-makaleler') {
+    return tg.send('Bu story gönderdiğiniz makaleye dayanıyor. Başka bir makale için yeni PDF gönderin; bunu istemiyorsanız ❌ İptal edin.');
+  }
   if (RETOPIC.test(text)) {
     const old = d.topic;
     (state.skipped ??= []).push(`${d.series}|${old}`);
@@ -231,11 +292,33 @@ async function handleMessage(m) {
   // Makale: PDF dosyası ya da bağlantı. Mesajda "story" geçerse story, yoksa gönderi hazırlanır.
   const kindFor = () => (/story/i.test(text) ? 'story' : 'post');
   if (m.document) {
-    if (m.document.mime_type !== 'application/pdf') return tg.send('Yalnızca PDF makale dosyaları kabul ediliyor.');
+    if (m.document.mime_type !== 'application/pdf') return tg.send('Yalnızca PDF dosyaları kabul ediliyor.');
+    const file = { fileId: m.document.file_id, name: m.document.file_name };
+    // Ders notu / kitap bölümü → Genel Cerrahi Notları kitaplığı
+    if (NOTE_CAPTION.test(text)) {
+      state.library.push({ ...file, addedAt: today, uses: 0 });
+      await tg.send(`📚 Genel Cerrahi Notları kitaplığına eklendi: ${tg.escHtml(file.name || 'PDF')}\nKitaplıkta ${state.library.length} PDF var.`);
+      if (state.awaiting?.series === 'genel-cerrahi-notlari') {
+        state.awaiting = null;
+        return createNoteDraft();
+      }
+      return;
+    }
+    // Son Makaleler sırası açıksa ya da açıklamada "son makale" yazıyorsa
+    if (state.awaiting?.series === 'son-makaleler' || /son makale/i.test(text)) {
+      state.awaiting = null;
+      await tg.send('📰 Makale alındı, <b>Son Makaleler</b> story taslağı hazırlanıyor…');
+      return createDraft('story', { extra: true, series: 'son-makaleler', article: file });
+    }
     await tg.send(`📄 Makale alındı, ${KIND_NAME[kindFor()]} taslağı hazırlanıyor…`);
     return createDraft(kindFor(), { extra: true, article: { fileId: m.document.file_id, name: m.document.file_name } });
   }
   const url = text.match(/https?:\/\/\S+/)?.[0];
+  if (url && !m.reply_to_message && (state.awaiting?.series === 'son-makaleler' || /son makale/i.test(text))) {
+    state.awaiting = null;
+    await tg.send('📰 Bağlantı alındı, <b>Son Makaleler</b> story taslağı hazırlanıyor…');
+    return createDraft('story', { extra: true, series: 'son-makaleler', article: { url } });
+  }
   if (url && !m.reply_to_message) {
     await tg.send(`🔗 Bağlantı alındı, ${KIND_NAME[kindFor()]} taslağı hazırlanıyor…`);
     return createDraft(kindFor(), { extra: true, article: { url } });
@@ -366,6 +449,7 @@ try {
         await save(state);
       }
     }
+    await runExtra();
     await maintainInstagram();
     await publishDue();
     await cleanup();

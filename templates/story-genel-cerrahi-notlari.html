@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<script src="lib.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.slide{width:1080px;height:1920px;background:#f7f5ef;color:#1b2a4e;font-family:Inter,sans-serif;position:relative;overflow:hidden}
+.paper{position:absolute;inset:0;background-image:linear-gradient(rgba(44,82,160,.09) 2px,transparent 2px),linear-gradient(90deg,rgba(44,82,160,.09) 2px,transparent 2px);background-size:54px 54px}
+.margin{position:absolute;top:0;bottom:0;left:118px;width:3px;background:#e0675a;opacity:.7}
+.content{position:absolute;inset:200px 90px 240px 170px;display:flex;flex-direction:column;overflow:hidden}
+.top{display:flex;align-items:center;gap:20px}
+.series{background:#1f3b73;color:#fff;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:28px;letter-spacing:.16em;text-transform:uppercase;padding:14px 24px;border-radius:6px}
+.aud{font-family:Caveat,cursive;font-size:44px;color:#e0675a;transform:rotate(-3deg)}
+.no{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:32px;color:#4a5f8f;margin-top:34px}
+h1{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:88px;line-height:1.05;letter-spacing:-.02em;margin-top:22px}
+h1 i{font-style:normal;background:linear-gradient(transparent 55%,#ffe45c 55%);padding:0 6px}
+ul{list-style:none;margin-top:56px;display:flex;flex-direction:column;gap:34px}
+li{display:grid;grid-template-columns:70px 1fr;font-size:35px;line-height:1.42;align-items:start}
+li .ck{width:48px;height:48px;border-radius:8px;background:#1f3b73;color:#fff;font-weight:700;font-size:30px;display:flex;align-items:center;justify-content:center;margin-top:3px}
+li b{font-weight:700;color:#1f3b73} li i{font-style:normal;background:linear-gradient(transparent 60%,#ffe45c 60%)}
+.tip{margin-top:52px;background:#fff3a8;padding:34px 36px 36px;box-shadow:0 10px 24px rgba(27,42,78,.12);transform:rotate(-1.2deg);border-radius:3px}
+.tip h3{font-family:Caveat,cursive;font-size:50px;color:#b5462f;line-height:1}
+.tip p{font-size:33px;line-height:1.42;margin-top:12px}
+.tip b{color:#1f3b73}
+.src{margin-top:34px;font-size:24px;color:#4a5f8f}
+.src:empty{display:none}
+.sig{margin-top:auto;padding-top:30px;border-top:2px dashed rgba(31,59,115,.35)}
+.name{font-family:"Space Grotesk",sans-serif;font-size:44px;font-weight:700}
+.role{font-size:27px;letter-spacing:.12em;text-transform:uppercase;color:#e0675a;margin-top:8px;font-weight:700}
+.note{position:absolute;left:170px;right:90px;bottom:150px;font-size:23px;color:#4a5f8f}
+</style></head><body>
+<div class="slide"><div class="paper"></div><div class="margin"></div>
+<div class="content">
+  <div class="top"><div class="series">Genel Cerrahi Notları</div><div class="aud">tıp öğrencileri için</div></div>
+  <div class="no"></div>
+  <h1></h1>
+  <ul></ul>
+  <div class="tip"><h3>Akılda kalsın</h3><p></p></div>
+  <p class="src"></p>
+  <div class="sig"><div class="name"></div><div class="role"></div></div>
+</div>
+<div class="note">Eğitim amaçlıdır.</div></div>
+<script>
+window.render = (d) => {
+  const c = d.content;
+  setHTML('.no', `No. ${String(d.number).padStart(2, '0')} — ${esc(c.label)}`);
+  setHTML('h1', fmt(c.title));
+  setHTML('ul', c.items.map((t) => `<li><div class="ck">✓</div><div>${fmt(t)}</div></li>`).join(''));
+  setHTML('.tip p', fmt(c.tip));
+  setHTML('.src', c.source ? 'Kaynak: ' + esc(c.source) : '');
+  setHTML('.name', esc(d.profile.name)); setHTML('.role', esc(d.profile.title));
+};
+</script></body></html>

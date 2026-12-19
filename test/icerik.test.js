@@ -23,6 +23,16 @@ for (const kind of ['story', 'post']) {
   }
 }
 
+for (const series of ['genel-cerrahi-notlari', 'son-makaleler']) {
+  test(`story / ${series}`, async () => {
+    const content = JSON.parse(await fs.readFile(`test/fixtures/story-${series}.json`, 'utf8'));
+    assert.deepEqual(validate(specFor('story', series), content), []);
+    const r = await render({ kind: 'story', series, number: 3, content, profile }, out, `story-${series}`);
+    assert.equal(r.files.length, 1);
+    assert.deepEqual(r.overflow, []);
+  });
+}
+
 test('Türkiye saati ve gün ekleme', () => {
   assert.deepEqual(nowTR(new Date('2026-12-18T21:30:00Z')), { today: '2026-12-19', hour: 0 });
   assert.equal(addDays('2026-12-31', 2), '2027-01-02');

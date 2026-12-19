@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,500&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="lib.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.slide{width:1080px;height:1920px;background:#fbfbfd;color:#151b33;font-family:Inter,sans-serif;position:relative;overflow:hidden}
+.band{position:absolute;left:0;right:0;top:0;height:330px;background:#23306b}
+.band:after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,#ff8a3d,#ffc145)}
+.head{position:absolute;left:96px;right:96px;top:150px;color:#fff;display:flex;justify-content:space-between;align-items:flex-end}
+.series{font-weight:800;font-size:34px;letter-spacing:.22em;text-transform:uppercase}
+.label{font-size:28px;opacity:.8;max-width:420px;text-align:right}
+.content{position:absolute;inset:400px 96px 240px 96px;display:flex;flex-direction:column;overflow:hidden}
+h1{font-family:"Source Serif 4",serif;font-weight:600;font-size:86px;line-height:1.08;letter-spacing:-.01em}
+h1 i{color:#d4611c}
+.lead{font-size:36px;line-height:1.46;color:#3c4466;margin-top:36px}
+.lead b{color:#151b33}
+.facts{margin-top:50px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.fact{background:#eef0f8;border-top:8px solid #23306b;padding:30px 28px;border-radius:0 0 10px 10px}
+.fact .big{font-family:"Source Serif 4",serif;font-weight:600;font-size:100px;line-height:1;color:#23306b;white-space:nowrap}
+.fact .big small{font-size:40px}
+.fact p{font-size:29px;line-height:1.38;margin-top:12px}
+.warn{margin-top:30px;font-size:30px;line-height:1.45;color:#3c4466}
+.warn:before{content:"Sınırlılık  ";font-weight:800;color:#d4611c;letter-spacing:.06em;text-transform:uppercase;font-size:24px}
+.src{margin-top:26px;font-size:25px;line-height:1.4;color:#23306b;font-style:italic;font-family:"Source Serif 4",serif}
+.src:empty{display:none}
+.sig{margin-top:auto;padding-top:30px;border-top:2px solid #dfe2ef}
+.name{font-family:"Source Serif 4",serif;font-size:46px;font-weight:600}
+.role{font-size:27px;letter-spacing:.14em;text-transform:uppercase;color:#d4611c;margin-top:8px;font-weight:700}
+.note{position:absolute;left:96px;right:96px;bottom:150px;font-size:23px;color:#6b7290}
+</style></head><body>
+<div class="slide"><div class="band"></div>
+<div class="head"><div class="series">Son Makaleler</div><div class="label"></div></div>
+<div class="content">
+  <h1></h1>
+  <p class="lead"></p>
+  <div class="facts"></div>
+  <p class="warn"></p>
+  <p class="src"></p>
+  <div class="sig"><div class="name"></div><div class="role"></div></div>
+</div>
+<div class="note"></div></div>
+<script>
+window.render = (d) => {
+  const c = d.content;
+  setHTML('.label', esc(c.label));
+  setHTML('h1', fmt(c.title));
+  setHTML('.lead', fmt(c.lead));
+  setHTML('.facts', c.facts.map((f) => `<div class="fact"><div class="big">${esc(f.value)}<small> ${esc(f.unit)}</small></div><p>${fmt(f.text)}</p></div>`).join(''));
+  setHTML('.warn', fmt(c.warn));
+  setHTML('.src', c.source ? esc(c.source) : '');
+  setHTML('.name', esc(d.profile.name)); setHTML('.role', esc(d.profile.title)); setHTML('.note', esc(d.profile.disclaimer));
+};
+</script></body></html>

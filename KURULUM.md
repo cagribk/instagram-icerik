@@ -76,13 +76,15 @@ Telegram'dan bota `/story` yazın. Sistemin bir sonraki çalışmasında bir sto
 | Komut | Ne yapar |
 |---|---|
 | `/durum` | Onay bekleyen ve yayın sırasındaki içerikleri listeler |
-| `/konu Pilonidal sinüs` | Sıradaki içeriğin konusunu belirler |
+| `/konu Mide balonu kimlere uygun` | Sıradaki içeriğin konusunu belirler |
 | `/story` | Takvimi beklemeden ek bir story taslağı hazırlar |
 | `/gonderi` | Takvimi beklemeden ek bir gönderi taslağı hazırlar |
 | **✏️ Düzeltme iste** düğmesi | Ne değişsin diye sorar, yanıtınıza göre taslağı yeniden hazırlar |
 | *Taslağa ya da görsele yanıt vermek* | Yazdığınız nota göre o taslağı düzeltir (ör. "başlığı kısalt, 2. maddeyi sadeleştir") |
 | *Serbest mesaj yazmak* | Onay bekleyen tek taslak varsa düzeltme olarak ona uygulanır |
-| *PDF dosyası göndermek* | Makaleden **Literatürden** gönderisi hazırlar (dosya açıklamasına "story" yazarsanız story hazırlar) |
+| *PDF + açıklamada "not"* | Ders notu / kitap bölümünü **Genel Cerrahi Notları** kitaplığına ekler |
+| *Son Makaleler akşamı PDF göndermek* | O akşamın **Son Makaleler** story'sini hazırlar (açıklamaya "son makale" yazarak her zaman da gönderebilirsiniz) |
+| *Diğer zamanlarda PDF göndermek* | Makaleden **Literatürden** gönderisi hazırlar (dosya açıklamasına "story" yazarsanız story hazırlar) |
 | *Bağlantı yapıştırmak* | Makale bağlantısından aynı şekilde taslak hazırlar (PubMed bağlantıları en iyi sonucu verir; erişilemeyen sayfalar için PDF gönderin) |
 
 Makaleler depoya kaydedilmez; yalnızca taslak hazırlamak için okunur.
@@ -95,3 +97,10 @@ Bütün ayarlar `config.yaml` dosyasında: adınız, unvanınız, paylaşım sı
 
 - **GitHub ve Telegram:** ücretsiz.
 - **Yapay zekâ:** taslak başına yaklaşık 10 sent. Ayda 25 civarı taslakla, yeniden üretme ve düzeltmeler dahil, aylık toplam yaklaşık **2–5 dolar** tutar.
+
+## Story takvimi
+
+- Normal story (Klinik Not / Literatürden / Sık Sorulanlar) iki günde bir.
+- Arada kalan akşamlar sırayla:
+  - **Genel Cerrahi Notları** (tıp öğrencileri için): kitaplıktaki PDF'lerden spot bilgiler. Kitaplık boşsa bot PDF ister.
+  - **Son Makaleler**: o sabah ve 17:00'de bot hatırlatır; gönderdiğiniz güncel makale PDF'i story'ye dönüşür.
