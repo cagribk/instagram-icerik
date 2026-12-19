@@ -52,7 +52,7 @@ export const keyboard = (id) => ({
 });
 
 export const getUpdates = (offset) => call('getUpdates', { offset, timeout: 0, allowed_updates: ['message', 'callback_query'] });
-export const answerCallback = (id, text) => call('answerCallbackQuery', { callback_query_id: id, text }).catch(() => {});
+export const answerCallback = (id, text) => !id ? Promise.resolve() : call('answerCallbackQuery', { callback_query_id: id, text }).catch(() => {});
 export const editText = (messageId, text) => call('editMessageText', { chat_id: CHAT_ID, message_id: messageId, text, parse_mode: 'HTML', disable_web_page_preview: true }).catch((e) => console.warn(e.message));
 
 // Telegram'a gönderilen dosyayı indirir (en fazla 20 MB).

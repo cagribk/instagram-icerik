@@ -230,7 +230,7 @@ const HELP = `Komutlar:
 
 📄 Diğer makaleler: PDF ya da bağlantı gönderin; Literatürden gönderisi hazırlanır. Story isterseniz mesaja "story" yazın.
 
-Taslaktaki düğmelerle onaylayabilir, yeniden ürettirebilir veya iptal edebilirsiniz. Düzeltme için taslak mesajını yanıtlayın.`;
+Taslaktaki düğmelerle onaylayabilir, yeniden ürettirebilir veya iptal edebilirsiniz. Taslak mesajını yanıtlayarak "onayla" ya da "iptal" de yazabilirsiniz; "hepsini onayla" bekleyen tüm taslakları onaylar. Düzeltme için taslak mesajını yanıtlayıp isteğinizi yazın.`;
 
 function statusText() {
   const list = (st) => drafts().filter((d) => d.status === st).map((d) => `• ${headline(d)} — ${d.topic} (${trDate(pubDate(d))})`).join('\n') || '—';
@@ -269,7 +269,13 @@ async function handleCallback(q) {
 // "Başka konudan hazırla" gibi istekler konuyu değiştirir; diğer notlar aynı konuda düzeltmedir.
 const RETOPIC = /(başka|farklı|yeni)\s+(bir\s+)?konu|konuyu\s+değiştir|konu\s+değiş/i;
 
+const APPROVE_TEXT = /^\s*(onayla|onaylıyorum|onay|tamam|evet|yayınla|ok)\s*[.!]*\s*$/i;
+const CANCEL_TEXT = /^\s*(iptal|iptal et|vazgeç|yayınlama)\s*[.!]*\s*$/i;
+
 async function revise(d, text) {
+  // Düğme yerine yazıyla onay / iptal
+  if (APPROVE_TEXT.test(text)) return handleCallback({ id: null, data: `ok:${d.id}` });
+  if (CANCEL_TEXT.test(text)) return handleCallback({ id: null, data: `no:${d.id}` });
   if (RETOPIC.test(text) && d.series === 'genel-cerrahi-notlari') {
     await tg.send(`🔀 Aynı PDF'ten farklı bir başlık hazırlanıyor…`);
     return buildAndSend(d, `Bu PDF'ten tamamen farklı bir konu/alt başlık seçin ("${d.topic}" olmasın). ${text}`);
@@ -342,6 +348,10 @@ async function handleMessage(m) {
   if (text.startsWith('/durum')) return tg.send(statusText());
   if (text.startsWith('/story')) return createDraft('story', { extra: true });
   if (text.startsWith('/gonderi')) return createDraft('post', { extra: true });
+  if (/^\s*(hepsini|tümünü|hepsi)\s+onayla/i.test(text) && pending.length) {
+    for (const d of pending) await handleCallback({ id: null, data: `ok:${d.id}` });
+    return;
+  }
   // Komut olmayan serbest mesaj: tek bekleyen taslak varsa ona düzeltme olarak uygulanır.
   if (text && !text.startsWith('/')) {
     if (pending.length === 1) return revise(pending[0], text);
