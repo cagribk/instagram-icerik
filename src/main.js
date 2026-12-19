@@ -34,6 +34,8 @@ state.topicQueue ??= [];
 state.drafts ??= {};
 
 const drafts = () => Object.values(state.drafts);
+// Tarihi geçmiş taslak ilk uygun akşam yayınlanır; gösterilen tarih de odur.
+const pubDate = (d) => (d.date < today ? today : d.date);
 const trDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 
 // ───────────────────────── Taslak üretimi ─────────────────────────
@@ -78,7 +80,7 @@ function headline(d) {
 
 function draftText(d) {
   const c = d.content;
-  let t = `📝 <b>${tg.escHtml(headline(d))}</b>${d.article ? ' · 📄 makaleden' : ''}\nKonu: ${tg.escHtml(d.topic)}\nYayın: ${trDate(d.date)}, ${PUBLISH_HOUR}:00 (onaylarsanız)`;
+  let t = `📝 <b>${tg.escHtml(headline(d))}</b>${d.article ? ' · 📄 makaleden' : ''}\nKonu: ${tg.escHtml(d.topic)}\nYayın: ${trDate(pubDate(d))}, ${PUBLISH_HOUR}:00 (onaylarsanız)`;
   if (d.kind === 'post') t += `\n\n<b>Açıklama metni:</b>\n<blockquote expandable>${tg.escHtml(c.caption)}\n\n${tg.escHtml(c.hashtags.join(' '))}</blockquote>`;
   if (c.source) t += `\n\n⚠️ Kaynak: <i>${tg.escHtml(c.source)}</i> — lütfen doğrulayın.`;
   if (d.overflow?.length) t += `\n\n⚠️ Metin görsele tam sığmamış olabilir: ${tg.escHtml(d.overflow.join(', '))}`;
@@ -176,7 +178,7 @@ const HELP = `Komutlar:
 Taslaktaki düğmelerle onaylayabilir, yeniden ürettirebilir veya iptal edebilirsiniz. Düzeltme için taslak mesajını yanıtlayın.`;
 
 function statusText() {
-  const list = (st) => drafts().filter((d) => d.status === st).map((d) => `• ${headline(d)} — ${d.topic} (${trDate(d.date)})`).join('\n') || '—';
+  const list = (st) => drafts().filter((d) => d.status === st).map((d) => `• ${headline(d)} — ${d.topic} (${trDate(pubDate(d))})`).join('\n') || '—';
   return `<b>Onay bekleyen</b>\n${tg.escHtml(list('pending'))}\n\n<b>Onaylı, yayın sırasında</b>\n${tg.escHtml(list('approved'))}\n\n<b>Sıradaki</b>\nStory: ${trDate(state.story.next)} · Gönderi: ${trDate(state.post.next)}\nKonu sırası: ${tg.escHtml(state.topicQueue.join(', ') || '—')}`;
 }
 
@@ -187,7 +189,7 @@ async function handleCallback(q) {
   if (action === 'ok') {
     d.status = 'approved';
     d.approvedAt = new Date().toISOString();
-    const when = d.date <= today && hour >= PUBLISH_HOUR ? 'birkaç dakika içinde' : `${trDate(d.date < today ? today : d.date)} ${PUBLISH_HOUR}:00'de`;
+    const when = d.date <= today && hour >= PUBLISH_HOUR ? 'birkaç dakika içinde' : `${trDate(pubDate(d))} ${PUBLISH_HOUR}:00'de`;
     await tg.answerCallback(q.id, 'Onaylandı');
     await tg.editText(d.tgMessageId, `✅ <b>Onaylandı</b> — ${tg.escHtml(headline(d))}\nKonu: ${tg.escHtml(d.topic)}\nYayın: ${when}.`);
   } else if (action === 'no') {
