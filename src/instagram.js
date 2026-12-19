@@ -1,4 +1,4 @@
-// Instagram API (Instagram ile giriş yöntemi — Facebook sayfası gerekmez).
+// Instagram API (Facebook sayfası gerekmez).
 // Gerekli gizli değişkenler:
 //   IG_ACCESS_TOKEN  : Meta geliştirici panelinde üretilen uzun süreli anahtar (60 gün geçerli)
 //   META_APP_SECRET  : Uygulamanın gizli anahtarı — yenilenen anahtarı şifreli saklamak için kullanılır
@@ -10,13 +10,21 @@ import path from 'node:path';
 import { ROOT } from './state.js';
 
 const VERSION = process.env.GRAPH_API_VERSION || 'v23.0';
-const BASE = `${process.env.GRAPH_API_BASE || 'https://graph.instagram.com'}/${VERSION}`;
-const ROOT_BASE = process.env.GRAPH_API_BASE || 'https://graph.instagram.com';
-const ENV_TOKEN = process.env.IG_ACCESS_TOKEN;
+const ENV_TOKEN = (process.env.IG_ACCESS_TOKEN || '').trim();
 const SECRET = process.env.META_APP_SECRET;
 const TOKEN_FILE = path.join(ROOT, 'data', 'ig-token.enc');
 
-export const enabled = () => Boolean(ENV_TOKEN && SECRET);
+// İki tür anahtar desteklenir:
+//  - "IG…" ile başlayan Instagram anahtarı: graph.instagram.com, 60 gün geçerli, kendiliğinden yenilenir.
+//  - "EAA…" ile başlayan sistem kullanıcısı anahtarı (Unified login yapılandırması): graph.facebook.com,
+//    süresi dolmaz; Instagram hesap kimliği IG_USER_ID ile verilir.
+export const tokenType = () => (ENV_TOKEN.startsWith('IG') ? 'instagram' : 'facebook');
+const DEFAULT_HOST = tokenType() === 'instagram' ? 'https://graph.instagram.com' : 'https://graph.facebook.com';
+const ROOT_BASE = process.env.GRAPH_API_BASE || DEFAULT_HOST;
+const BASE = `${ROOT_BASE}/${VERSION}`;
+const IG_USER_ID = (process.env.IG_USER_ID || '').trim() || '17841448805689455'; // @drcagribuyukkasap
+
+export const enabled = () => Boolean(ENV_TOKEN && (tokenType() === 'facebook' || SECRET));
 
 // ---- Şifreli anahtar deposu ----
 const key = () => crypto.createHash('sha256').update('ig-token:' + SECRET).digest();
@@ -50,6 +58,7 @@ async function token() {
 
 // Anahtarı yeniler (en az 24 saatlik olmalı). Kalan gün sayısını döndürür.
 export async function maintainToken({ force = false } = {}) {
+  if (tokenType() === 'facebook') return Infinity; // sistem kullanıcısı anahtarı süresizdir
   const stored = await readStored();
   const current = await token();
   const fresh = stored && stored.source === hash(ENV_TOKEN);
@@ -78,10 +87,19 @@ async function api(method, pathname, params = {}) {
   return json;
 }
 
-export const me = () => api('GET', 'me', { fields: 'user_id,username,account_type' });
+export async function me() {
+  if (tokenType() === 'facebook') {
+    const r = await api('GET', IG_USER_ID, { fields: 'id,username' });
+    return { user_id: r.id, username: r.username, account_type: 'BUSINESS' };
+  }
+  return api('GET', 'me', { fields: 'user_id,username,account_type' });
+}
 
 let userId;
-async function uid() { return (userId ??= (await me()).user_id); }
+async function uid() {
+  if (tokenType() === 'facebook') return IG_USER_ID;
+  return (userId ??= (await me()).user_id);
+}
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

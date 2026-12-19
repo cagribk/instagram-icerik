@@ -47,22 +47,20 @@ Meta'nın geliştirici sitesine girmek için bir Facebook hesabı gerekiyor. Bu 
 1. **facebook.com** adresinde bir hesap açın. Profilinizi gizli tutabilirsiniz.
 2. **developers.facebook.com** adresine bu hesapla girin, **Get Started** ile geliştirici kaydını tamamlayın. Telefon veya e-posta doğrulaması istenebilir.
 3. **My Apps → Create App** yolunu izleyin:
-   - Uygulama adı olarak örneğin `instagram-icerik` yazın.
-   - Kullanım amacı (use case) olarak **"Manage messaging & content on Instagram"** seçeneğini seçin. Adı biraz farklı olabilir; Instagram içerik yönetimi geçen seçenek doğru olan.
-   - İşletme portföyü (business portfolio) sorulursa **"I don't want to connect a business portfolio yet"** seçeneğini seçin.
-4. Uygulama panelinde **Instagram → API setup with Instagram login** bölümüne girin.
-5. **Generate access tokens** kısmında **Add account** ile Instagram hesabınızla giriş yapın ve izin verin. Ardından hesabın yanındaki **Generate token** düğmesine basın ve çıkan **anahtarı kopyalayın**.
-6. **App settings → Basic** sayfasında **App secret** satırındaki **Show** düğmesine basın ve bu değeri kopyalayın.
-7. GitHub'da iki gizli değişken ekleyin:
+   - Uygulama adında "insta", "gram", "face", "book" gibi kelimeler kullanılamaz. Örneğin `Cagri Icerik Yayin` yazın.
+   - Kullanım amacı (use case) olarak yalnızca **"Manage messaging & content on Instagram"** seçeneğini işaretleyin.
+   - İşletme portföyü sorulursa **"I don't want to connect a business portfolio yet"** seçeneğini seçin.
+4. Panelde **Customize the Manage messaging & content on Instagram use case → API setup with Unified login** bölümüne girin.
+   - İşletme portföyü istenirse **+ Business portfolio** ile yeni bir portföy oluşturun (ad özel karakter içermemeli, ör. `Cagri Buyukkasap Genel Cerrahi`).
+5. **Instagram Tester** rolü: **Roles** bölümünde hesabınızı (ör. `drcagribuyukkasap`) **Instagram Tester** olarak ekleyin. Ardından **instagram.com/accounts/manage_access/ → Tester Invites** sayfasında daveti kabul edin.
+6. **1. Configure your app** kısmında **Create new configuration** ile bir yapılandırma oluşturun: sistem kullanıcısı anahtarı (süresiz), varlık olarak Instagram hesabınız, izinler varsayılan.
+7. **2. Generate access tokens** kısmında hesabınızın yanındaki **Generate token** düğmesine basın ve anahtarı kopyalayın.
+8. GitHub'da `IG_ACCESS_TOKEN` adıyla gizli değişken olarak ekleyin.
+9. **Actions → Instagram bağlantı testi → Run workflow** yolunu izleyin. Telegram'a **"✅ Instagram bağlandı: @hesabınız"** mesajı gelmeli.
 
-| Ad | Değer |
-|---|---|
-| `IG_ACCESS_TOKEN` | 5. adımda kopyaladığınız anahtar |
-| `META_APP_SECRET` | 6. adımdaki App secret |
-
-8. **Actions → Instagram bağlantı testi → Run workflow** yolunu izleyin. Telegram'a **"✅ Instagram bağlandı: @hesabınız"** mesajı gelmeli.
-
-Instagram anahtarı 60 gün geçerli. Sistem onu haftada bir kendiliğinden yeniler ve şifreli olarak saklar. Yenileme bir sebeple başarısız olursa süre dolmadan size Telegram'dan haber verir.
+Sistem iki tür anahtarla çalışır:
+- **EAA…** ile başlayan sistem kullanıcısı anahtarı (yukarıdaki yol) süresizdir; başka bir şey gerekmez. Instagram hesap kimliği koddadır, farklı bir hesap için `IG_USER_ID` gizli değişkeniyle değiştirilebilir.
+- **IG…** ile başlayan eski tip Instagram anahtarı 60 gün geçerlidir. Bu durumda **App settings → Basic → App secret** değerini de `META_APP_SECRET` olarak ekleyin; sistem anahtarı haftada bir yeniler ve şifreli saklar.
 
 Uygulama "geliştirme modunda" kalabilir. Yalnızca kendi hesabınıza paylaşım yapacağınız için Meta'nın inceleme sürecine gerek yok.
 
