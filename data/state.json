@@ -1,8 +1,8 @@
 {
   "tgOffset": 862035707,
   "story": {
-    "next": "2026-12-20",
-    "seriesIdx": 1
+    "next": "2026-12-22",
+    "seriesIdx": 2
   },
   "post": {
     "next": "2026-12-21",
@@ -113,6 +113,45 @@
       "approvedAt": "2026-12-19T15:24:07.633Z",
       "mediaId": "18052452812829473",
       "publishedAt": "2026-12-19T17:15:39.718Z"
+    },
+    "2026-12-20-story": {
+      "id": "2026-12-20-story",
+      "kind": "story",
+      "series": "literaturden",
+      "date": "2026-12-20",
+      "topic": "Karaciğer Cerrahisi",
+      "requested": false,
+      "status": "pending",
+      "createdAt": "2026-12-19T21:12:12.951Z",
+      "number": 2,
+      "version": 1,
+      "content": {
+        "label": "LİTERATÜRDEN · Karaciğer",
+        "title": "Karaciğer ameliyattan sonra *yeniden büyür* mü?",
+        "lead": "Evet. Bu yüzden güvenlik, alınan kısımdan çok **geride kalan sağlıklı karaciğerin hacmine** göre değerlendirilir.",
+        "facts": [
+          {
+            "value": "%20",
+            "unit": "",
+            "text": "Sağlıklı karaciğerde yeterli sayılan en az kalan hacim"
+          },
+          {
+            "value": "%40",
+            "unit": "",
+            "text": "Sirozlu (sertleşmiş) karaciğerde hedeflenen kalan hacim"
+          }
+        ],
+        "warn": "Ameliyat kararı ve sınırları kişiye özeldir; görüntüleme ve muayene ile belirlenir.",
+        "source": ""
+      },
+      "overflow": [],
+      "images": [
+        "drafts/2026-12-20-story/v1-1.jpg"
+      ],
+      "photoIds": [
+        41
+      ],
+      "tgMessageId": 42
     }
   },
   "skipped": [
