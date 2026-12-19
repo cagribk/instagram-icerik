@@ -130,7 +130,12 @@ async function discoverFbId() {
   if (IG_USER_ID) return IG_USER_ID;
   if (fbId) return fbId;
   const t = await token();
-  const dbg = await raw('debug_token', { input_token: t, access_token: t });
+  const assigned = await raw('me/assigned_instagram_accounts', { fields: 'id,username', access_token: t });
+  if (assigned.data?.length) {
+    const mine = assigned.data.find((a) => a.username === 'drcagribuyukkasap') || assigned.data[0];
+    return (fbId = mine.id);
+  }
+  const dbg = await raw('debug_token', { input_token: t, access_token: SECRET ? `${APP_ID}|${SECRET}` : t });
   for (const sc of dbg.data?.granular_scopes || []) {
     if (/^instagram_(content_publish|basic)$/.test(sc.scope) && sc.target_ids?.length) return (fbId = sc.target_ids[0]);
   }
@@ -146,8 +151,9 @@ export async function diagnose() {
   const out = [`Anahtar başlangıcı: ${t.slice(0, 3)}…, uzunluk ${t.length}`];
   const tryIt = async (label, fn) => { try { out.push(`${label}: ${JSON.stringify(await fn()).slice(0, 400)}`); } catch (e) { out.push(`${label}: HATA ${e.message}`); } };
   if (tokenType() === 'facebook') {
-    await tryIt('debug_token', async () => { const d = (await raw('debug_token', { input_token: t, access_token: t })).data || {}; return { type: d.type, app: d.application, valid: d.is_valid, expires: d.expires_at, scopes: d.scopes, granular: d.granular_scopes, error: d.error?.message }; });
-    await tryIt('me', () => raw('me', { fields: 'id,name', access_token: t }));
+    await tryIt('assigned_instagram_accounts', () => raw('me/assigned_instagram_accounts', { fields: 'id,username', access_token: t }));
+    await tryIt('debug_token', async () => { const j = await raw('debug_token', { input_token: t, access_token: SECRET ? `${APP_ID}|${SECRET}` : t }); const d = j.data || {}; return j.error ? j : { type: d.type, app: d.application, valid: d.is_valid, expires: d.expires_at, scopes: d.scopes, granular: d.granular_scopes, error: d.error?.message }; });
+    await tryIt('me', () => raw('me', { access_token: t }));
     await tryIt('me/accounts', () => raw('me/accounts', { fields: 'name,instagram_business_account{id,username}', access_token: t }));
   }
   const ig = await fetch(`https://graph.instagram.com/${VERSION}/me?${new URLSearchParams({ fields: 'user_id,username,account_type', access_token: t })}`).then((r) => r.json()).catch((e) => ({ error: e.message }));
