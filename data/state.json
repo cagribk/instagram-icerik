@@ -112,5 +112,10 @@
   "skipped": [
     "klinik-not|Safra kesesi taşı ve ne zaman ameliyat gerektiği",
     "literaturden|Ameliyat öncesi açlık süreleri (güncel anestezi kılavuzları)"
-  ]
+  ],
+  "library": [],
+  "extra": {
+    "next": "2026-12-21",
+    "idx": 0
+  }
 }
