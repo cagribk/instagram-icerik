@@ -12,7 +12,7 @@ import { ROOT } from './state.js';
 
 const VERSION = process.env.GRAPH_API_VERSION || 'v23.0';
 const ENV_TOKEN = (process.env.IG_ACCESS_TOKEN || '').trim();
-const SECRET = process.env.META_APP_SECRET;
+const SECRET = (process.env.META_APP_SECRET || '').trim();
 const TOKEN_FILE = path.join(ROOT, 'data', 'ig-token.enc');
 
 // ---- Şifreli anahtar deposu ----
@@ -63,7 +63,12 @@ export async function linkFromRedirect(redirectUrl) {
   if (!code) throw new Error(u.searchParams.get('error_description') || 'Adreste "code=" bulunamadı. Girişten sonra açılan sayfanın adresini tam olarak kopyalayın.');
   const redirectUri = u.origin + u.pathname;
   const json = await (await fetch(`${process.env.GRAPH_API_BASE || 'https://graph.facebook.com'}/${VERSION}/oauth/access_token?${new URLSearchParams({ client_id: APP_ID, client_secret: SECRET, redirect_uri: redirectUri, code })}`)).json();
-  if (json.error) throw new Error(`Anahtar alınamadı: ${json.error.message}`);
+  if (json.error) {
+    const hint = /client secret/i.test(json.error.message)
+      ? ` — GitHub'daki META_APP_SECRET ${SECRET.length} karakter${/^[0-9a-f]{32}$/i.test(SECRET) ? ' ve biçimi doğru; ancak bu uygulamanın (Cagri-icerik) App secret değeriyle eşleşmiyor (İstemci jetonu ile karıştırılmış olabilir).' : '; App secret 32 karakterlik bir harf-rakam dizisi olmalı.'}`
+      : '';
+    throw new Error(`Anahtar alınamadı: ${json.error.message}${hint}`);
+  }
   const now = new Date();
   const record = { token: json.access_token, source: 'oauth', refreshedAt: now.toISOString(), expiresAt: json.expires_in ? new Date(now.getTime() + json.expires_in * 1000).toISOString() : null };
   await fs.mkdir(path.dirname(TOKEN_FILE), { recursive: true });
