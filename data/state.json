@@ -17,7 +17,7 @@
       "date": "2026-12-18",
       "topic": "Robotik Cerrahi",
       "requested": false,
-      "status": "approved",
+      "status": "published",
       "createdAt": "2026-12-18T19:29:40.747Z",
       "number": 1,
       "version": 3,
@@ -39,7 +39,9 @@
         35
       ],
       "tgMessageId": 36,
-      "approvedAt": "2026-12-19T15:29:49.115Z"
+      "approvedAt": "2026-12-19T15:29:49.115Z",
+      "mediaId": "18347612086277334",
+      "publishedAt": "2026-12-19T17:15:12.362Z"
     },
     "2026-12-18-post": {
       "id": "2026-12-18-post",
@@ -48,7 +50,7 @@
       "date": "2026-12-18",
       "topic": "Obezite Cerrahisi",
       "requested": false,
-      "status": "approved",
+      "status": "published",
       "createdAt": "2026-12-18T19:30:05.515Z",
       "number": 1,
       "version": 2,
@@ -108,7 +110,9 @@
         30
       ],
       "tgMessageId": 31,
-      "approvedAt": "2026-12-19T15:24:07.633Z"
+      "approvedAt": "2026-12-19T15:24:07.633Z",
+      "mediaId": "18052452812829473",
+      "publishedAt": "2026-12-19T17:15:39.718Z"
     }
   },
   "skipped": [
