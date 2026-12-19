@@ -53,6 +53,7 @@ function pickTopic(series) {
   if (state.topicQueue.length) return { topic: state.topicQueue.shift(), requested: true };
   const live = liveDrafts();
   const usedHere = new Set(live.filter((d) => d.series === series).map((d) => d.topic));
+  for (const k of state.skipped || []) if (k.startsWith(series + '|')) usedHere.add(k.slice(series.length + 1));
   const lastCat = {}, lastTopic = {};
   live.forEach((d, i) => {
     lastTopic[d.topic] = i;
@@ -203,6 +204,26 @@ async function handleCallback(q) {
   }
 }
 
+// "Başka konudan hazırla" gibi istekler konuyu değiştirir; diğer notlar aynı konuda düzeltmedir.
+const RETOPIC = /(başka|farklı|yeni)\s+(bir\s+)?konu|konuyu\s+değiştir|konu\s+değiş/i;
+
+async function revise(d, text) {
+  if (RETOPIC.test(text)) {
+    const old = d.topic;
+    (state.skipped ??= []).push(`${d.series}|${old}`);
+    d.topic = null; // seçimde eski konu hariç tutulur
+    const { topic, requested } = pickTopic(d.series);
+    d.topic = topic;
+    d.requested = requested;
+    d.article = undefined;
+    d.content = undefined;
+    await tg.send(`🔀 Konu değiştiriliyor: “${tg.escHtml(old)}” yerine “${tg.escHtml(topic || 'yeni bir konu')}” hazırlanıyor…`);
+    return buildAndSend(d);
+  }
+  await tg.send(`🔄 “${tg.escHtml(d.topic)}” taslağı notunuza göre yeniden hazırlanıyor: “${tg.escHtml(text)}”`);
+  return buildAndSend(d, text);
+}
+
 async function handleMessage(m) {
   const text = (m.text || m.caption || '').trim();
   // Makale: PDF dosyası ya da bağlantı. Mesajda "story" geçerse story, yoksa gönderi hazırlanır.
@@ -220,10 +241,7 @@ async function handleMessage(m) {
   const replyTo = m.reply_to_message?.message_id;
   const pending = drafts().filter((d) => d.status === 'pending');
   const target = replyTo && pending.find((d) => [d.tgMessageId, ...(d.photoIds || []), ...(d.promptIds || [])].includes(replyTo));
-  if (target) {
-    await tg.send(`🔄 Notunuza göre yeniden hazırlanıyor: “${tg.escHtml(text)}”`);
-    return buildAndSend(target, text);
-  }
+  if (target) return revise(target, text);
   if (text.startsWith('/konu')) {
     const topic = text.replace(/^\/konu(@\w+)?/, '').trim();
     if (!topic) return tg.send('Kullanım: /konu Pilonidal sinüs');
@@ -235,10 +253,7 @@ async function handleMessage(m) {
   if (text.startsWith('/gonderi')) return createDraft('post', { extra: true });
   // Komut olmayan serbest mesaj: tek bekleyen taslak varsa ona düzeltme olarak uygulanır.
   if (text && !text.startsWith('/')) {
-    if (pending.length === 1) {
-      await tg.send(`🔄 “${tg.escHtml(pending[0].topic)}” taslağı notunuza göre yeniden hazırlanıyor: “${tg.escHtml(text)}”`);
-      return buildAndSend(pending[0], text);
-    }
+    if (pending.length === 1) return revise(pending[0], text);
     if (pending.length > 1) return tg.send('Birden fazla taslak onay bekliyor. Hangisini düzeltmek istiyorsanız o taslağın mesajını <b>yanıtlayarak</b> yazın ya da altındaki ✏️ düğmesine basın.');
   }
   return tg.send(HELP);
