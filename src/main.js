@@ -41,6 +41,7 @@ state.extra ??= { next: addDays(state.story.next, 1), idx: 0 };
 const drafts = () => Object.values(state.drafts);
 // Tarihi geçmiş taslak ilk uygun akşam yayınlanır; gösterilen tarih de odur.
 const pubDate = (d) => (d.date < today ? today : d.date);
+const trDay = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long', timeZone: 'UTC' });
 const trDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 
 // ───────────────────────── Taslak üretimi ─────────────────────────
@@ -243,19 +244,24 @@ async function handleCallback(q) {
   if (action === 'ok') {
     d.status = 'approved';
     d.approvedAt = new Date().toISOString();
-    const when = d.date <= today && hour >= PUBLISH_HOUR ? 'birkaç dakika içinde' : `${trDate(pubDate(d))} ${PUBLISH_HOUR}:00'de`;
+    const now = d.date <= today && hour >= PUBLISH_HOUR;
+    const when = now ? 'birkaç dakika içinde' : `${trDay(pubDate(d))}, saat ${PUBLISH_HOUR}:00'de`;
     await tg.answerCallback(q.id, 'Onaylandı');
     await tg.editText(d.tgMessageId, `✅ <b>Onaylandı</b> — ${tg.escHtml(headline(d))}\nKonu: ${tg.escHtml(d.topic)}\nYayın: ${when}.`);
+    await tg.send(`✅ Tamam, onaylandı: <b>${tg.escHtml(headline(d))}</b>\nKonu: ${tg.escHtml(d.topic)}\n📅 Instagram'da ${when} yayınlanacak.`);
   } else if (action === 'no') {
     d.status = 'cancelled';
     await tg.answerCallback(q.id, 'İptal edildi');
     await tg.editText(d.tgMessageId, `❌ <b>İptal edildi</b> — ${tg.escHtml(headline(d))}\nKonu: ${tg.escHtml(d.topic)}`);
+    const nextRegular = EXTRA.includes(d.series) ? '' : `\nSıradaki ${KIND_NAME[d.kind]} taslağı: ${trDay(state[d.kind].next < today ? today : state[d.kind].next)}.`;
+    await tg.send(`❌ Tamam, iptal edildi: <b>${tg.escHtml(headline(d))}</b>\nKonu: ${tg.escHtml(d.topic)}\nBu içerik yayınlanmayacak.${nextRegular}`);
   } else if (action === 'ed') {
     await tg.answerCallback(q.id, 'Düzeltmenizi yazın');
     const ask = await tg.send(`✏️ <b>${tg.escHtml(d.topic)}</b> için ne değişsin?\nBu mesajı yanıtlayarak yazın. Birden fazla isteği tek mesajda yazabilirsiniz.\nÖrnek: <i>"Başlığı daha kısa yap, 2. maddede laparoskopik yerine kapalı ameliyat de, kaynağı kaldır."</i>`, { reply_markup: { force_reply: true, input_field_placeholder: 'Düzeltme isteğiniz…' } });
     (d.promptIds ??= []).push(ask.message_id);
   } else if (action === 're') {
     await tg.answerCallback(q.id, 'Yeniden üretiliyor…');
+    await tg.send(`🔄 Tamam, “${tg.escHtml(d.topic)}” taslağı yeniden hazırlanıyor…`);
     await buildAndSend(d);
   }
 }
