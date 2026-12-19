@@ -1,5 +1,5 @@
 {
-  "tgOffset": 862035688,
+  "tgOffset": 862035696,
   "story": {
     "next": "2026-12-20",
     "seriesIdx": 1
@@ -15,97 +15,102 @@
       "kind": "story",
       "series": "klinik-not",
       "date": "2026-12-18",
-      "topic": "Safra kesesi taşı ve ne zaman ameliyat gerektiği",
+      "topic": "Robotik Cerrahi",
       "requested": false,
       "status": "pending",
       "createdAt": "2026-12-18T19:29:40.747Z",
       "number": 1,
-      "version": 1,
+      "version": 2,
       "content": {
-        "label": "Safra kesesi taşı",
-        "title": "Safra kesesi taşı olan herkes *ameliyat* mı olmalı?",
-        "lead": "Hayır; karar, taşın belirti verip vermediğine ve muayene bulgularına göre verilir.",
+        "label": "Robotik cerrahi",
+        "title": "Ameliyatı *robot* mu yapıyor?",
+        "lead": "Hayır; robot kendi başına hareket etmez, her hareketi konsolda oturan cerrah yönetir.",
         "items": [
-          "**Belirti vermeyen taşlar** çoğu zaman ameliyat gerektirmez; genellikle izlem yeterlidir.",
-          "Tekrarlayan sağ üst karın ağrısı (safra koliği) varsa genellikle **kapalı (laparoskopik) ameliyat** önerilir.",
-          "**Ateş, sarılık veya saatlerce geçmeyen şiddetli ağrı** varsa vakit kaybetmeden acil servise başvurun."
+          "Robotik kollar, cerrahın el hareketlerini **küçük kesilerden** vücudun içine aktarır; sistem kendi başına karar vermez.",
+          "Üç boyutlu, büyütülmüş görüntü ve bilek gibi dönebilen aletler **dar alanlarda hassas çalışmayı** kolaylaştırır.",
+          "Robotik yöntemin size uygun olup olmadığına hastalığınız ve genel sağlık durumunuz değerlendirilerek **muayenede karar verilir**."
         ]
       },
       "overflow": [],
       "images": [
-        "drafts/2026-12-18-story/v1-1.jpg"
+        "drafts/2026-12-18-story/v2-1.jpg"
       ],
       "photoIds": [
-        7
+        24
       ],
-      "tgMessageId": 8
+      "tgMessageId": 25
     },
     "2026-12-18-post": {
       "id": "2026-12-18-post",
       "kind": "post",
       "series": "literaturden",
       "date": "2026-12-18",
-      "topic": "Ameliyat öncesi açlık süreleri (güncel anestezi kılavuzları)",
+      "topic": "Obezite Cerrahisi",
       "requested": false,
       "status": "pending",
       "createdAt": "2026-12-18T19:30:05.515Z",
       "number": 1,
-      "version": 1,
+      "version": 2,
       "content": {
-        "label": "LİTERATÜRDEN",
-        "cover_title": "Ameliyat öncesi *açlık* kaç saat?",
-        "cover_lead": "“Gece yarısından sonra hiçbir şey yok” kuralı artık genel geçer değil.",
+        "label": "Cerrahi Sonrası Vitaminler",
+        "cover_title": "Obezite ameliyatından sonra *vitaminler* neden ömür boyu?",
+        "cover_lead": "Kilo verdikten sonra da süren önemli bir takip var: besin desteği.",
         "slides": [
           {
-            "heading": "Ne zaman *ne kadar*?",
+            "heading": "Eksiklik *neden* gelişir?",
             "style": "numbered",
             "points": [
-              "**Berrak sıvı:** 2 saat öncesine kadar",
-              "**Anne sütü:** 4 saat önce kesilir",
-              "**Hafif yemek, süt, mama:** 6 saat önce",
-              "**Yağlı yemek, et:** 8 saat veya daha önce"
+              "Mide küçülür; **daha az yemek** yenir.",
+              "Bazı yöntemlerde (ör. gastrik bypass) bağırsağın bir kısmı **devre dışı** kalır; emilim azalır.",
+              "Mide asidinin azalması **B12 ve demir** emilimini etkileyebilir.",
+              "Eksiklikler **yıllar sonra** bile ortaya çıkabilir."
             ],
-            "box": "Berrak sıvı: su, posasız meyve suyu, sütsüz çay/kahve."
+            "box": "Kılavuzlar, vitamin düzeylerinin ameliyattan önce de kontrol edilmesini önerir."
           },
           {
-            "heading": "Uzun açlık *neden* önerilmiyor?",
+            "heading": "Kılavuzlar *ne öneriyor*?",
             "style": "check",
             "points": [
-              "Amaç: **aspirasyonu** (mide içeriğinin akciğere kaçması) önlemek",
-              "Uzun açlık **susuzluk ve halsizlik** yapabilir",
-              "**Diyabet, reflü, gebelik, acil ameliyat** süreleri değiştirebilir"
+              "Günlük **multivitamin-mineral** desteği, ömür boyu.",
+              "Kemik sağlığı için **kalsiyum ve D vitamini**.",
+              "**B12 ve demir** düzeylerinin düzenli kontrolü.",
+              "Kan tahlilleriyle **düzenli takip**; dozu hekiminiz belirler."
             ],
-            "box": "Ekibinizin talimatı her zaman önceliklidir."
+            "box": "Sürekli kusma, uyuşma-karıncalanma veya dengesizlik varsa gecikmeden hekime başvurun; B1 eksikliği olabilir."
           }
         ],
-        "summary": "Hedef uzun değil, *güvenli* açlık.",
-        "cta": "**Kaydedin**; ameliyat olacak yakınınızla **paylaşın**.",
-        "source": "ASA, 2017; ASA, 2023",
-        "caption": "“Gece yarısından sonra hiçbir şey yok” kuralını çoğumuz biliriz. Güncel anestezi kılavuzları sağlıklı bireylerde daha kısa süreler öneriyor. 🩺\n\nAmaç, mide içeriğinin akciğere kaçmasını (aspirasyon) önlemek. Gereğinden uzun açlık ise susuzluk ve halsizlik yapabilir.\n\nDiyabet, reflü, gebelik, acil ameliyat ve bazı ilaçlar bu süreleri değiştirebilir. Kullandığınız tüm ilaçları ekibinize söyleyin. 💧\n\nℹ️ Genel bilgilendirme amaçlıdır. Size özel talimatı ameliyat ve anestezi ekibiniz verir.",
+        "summary": "Obezite cerrahisinin faydası, *ömür boyu* süren düzenli takiple korunur.",
+        "cta": "Bu notu **kaydedin**; ihtiyacı olanla **paylaşın**.",
+        "source": "ASMBS Beslenme Kılavuzu, 2019 güncellemesi",
+        "caption": "Obezite cerrahisi bir başlangıçtır; sonrasında düzenli takip gerekir. 📚\n\nMide küçüldüğü ve bazı yöntemlerde emilim azaldığı için vitamin ve mineral eksiklikleri gelişebilir. B12, demir, kalsiyum ve D vitamini en sık izlenenler arasındadır. Bu eksiklikler bazen yıllar sonra ortaya çıkar.\n\nGüncel kılavuzlar ömür boyu multivitamin-mineral desteği ve düzenli kan tahlili kontrolü önerir. Hangi takviyenin hangi dozda kullanılacağı, ameliyat yöntemine ve tahlil sonuçlarına göre hekim tarafından belirlenir.\n\nSürekli kusma, el-ayakta uyuşma veya dengesizlik gibi belirtiler gecikmeden değerlendirilmelidir. 🩺\n\nBilgilendirme: Bu içerik genel bilgilendirme amaçlıdır; tanı ve tedavi yerine geçmez. Size uygun yaklaşım ancak muayene ile belirlenir.",
         "hashtags": [
-          "#ameliyatöncesi",
-          "#açlıksüresi",
-          "#anestezi",
-          "#genelcerrahi",
-          "#hastabilgilendirme",
-          "#literatürden",
-          "#sağlıklıbilgi"
+          "#obezitecerrahisi",
+          "#metabolikcerrahi",
+          "#tüpmide",
+          "#gastrikbypass",
+          "#vitamineksikliği",
+          "#sağlıklıbeslenme",
+          "#genelcerrahi"
         ]
       },
       "overflow": [],
       "images": [
-        "drafts/2026-12-18-post/v1-1.jpg",
-        "drafts/2026-12-18-post/v1-2.jpg",
-        "drafts/2026-12-18-post/v1-3.jpg",
-        "drafts/2026-12-18-post/v1-4.jpg"
+        "drafts/2026-12-18-post/v2-1.jpg",
+        "drafts/2026-12-18-post/v2-2.jpg",
+        "drafts/2026-12-18-post/v2-3.jpg",
+        "drafts/2026-12-18-post/v2-4.jpg"
       ],
       "photoIds": [
-        9,
-        10,
-        11,
-        12
+        27,
+        28,
+        29,
+        30
       ],
-      "tgMessageId": 13
+      "tgMessageId": 31
     }
-  }
+  },
+  "skipped": [
+    "klinik-not|Safra kesesi taşı ve ne zaman ameliyat gerektiği",
+    "literaturden|Ameliyat öncesi açlık süreleri (güncel anestezi kılavuzları)"
+  ]
 }
