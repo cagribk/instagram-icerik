@@ -26,6 +26,11 @@ if (token) {
     if (!json.ok) console.log(`Telegram hatası: ${json.description} (TELEGRAM_BOT_TOKEN doğru mu?)`);
     else console.log(json.result.length ? 'Telegram: yeni mesaj var.' : 'Telegram: yeni mesaj yok.');
     if (json.result?.length) reasons.push('Telegram mesajı');
+    // Teşhis: webhook ve bekleyen güncellemeler (içerik yazılmaz)
+    const wh = await (await fetch(`https://api.telegram.org/bot${token}/getWebhookInfo`)).json();
+    console.log(`Webhook: ${wh.result?.url ? 'AYARLI (' + new URL(wh.result.url).host + ')' : 'yok'}, bekleyen: ${wh.result?.pending_update_count}, allowed: ${JSON.stringify(wh.result?.allowed_updates || null)}${wh.result?.last_error_message ? ', son hata: ' + wh.result.last_error_message : ''}`);
+    const all = await (await fetch(`https://api.telegram.org/bot${token}/getUpdates`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ limit: 10, timeout: 0, allowed_updates: ['message', 'callback_query'] }) })).json();
+    console.log(`Kayıtlı offset ${state.tgOffset}; Telegram'daki güncellemeler: ${(all.result || []).map((u) => u.update_id + ':' + Object.keys(u).filter((k) => k !== 'update_id').join('')).join(', ') || 'yok'}${all.ok ? '' : ' HATA ' + all.description}`);
   } catch { reasons.push('Telegram kontrol edilemedi'); }
 }
 
