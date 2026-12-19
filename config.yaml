@@ -20,36 +20,74 @@ yorumlar_kapali: true
 # Seriler sırayla döner: Klinik Not → Literatürden → Sık Sorulanlar → ...
 seriler: [klinik-not, literaturden, sik-sorulanlar]
 
-# Konu havuzu. Her seri için sıradaki kullanılmamış konu seçilir.
-# Havuz biterse yapay zekâ yeni konu önerir.
-# Telegram'dan "/konu Pilonidal sinüs" yazarak da sıraya konu ekleyebilirsiniz.
-konular:
-  klinik-not:
-    - Safra kesesi taşı ve ne zaman ameliyat gerektiği
-    - Apandisit belirtileri
-    - Kasık fıtığında ameliyat zamanlaması
-    - Göbek fıtığı
-    - Hemoroid tedavi seçenekleri
-    - Anal fissür
-    - Pilonidal sinüs
-    - Tiroid nodülleri ve ameliyat kararı
-    - Meme kitlesi fark edildiğinde yapılması gerekenler
-    - Kolon kanseri taraması ve kolonoskopi
-    - Median arkuat ligament sendromu (MALS)
-    - Obezite cerrahisine kimler uygundur
-  literaturden:
-    - Ameliyat öncesi açlık süreleri (güncel anestezi kılavuzları)
-    - Ameliyat sonrası hızlandırılmış iyileşme (ERAS) protokolleri
-    - Komplike olmayan apandisitte antibiyotik tedavisi
-    - Kasık fıtığı onarımında yöntem seçimi
-    - Ameliyat sonrası erken mobilizasyonun önemi
-    - Ameliyat öncesi sigarayı bırakmanın komplikasyonlara etkisi
-    - Laparoskopik ve açık cerrahi karşılaştırması
-  sik-sorulanlar:
-    - Kasık fıtığı kendiliğinden geçer mi?
-    - Safra kesesi alınınca sindirim bozulur mu?
-    - Ameliyattan sonra ne zaman banyo yapabilirim?
-    - Ameliyat sonrası ne zaman araba kullanabilirim?
-    - Laparoskopik ameliyat iz bırakır mı?
-    - Hemoroid kendiliğinden geçer mi?
-    - Ameliyattan sonra ne zaman spora başlayabilirim?
+# Konu havuzu: hekimin ameliyatları ve ilgi alanları. Her seri bu listeden konu seçer;
+# aynı alan her seride (Klinik Not, Literatürden, Sık Sorulanlar) bir kez, farklı açıdan işlenir.
+# Seçim kategoriler arasında dönüşümlü yapılır (art arda aynı kategori gelmez).
+# Telegram'dan "/konu Mide balonu kimlere uygun" yazarak sıraya özel konu ekleyebilirsiniz.
+alanlar:
+  "Robotik ve Laparoskopik Cerrahi":
+    - "Robotik Cerrahi"
+    - "Laparoskopik Cerrahi (Kapalı Ameliyat)"
+    - "Robotik Obezite Cerrahisi"
+    - "Robotik Revizyonel Obezite Cerrahisi"
+    - "Robotik Mide Cerrahisi"
+    - "Robotik Karaciğer Cerrahisi"
+    - "Robotik Pankreas Cerrahisi"
+    - "Robotik Reflü ve Mide Fıtığı Cerrahisi"
+  "Obezite ve Metabolik Cerrahi":
+    - "Obezite Cerrahisi"
+    - "Metabolik Cerrahi (Tip 2 Diyabet Cerrahisi)"
+    - "Tüp Mide Ameliyatı (Sleeve Gastrektomi)"
+    - "Gastrik Bypass Ameliyatı (Roux-en-Y)"
+    - "Mini Gastrik Bypass (OAGB)"
+    - "Single Anastomosis Sleeve-İleal Bypass (SASİ)"
+    - "Revizyonel Obezite Cerrahisi"
+    - "Tüp Mide Sonrası Tekrar Kilo Alımının Tedavisi"
+    - "Tüp Mide Sonrası Reflü Cerrahisi"
+    - "Tüp Mide Sonrası Mide Darlığı ve Mide Dönmesi (Twist) Tedavisi"
+    - "Mide Balonu"
+    - "Ameliyatsız Obezite Tedavisi"
+    - "Obezitede İlaç Tedavisi ve Kilo Yönetimi"
+  "Karaciğer Cerrahisi":
+    - "Karaciğer Cerrahisi"
+    - "Laparoskopik Karaciğer Cerrahisi"
+    - "Karaciğer Kanseri Cerrahisi"
+    - "Karaciğer Metastazlarının Cerrahi Tedavisi"
+    - "Karaciğer Kist Hidatik Cerrahisi"
+    - "İyi Huylu Karaciğer Tümörlerinin Cerrahisi"
+    - "Karaciğer Rezeksiyonu (Hepatektomi)"
+  "Pankreas Cerrahisi":
+    - "Pankreas Cerrahisi"
+    - "Laparoskopik Pankreas Cerrahisi"
+    - "Pankreas Kanseri Cerrahisi"
+    - "Whipple Ameliyatı (Pankreatikoduodenektomi)"
+    - "Distal Pankreatektomi"
+    - "Total Pankreatektomi"
+    - "Pankreas Kistleri ve Kistik Tümörlerinin Cerrahisi"
+    - "Pankreas Nöroendokrin Tümörlerinin Cerrahisi"
+    - "Kronik Pankreatit Cerrahisi"
+    - "Pankreas Psödokisti Tedavisi"
+  "Safra Kesesi ve Safra Yolları Cerrahisi":
+    - "Laparoskopik Safra Kesesi Ameliyatı (Kolesistektomi)"
+    - "Safra Kesesi Taşı Tedavisi"
+    - "Safra Kesesi Poliplerinin Cerrahi Tedavisi"
+    - "Safra Kesesi Kanseri Cerrahisi"
+    - "Safra Yolu Kanseri (Kolanjiyokarsinom) Cerrahisi"
+    - "Klatskin Tümörü Cerrahisi"
+  "Mide, Yemek Borusu ve Reflü Cerrahisi":
+    - "Mide Kanseri Cerrahisi"
+    - "Laparoskopik Mide Kanseri Cerrahisi"
+    - "Total ve Subtotal Gastrektomi"
+    - "Proksimal Gastrektomi ve Double-Tract Rekonstrüksiyon"
+    - "Mide GIST Cerrahisi"
+    - "Mide Tümörlerinin Cerrahi Tedavisi"
+    - "Laparoskopik Reflü Cerrahisi (Fundoplikasyon)"
+    - "Mide Fıtığı Ameliyatı (Hiatal Herni)"
+    - "Dev Mide Fıtığı (Paraözofageal Herni) Cerrahisi"
+    - "Tekrarlayan Reflü ve Mide Fıtığı Cerrahisi"
+    - "Akalazya Cerrahisi (Heller Miyotomi)"
+    - "Gastroparezi (Mide Felci) Tedavisi"
+    - "Mide Boşalma Bozukluklarının Cerrahi Tedavisi"
+  "Nadir Görülen Hastalıkların Cerrahisi":
+    - "Median Arkuat Ligament Sendromu (MALS) Cerrahisi"
+    - "Superior Mezenterik Arter Sendromu (SMA Sendromu / Wilkie Sendromu) Cerrahisi"

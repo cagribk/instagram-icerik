@@ -106,6 +106,7 @@ function systemPrompt(profile) {
   return `Siz, ${profile.ad} (${profile.unvan}) adına Instagram içeriği hazırlayan bir tıbbi içerik editörüsünüz. Her içerik yayından önce hekimin kendisi tarafından kontrol edilip onaylanacak.
 
 Hedef kitle: Çoğunlukla hastalar ve halk; zaman zaman meslektaşlar.
+${profile.alanlar?.length ? `Hekimin uzmanlık ve ilgi alanları (içerikler bu eksende olmalı): ${profile.alanlar.join('; ')}.` : ''}
 
 Kurallar:
 - Tıbbi bilgi güncel kılavuzlarla uyumlu, doğru ve ihtiyatlı olsun. Emin olmadığınız ayrıntıyı yazmayın; genel ama doğru ifadeyi tercih edin.
@@ -129,7 +130,9 @@ function userPrompt({ kind, series, topic, history, feedback, previous, errors, 
   let s = `Hazırlanacak içerik: ${kind === 'post' ? 'Instagram kaydırmalı gönderi (kapak + 2 içerik karesi + özet karesi)' : 'Instagram story (tek görsel)'}\n`;
   s += `Seri: ${SERIES_DESC[series]}\n`;
   if (article) s += `\n${ARTICLE_RULES}\n`;
-  else s += topic ? `Konu: ${topic}\n` : `Konu: Genel cerrahi alanından, aşağıdaki geçmiş konulardan farklı, hastalar için faydalı bir konu seçin.\n`;
+  else s += topic
+    ? `Konu: ${topic}\nKonu bir hastalık, ameliyat ya da tedavi alanıdır; bu seriye uygun, belirli ve ilgi çekici bir açı seçin (ör. hastalık nedir, kimlere uygulanır, iyileşme süreci, güncel kanıt, sık sorulan bir soru). Aynı alan daha önce başka bir seride işlendiyse farklı bir açıdan ele alın.\n`
+    : `Konu: Hekimin ilgi alanlarından, aşağıdaki geçmiş konulardan farklı, hastalar için faydalı bir konu seçin.\n`;
   if (article?.type === 'text') s += `\nMakale (${article.url}) sayfasının metni:\n<makale>\n${article.text}\n</makale>\n`;
   if (history?.length) s += `\nDaha önce işlenen konular (tekrar etmeyin, aynı açıdan ele almayın):\n- ${history.slice(-30).join('\n- ')}\n`;
   if (previous) s += `\nÖnceki taslak:\n${JSON.stringify(previous, null, 2)}\n`;

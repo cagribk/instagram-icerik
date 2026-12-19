@@ -11,7 +11,8 @@ import * as tg from './telegram.js';
 import * as ig from './instagram.js';
 
 const cfg = YAML.parse(await fs.readFile(path.join(ROOT, 'config.yaml'), 'utf8'));
-const profile = { ad: cfg.profil.ad, unvan: cfg.profil.unvan };
+const AREAS = Object.entries(cfg.alanlar || {}).flatMap(([cat, list]) => (list || []).map((t) => ({ cat, t })));
+const profile = { ad: cfg.profil.ad, unvan: cfg.profil.unvan, alanlar: Object.keys(cfg.alanlar || {}) };
 const renderProfile = { name: cfg.profil.ad, title: cfg.profil.unvan, disclaimer: cfg.profil.uyari };
 const SERIES_NAME = { 'klinik-not': 'Klinik Not', literaturden: 'Literatürden', 'sik-sorulanlar': 'Sık Sorulanlar' };
 const KIND_NAME = { story: 'story', post: 'gönderi' };
@@ -37,14 +38,32 @@ const trDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('tr-TR', { d
 
 // ───────────────────────── Taslak üretimi ─────────────────────────
 
+const liveDrafts = () => drafts()
+  .filter((d) => !['cancelled', 'expired'].includes(d.status) && d.topic)
+  .sort((a, b) => (a.createdAt || a.id).localeCompare(b.createdAt || b.id));
+
+// Yapay zekâya geçmiş olarak verilir: "konu (seri)".
 function usedTopics() {
-  return drafts().filter((d) => !['cancelled', 'expired'].includes(d.status)).map((d) => d.topic).filter(Boolean);
+  return liveDrafts().map((d) => `${d.topic} (${SERIES_NAME[d.series] || d.series})`);
 }
 
+// Her alan her seride bir kez işlenir. Kategoriler dönüşümlü gelir; kategori içinde
+// hiç işlenmemiş ya da en uzun süredir işlenmemiş alan önce seçilir.
 function pickTopic(series) {
   if (state.topicQueue.length) return { topic: state.topicQueue.shift(), requested: true };
-  const used = new Set(usedTopics());
-  return { topic: (cfg.konular?.[series] || []).find((t) => !used.has(t)) || null, requested: false };
+  const live = liveDrafts();
+  const usedHere = new Set(live.filter((d) => d.series === series).map((d) => d.topic));
+  const lastCat = {}, lastTopic = {};
+  live.forEach((d, i) => {
+    lastTopic[d.topic] = i;
+    const a = AREAS.find((x) => x.t === d.topic);
+    if (a) lastCat[a.cat] = i;
+  });
+  const cands = AREAS.filter((a) => !usedHere.has(a.t));
+  if (!cands.length) return { topic: null, requested: false };
+  const score = (a) => [lastCat[a.cat] ?? -1, lastTopic[a.t] ?? -1];
+  cands.sort((x, y) => { const [a1, a2] = score(x), [b1, b2] = score(y); return a1 - b1 || a2 - b2; });
+  return { topic: cands[0].t, requested: false };
 }
 
 function seriesNumber(series, exceptId) {
@@ -82,7 +101,7 @@ async function loadArticle(ref) {
 }
 
 async function buildAndSend(d, feedback) {
-  const args = { kind: d.kind, series: d.series, topic: d.topic, history: usedTopics().filter((t) => t !== d.topic), feedback, previous: feedback ? d.content : undefined, profile, article: await loadArticle(d.article) };
+  const args = { kind: d.kind, series: d.series, topic: d.topic, history: usedTopics(), feedback, previous: feedback ? d.content : undefined, profile, article: await loadArticle(d.article) };
   let content = await generator.generate(args);
   if (d.article) d.topic = content.label;
   d.topic ??= content.label;
