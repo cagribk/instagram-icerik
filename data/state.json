@@ -1,5 +1,5 @@
 {
-  "tgOffset": 862035696,
+  "tgOffset": 862035705,
   "story": {
     "next": "2026-12-20",
     "seriesIdx": 1
@@ -20,7 +20,7 @@
       "status": "pending",
       "createdAt": "2026-12-18T19:29:40.747Z",
       "number": 1,
-      "version": 2,
+      "version": 3,
       "content": {
         "label": "Robotik cerrahi",
         "title": "Ameliyatı *robot* mu yapıyor?",
@@ -33,12 +33,12 @@
       },
       "overflow": [],
       "images": [
-        "drafts/2026-12-18-story/v2-1.jpg"
+        "drafts/2026-12-18-story/v3-1.jpg"
       ],
       "photoIds": [
-        24
+        35
       ],
-      "tgMessageId": 25
+      "tgMessageId": 36
     },
     "2026-12-18-post": {
       "id": "2026-12-18-post",
@@ -47,7 +47,7 @@
       "date": "2026-12-18",
       "topic": "Obezite Cerrahisi",
       "requested": false,
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-18T19:30:05.515Z",
       "number": 1,
       "version": 2,
@@ -106,7 +106,8 @@
         29,
         30
       ],
-      "tgMessageId": 31
+      "tgMessageId": 31,
+      "approvedAt": "2026-12-19T15:24:07.633Z"
     }
   },
   "skipped": [
