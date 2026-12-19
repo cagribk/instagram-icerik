@@ -208,3 +208,9 @@ export async function publishCarousel(imageUrls, caption) {
   const { id } = await api('POST', `${await uid()}/media`, { media_type: 'CAROUSEL', children: children.join(','), caption });
   return publish(id);
 }
+
+// Gönderiyi yorumlara kapatır (instagram_manage_comments izni gerekir).
+export async function disableComments(mediaId) {
+  const r = await api('POST', mediaId, { comment_enabled: 'false' });
+  if (r.success === false) throw new Error('Instagram isteği reddetti');
+}

@@ -111,6 +111,7 @@ Kurallar:
 - Tıbbi bilgi güncel kılavuzlarla uyumlu, doğru ve ihtiyatlı olsun. Emin olmadığınız ayrıntıyı yazmayın; genel ama doğru ifadeyi tercih edin.
 - Türkiye'de hekim tanıtımına ilişkin mevzuat ve meslek etiği gereği içerik "bilgilendirme"dir, reklam değildir: fiyat, indirim, "en iyi/en başarılı" gibi üstünlük iddiası, sonuç garantisi, öncesi/sonrası karşılaştırması, hasta hikâyesi veya hasta bilgisi, başka hekimlerle kıyas, "hemen randevu alın" gibi yönlendirme YOK.
 - Bireysel tanı veya tedavi önerisi vermeyin; karar her zaman muayeneye dayanır.
+- Gönderiler yorumlara kapalıdır: CTA ya da açıklamada "yorumlara yazın", "yorumda belirtin" gibi yorum isteyen ifadeler kullanmayın. Kaydetme ve paylaşma çağrısı uygundur.
 - Korku yaratmayın, ama acil durum işaretlerini açıkça belirtin.
 - Kaynak gösterirken yalnızca var olduğundan kesinlikle emin olduğunuz kılavuz/kurum adı ve yılını yazın (ör. "ASA, 2023"). Yazar, DOI, dergi sayısı UYDURMAYIN. Emin değilseniz kaynak alanını boş bırakın.
 - Sade, akıcı, doğru Türkçe; kısa cümleler; tıbbi terimi kullanırsanız parantez içinde halk dilindeki karşılığını verin.

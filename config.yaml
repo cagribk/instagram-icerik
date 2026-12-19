@@ -14,6 +14,9 @@ takvim:
   # Onaylanan içerikler bu saatte (Türkiye saati) ya da sonrasında yayınlanır.
   yayin_saati: 20
 
+# Gönderiler yayınlandıktan hemen sonra yorumlara kapatılır (story'lerde yorum yoktur).
+yorumlar_kapali: true
+
 # Seriler sırayla döner: Klinik Not → Literatürden → Sık Sorulanlar → ...
 seriler: [klinik-not, literaturden, sik-sorulanlar]
 

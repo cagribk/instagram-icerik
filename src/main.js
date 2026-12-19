@@ -288,7 +288,12 @@ async function publishDue() {
         : await ig.publishCarousel(urls, `${d.content.caption}\n\n${d.content.hashtags.join(' ')}`);
       d.status = 'published';
       d.publishedAt = new Date().toISOString();
-      await tg.send(`📢 <b>Yayınlandı</b> — ${tg.escHtml(headline(d))}\nKonu: ${tg.escHtml(d.topic)}`);
+      let note = '';
+      if (d.kind === 'post' && cfg.yorumlar_kapali !== false) {
+        try { await ig.disableComments(d.mediaId); note = '\n🔒 Yorumlar kapatıldı.'; }
+        catch (e) { note = `\n⚠️ Yorumlar kapatılamadı, Instagram'dan elle kapatın: ${tg.escHtml(e.message)}`; }
+      }
+      await tg.send(`📢 <b>Yayınlandı</b> — ${tg.escHtml(headline(d))}\nKonu: ${tg.escHtml(d.topic)}${note}`);
     } catch (e) {
       d.publishErrors = (d.publishErrors || 0) + 1;
       if (d.publishErrors >= 3) d.status = 'failed';
