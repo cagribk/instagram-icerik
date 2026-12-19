@@ -1,0 +1,45 @@
+name: Instagram bağla
+
+on:
+  workflow_dispatch:
+    inputs:
+      adres:
+        description: "Meta'da giriş yaptıktan sonra açılan sayfanın tam adresi (…?code=… ile biten)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-icerik
+
+jobs:
+  bagla:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Giriş kodunu süresiz anahtara çevir
+        run: node src/instagram-bagla.js
+        env:
+          BAGLANTI_ADRESI: ${{ inputs.adres }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Bağlantıyı dene, sonucu Telegram'a gönder
+        run: node src/kurulum-instagram.js
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Anahtarı (şifreli) kaydet
+        run: |
+          git config user.name "instagram-bot"
+          git config user.email "instagram-bot@users.noreply.github.com"
+          git add -A data
+          git diff --cached --quiet || git commit -m "Instagram bağlandı (anahtar şifreli)"
+          git pull --rebase --quiet && git push

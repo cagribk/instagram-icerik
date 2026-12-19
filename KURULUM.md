@@ -54,9 +54,10 @@ Meta'nın geliştirici sitesine girmek için bir Facebook hesabı gerekiyor. Bu 
    - İşletme portföyü istenirse **+ Business portfolio** ile yeni bir portföy oluşturun (ad özel karakter içermemeli, ör. `Cagri Buyukkasap Genel Cerrahi`).
 5. **Instagram Tester** rolü: **Roles** bölümünde hesabınızı (ör. `drcagribuyukkasap`) **Instagram Tester** olarak ekleyin. Ardından **instagram.com/accounts/manage_access/ → Tester Invites** sayfasında daveti kabul edin.
 6. **1. Configure your app** kısmında **Create new configuration** ile bir yapılandırma oluşturun: sistem kullanıcısı anahtarı (süresiz), varlık olarak Instagram hesabınız, izinler varsayılan.
-7. **2. Generate access tokens** kısmında hesabınızın yanındaki **Generate token** düğmesine basın ve anahtarı kopyalayın.
-8. GitHub'da `IG_ACCESS_TOKEN` adıyla gizli değişken olarak ekleyin.
-9. **Actions → Instagram bağlantı testi → Run workflow** yolunu izleyin. Telegram'a **"✅ Instagram bağlandı: @hesabınız"** mesajı gelmeli.
+7. **App settings → Temel** sayfasındaki **App secret** değerini (Show) GitHub'a `META_APP_SECRET` adıyla ekleyin.
+8. Instagram API kurulum sayfasındaki **Redirect URL** alanına `https://github.com/cagribk/instagram-icerik/` yazıp **Save** deyin. Altında bir **Login URL** belirir.
+9. Login URL'yi açın, Facebook/Instagram ile giriş yapın, **drcagribuyukkasap** hesabını seçip onaylayın. GitHub depo sayfasına dönersiniz; adres çubuğundaki **tam adresi** (…?code=… ile biten) kopyalayın.
+10. **Actions → Instagram bağla → Run workflow** yolunu izleyin, kopyaladığınız adresi kutuya yapıştırıp çalıştırın. Kod birkaç dakika içinde geçersiz olduğundan bunu hemen yapın. Telegram'a **"✅ Instagram bağlandı"** mesajı gelir. Süresiz anahtar depoda şifreli saklanır.
 
 Sistem iki tür anahtarla çalışır:
 - **EAA…** ile başlayan sistem kullanıcısı anahtarı (yukarıdaki yol) süresizdir; başka bir şey gerekmez. Instagram hesap kimliği anahtardan otomatik bulunur; gerekirse `IG_USER_ID` gizli değişkeniyle elle verilebilir.

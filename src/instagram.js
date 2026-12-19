@@ -1,11 +1,12 @@
 // Instagram API (Facebook sayfası gerekmez).
 // Gerekli gizli değişkenler:
-//   IG_ACCESS_TOKEN  : Meta geliştirici panelinde üretilen uzun süreli anahtar (60 gün geçerli)
+//   IG_ACCESS_TOKEN  : Meta panelinde üretilen anahtar (ya da "Instagram bağla" iş akışıyla alınan süresiz anahtar)
 //   META_APP_SECRET  : Uygulamanın gizli anahtarı — yenilenen anahtarı şifreli saklamak için kullanılır
 // Anahtar 60 günde bir dolduğu için sistem onu kendiliğinden yeniler ve
 // data/ig-token.enc dosyasında ŞİFRELİ saklar (depo herkese açık olsa da okunamaz).
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
+import fsSync from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './state.js';
 
@@ -13,18 +14,6 @@ const VERSION = process.env.GRAPH_API_VERSION || 'v23.0';
 const ENV_TOKEN = (process.env.IG_ACCESS_TOKEN || '').trim();
 const SECRET = process.env.META_APP_SECRET;
 const TOKEN_FILE = path.join(ROOT, 'data', 'ig-token.enc');
-
-// İki tür anahtar desteklenir:
-//  - "IG…" ile başlayan Instagram anahtarı: graph.instagram.com, 60 gün geçerli, kendiliğinden yenilenir.
-//  - "EAA…" ile başlayan sistem kullanıcısı anahtarı (Unified login yapılandırması): graph.facebook.com,
-//    süresi dolmaz; Instagram hesap kimliği IG_USER_ID ile verilir.
-export const tokenType = () => (ENV_TOKEN.startsWith('IG') ? 'instagram' : 'facebook');
-const DEFAULT_HOST = tokenType() === 'instagram' ? 'https://graph.instagram.com' : 'https://graph.facebook.com';
-const ROOT_BASE = process.env.GRAPH_API_BASE || DEFAULT_HOST;
-const BASE = `${ROOT_BASE}/${VERSION}`;
-const IG_USER_ID = (process.env.IG_USER_ID || '').trim(); // boşsa anahtardan bulunur
-
-export const enabled = () => Boolean(ENV_TOKEN && (tokenType() === 'facebook' || SECRET));
 
 // ---- Şifreli anahtar deposu ----
 const key = () => crypto.createHash('sha256').update('ig-token:' + SECRET).digest();
@@ -43,6 +32,45 @@ function decrypt(b64) {
   return JSON.parse(Buffer.concat([d.update(buf.subarray(28)), d.final()]).toString('utf8'));
 }
 
+
+function readStoredSync() {
+  if (!SECRET) return null;
+  try { return decrypt(fsSync.readFileSync(TOKEN_FILE, 'utf8').trim()); } catch { return null; }
+}
+
+// Anahtar kaynakları (öncelik sırasıyla):
+//  1. "Instagram bağla" iş akışıyla giriş bağlantısından alınıp data/ig-token.enc içinde şifreli saklanan
+//     süresiz işletme anahtarı (graph.facebook.com).
+//  2. IG_ACCESS_TOKEN: "IG…" ile başlıyorsa Instagram anahtarı (graph.instagram.com, 60 gün, kendiliğinden yenilenir);
+//     "EAA…" ise Facebook Graph anahtarı (graph.facebook.com).
+const STORED = readStoredSync();
+const LINKED = STORED?.source === 'oauth' ? STORED.token : null;
+export const tokenType = () => (LINKED ? 'facebook' : ENV_TOKEN.startsWith('IG') ? 'instagram' : 'facebook');
+const DEFAULT_HOST = tokenType() === 'instagram' ? 'https://graph.instagram.com' : 'https://graph.facebook.com';
+const ROOT_BASE = process.env.GRAPH_API_BASE || DEFAULT_HOST;
+const BASE = `${ROOT_BASE}/${VERSION}`;
+const IG_USER_ID = (process.env.IG_USER_ID || '').trim(); // boşsa anahtardan bulunur
+const APP_ID = (process.env.META_APP_ID || '').trim() || '942568562183210'; // Cagri-icerik (gizli değil)
+
+export const enabled = () => Boolean(LINKED || (ENV_TOKEN && (tokenType() === 'facebook' || SECRET)));
+export const linked = () => Boolean(LINKED);
+
+// Giriş bağlantısından dönen adresteki "code" değerini süresiz anahtarla değiştirir ve şifreli saklar.
+export async function linkFromRedirect(redirectUrl) {
+  if (!SECRET) throw new Error('META_APP_SECRET gizli değişkeni gerekli (App settings → Temel → App secret).');
+  const u = new URL(redirectUrl.trim().replace(/#.*$/, ''));
+  const code = u.searchParams.get('code');
+  if (!code) throw new Error(u.searchParams.get('error_description') || 'Adreste "code=" bulunamadı. Girişten sonra açılan sayfanın adresini tam olarak kopyalayın.');
+  const redirectUri = u.origin + u.pathname;
+  const json = await (await fetch(`${process.env.GRAPH_API_BASE || 'https://graph.facebook.com'}/${VERSION}/oauth/access_token?${new URLSearchParams({ client_id: APP_ID, client_secret: SECRET, redirect_uri: redirectUri, code })}`)).json();
+  if (json.error) throw new Error(`Anahtar alınamadı: ${json.error.message}`);
+  const now = new Date();
+  const record = { token: json.access_token, source: 'oauth', refreshedAt: now.toISOString(), expiresAt: json.expires_in ? new Date(now.getTime() + json.expires_in * 1000).toISOString() : null };
+  await fs.mkdir(path.dirname(TOKEN_FILE), { recursive: true });
+  await fs.writeFile(TOKEN_FILE, encrypt(record) + '\n');
+  return record;
+}
+
 async function readStored() {
   try { return decrypt((await fs.readFile(TOKEN_FILE, 'utf8')).trim()); } catch { return null; }
 }
@@ -50,6 +78,7 @@ async function readStored() {
 let cached;
 async function token() {
   if (cached) return cached;
+  if (LINKED) return (cached = LINKED);
   const stored = await readStored();
   // GitHub'daki anahtar değiştirildiyse (yeniden üretildiyse) yenisi geçerlidir.
   cached = stored && stored.source === hash(ENV_TOKEN) ? stored.token : ENV_TOKEN;
