@@ -88,7 +88,13 @@ function draftText(d) {
   const c = d.content;
   let t = `📝 <b>${tg.escHtml(headline(d))}</b>${d.article ? ' · 📄 makaleden' : ''}\nKonu: ${tg.escHtml(d.topic)}\nYayın: ${trDate(pubDate(d))}, ${PUBLISH_HOUR}:00 (onaylarsanız)`;
   if (d.kind === 'post') t += `\n\n<b>Açıklama metni:</b>\n<blockquote expandable>${tg.escHtml(c.caption)}\n\n${tg.escHtml(c.hashtags.join(' '))}</blockquote>`;
-  if (c.source) t += `\n\n⚠️ Kaynak: <i>${tg.escHtml(c.source)}</i> — lütfen doğrulayın.`;
+  const v = c.ref_verified;
+  if (v) {
+    const link = v.doi ? `https://doi.org/${v.doi}` : `https://pubmed.ncbi.nlm.nih.gov/${v.pmid}/`;
+    t += `\n\n✅ <b>Kaynak doğrulandı</b> (${v.db}): <a href="${tg.escHtml(link)}">${tg.escHtml(v.title)}</a>\nGörselde: <i>${tg.escHtml(c.source)}</i>`;
+  } else if (c.ref_problem) {
+    t += `\n\n⚠️ <b>Kaynak doğrulanamadı</b>: ${tg.escHtml(c.ref_problem)}${c.source ? `\nGörselde: <i>${tg.escHtml(c.source)}</i> — lütfen kontrol edin.` : '\nGörsel kaynaksız hazırlandı. "Başka konudan hazırla" ya da "şu kılavuza dayan: …" yazabilirsiniz.'}`;
+  } else if (c.source) t += `\n\n⚠️ Kaynak: <i>${tg.escHtml(c.source)}</i> — lütfen doğrulayın.`;
   if (d.overflow?.length) t += `\n\n⚠️ Metin görsele tam sığmamış olabilir: ${tg.escHtml(d.overflow.join(', '))}`;
   t += `\n\n✏️ Düzeltme için <b>✏️ Düzeltme iste</b> düğmesine basın ya da bu mesajı yanıtlayıp yazın (ör. "3. maddeyi daha sade yaz").`;
   return t;

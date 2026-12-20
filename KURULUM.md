@@ -102,6 +102,7 @@ Bütün ayarlar `config.yaml` dosyasında: adınız, unvanınız, paylaşım sı
 ## Story takvimi
 
 - Normal story (Klinik Not / Literatürden / Sık Sorulanlar) iki günde bir.
+- **Literatürden** içerikleri tek bir gerçek kaynağa (güncel kılavuz, uzlaşı raporu ya da büyük çalışma) dayanır. Bot kaynağı Crossref ve PubMed'de arar. Görseldeki künye ("Yazar ve ark., Dergi, Yıl · doi:…") yapay zekânın yazdığından değil, bu veritabanlarındaki kayıttan oluşturulur. Telegram mesajında "✅ Kaynak doğrulandı" ve makalenin bağlantısı görünür. Kaynak üç denemede doğrulanamazsa görsel kaynaksız hazırlanır ve mesajda ⚠️ uyarısı çıkar.
 - Arada kalan akşamlar sırayla:
   - **Genel Cerrahi Notları** (tıp öğrencileri için): kitaplıktaki PDF'lerden spot bilgiler. Kitaplık boşsa bot PDF ister.
   - **Son Makaleler**: o sabah ve 17:00'de bot hatırlatır; gönderdiğiniz güncel makale PDF'i story'ye dönüşür.

@@ -1,5 +1,6 @@
 // İçerik üretimi: Claude API ile yapılandırılmış (JSON) metin üretir.
 import Anthropic from '@anthropic-ai/sdk';
+import { verifyRef, KaynakServisHatasi } from './kaynak.js';
 
 const MODEL = process.env.CLAUDE_MODEL || 'claude-opus-5-5';
 
@@ -23,6 +24,13 @@ function obj(fields) {
 const EMPH = ' Vurgulanacak 1-2 kelimeyi *yıldız* içine alın.';
 const BOLD = ' Önemli kısmı **çift yıldız** ile kalın yapabilirsiniz.';
 
+// Literatürden serisinde dayanılan kaynak: kod bunu Crossref/PubMed'de doğrular.
+const REF = obj({
+  title: str(250, 'Dayanılan kılavuz/makalenin YAYIMLANDIĞI DİLDEKİ (genellikle İngilizce) TAM ve BİREBİR başlığı.'),
+  doi: str(80, 'DOI, ör. "10.1007/s11695-022-06332-1". Kesin bilmiyorsanız boş bırakın; tahmin etmeyin.'),
+  year: str(4, 'Yayın yılı, ör. "2023"'),
+});
+
 const SPECS = {
   'story:klinik-not': {
     label: str(24, 'Kısa konu etiketi, ör. "Safra kesesi"'),
@@ -40,7 +48,8 @@ const SPECS = {
       text: str(60, 'Sayının ne anlama geldiği'),
     }, 'Tam 2 öne çıkan sayısal bilgi'),
     warn: str(110, 'Kişiselleştirme uyarısı / sınırlılık.'),
-    source: str(90, 'Kaynak: yalnızca var olduğundan emin olduğunuz kılavuz/kurum adı ve yılı. Emin değilseniz boş bırakın.'),
+    source: str(90, 'Kaynağın kısa adı, ör. "ASA açlık kılavuzu, 2023" (görselde doğrulanmış künye gösterilir).'),
+    ref: REF,
   },
   'story:sik-sorulanlar': {
     label: str(20, 'Konu etiketi, ör. "Fıtık"'),
@@ -82,14 +91,15 @@ const SPECS = {
     }, 'Tam 2 içerik karesi'),
     summary: str(80, 'Son karede büyük yazılacak tek cümlelik özet.' + EMPH),
     cta: str(70, 'Kısa çağrı, ör. "Bu notu **kaydedin**; ihtiyacı olanla **paylaşın**."'),
-    source: str(90, 'Literatürden serisinde kaynak (yalnızca emin olduğunuz kılavuz adı ve yılı), diğerlerinde boş.'),
+    source: str(90, 'Literatürden serisinde kaynağın kısa adı, ör. "IFSO/ASMBS kılavuzu, 2022"; diğer serilerde boş.'),
     caption: str(900, 'Gönderi açıklaması: 3-5 kısa paragraf, en fazla 2-3 emoji, sonunda bilgilendirme notu. Etiket yazmayın.'),
     hashtags: strArr(8, 30, '5-8 Türkçe etiket, # işaretiyle'),
   },
 };
 
 export function specFor(kind, series) {
-  return obj(kind === 'post' ? SPECS.post : SPECS[`story:${series}`]);
+  if (kind === 'post') return obj(series === 'literaturden' ? { ...SPECS.post, ref: REF } : SPECS.post);
+  return obj(SPECS[`story:${series}`]);
 }
 
 // Uzunluk / adet kontrolü. Hata listesini döndürür.
@@ -99,6 +109,7 @@ export function validate(spec, value, path = '') {
     const v = value?.[k];
     const p = path + k;
     if (f.values) { if (!f.values.includes(v)) errs.push(`${p}: geçersiz değer`); continue; }
+    if (f.schema.type === 'object') { errs.push(...validate(f, v, `${p}.`)); continue; }
     if (f.schema.type === 'string') {
       if (typeof v !== 'string') { errs.push(`${p}: eksik`); continue; }
       if (v.replace(/\*/g, '').length > f.max) errs.push(`${p}: ${v.length} karakter, en fazla ${f.max} olmalı`);
@@ -141,6 +152,7 @@ Kurallar:
 - Gönderiler yorumlara kapalıdır: CTA ya da açıklamada "yorumlara yazın", "yorumda belirtin" gibi yorum isteyen ifadeler kullanmayın. Kaydetme ve paylaşma çağrısı uygundur.
 - Korku yaratmayın, ama acil durum işaretlerini açıkça belirtin.
 - Kaynak gösterirken yalnızca var olduğundan kesinlikle emin olduğunuz kılavuz/kurum adı ve yılını yazın (ör. "ASA, 2023"). Yazar, DOI, dergi sayısı UYDURMAYIN. Emin değilseniz kaynak alanını boş bırakın.
+- LİTERATÜRDEN serisinde içerik mutlaka gerçek, hakemli bir dergide yayımlanmış tek bir kaynağa dayanır: tercihen konunun güncel uluslararası kılavuzu ya da uzlaşı raporu (ör. IFSO/ASMBS, ERAS Society, SAGES, EAES, Tokyo Guidelines, IAP/APA), yoksa güncel bir meta-analiz veya büyük randomize çalışma. Bu kaynağı "ref" alanına yazın; kod başlığı ve DOI'yi Crossref/PubMed'de kontrol eder, bulunamayan kaynak reddedilir. Sayılar ve öneriler bu kaynakla uyumlu olsun.
 - Sade, akıcı, doğru Türkçe; kısa cümleler; tıbbi terimi kullanırsanız parantez içinde halk dilindeki karşılığını verin.
 - Alanlardaki karakter sınırlarına uyun; metin görsele sığmak zorunda.`;
 }
@@ -150,6 +162,7 @@ const ARTICLE_RULES = `Bu içerik, hekimin paylaştığı makaleye dayanacak (ma
 - Sayıları yalnızca makalede yazdığı gibi kullanın; yuvarlarsanız anlamı değişmesin.
 - Bulguyu abartmayın, tek çalışmadan kesin genelleme yapmayın; önemli bir sınırlılığı belirtin.
 - "source" alanına makalenin kendisinden aldığınız bilgiyle "İlk yazar ve ark., Dergi kısaltması, Yıl" yazın.
+- "ref" alanı varsa makalenin kendi başlığını (birebir), DOI'sini (makalede yazıyorsa) ve yılını yazın.
 - Konu etiketini (label) makalenin konusuna göre belirleyin.`;
 
 function userPrompt({ kind, series, topic, history, feedback, previous, errors, article }) {
@@ -172,6 +185,7 @@ const client = () => new Anthropic();
 export async function generate({ kind, series, topic, history, feedback, previous, profile, article }) {
   const spec = specFor(kind, series);
   let errors = [];
+  let valid = null;
   for (let attempt = 1; attempt <= 3; attempt++) {
     const response = await client().beta.messages.create({
       model: MODEL,
@@ -192,10 +206,43 @@ export async function generate({ kind, series, topic, history, feedback, previou
     let data;
     try { data = JSON.parse(text); } catch { errors = ['Geçerli JSON üretilmedi.']; continue; }
     errors = validate(spec, data);
+    if (!errors.length && data.ref) {
+      const r = await checkRef(data, article);
+      if (r === true) return data;
+      valid = data; // Metin uygun, yalnızca kaynak doğrulanamadı.
+      if (r) errors = [r];
+      else return data; // Doğrulama servisine ulaşılamadı; tekrar üretmek işe yaramaz.
+    }
     if (!errors.length) return data;
     console.warn(`Deneme ${attempt}: ${errors.join('; ')}`);
   }
+  if (valid) return valid;
   throw new Error('İçerik kurallara uygun üretilemedi: ' + errors.join('; '));
+}
+
+// Kaynağı doğrular; görseldeki künyeyi veritabanındaki bilgiyle değiştirir.
+// true: doğrulandı · string: yapay zekâya geri bildirim · null: servis hatası
+async function checkRef(data, article) {
+  try {
+    const m = await verifyRef(data.ref);
+    if (m) {
+      data.source = m.citation;
+      data.ref_verified = { title: m.title, doi: m.doi || '', pmid: m.pmid || '', db: m.db };
+      delete data.ref_problem;
+      return true;
+    }
+    data.ref_problem = `"${data.ref.title}" Crossref ve PubMed'de bulunamadı.`;
+    console.warn('Kaynak doğrulanamadı:', data.ref);
+    if (article) return null; // Hekimin verdiği makale: makaledeki künye kalır, yalnızca uyarılır.
+    data.source = '';
+    return `Kaynak doğrulanamadı: "${data.ref.title}" (${data.ref.doi || 'DOI yok'}) Crossref/PubMed'de bulunamadı ya da başlık/yıl uyuşmuyor. Var olduğundan kesinlikle emin olduğunuz başka bir kaynak seçin ve başlığını birebir yazın; DOI'den emin değilseniz boş bırakın.`;
+  } catch (e) {
+    if (!(e instanceof KaynakServisHatasi)) throw e;
+    if (!article) data.source = '';
+    data.ref_problem = e.message;
+    console.warn(e.message);
+    return null;
+  }
 }
 
 // Görsele sığmadığında metni kısaltmak için tekrar üretir.
