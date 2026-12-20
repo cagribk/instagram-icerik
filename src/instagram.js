@@ -131,6 +131,7 @@ async function discoverFbId() {
   if (fbId) return fbId;
   const t = await token();
   const assigned = await raw('me/assigned_instagram_accounts', { fields: 'id,username', access_token: t });
+  if (assigned.error) throw new Error(`Instagram hatası: ${assigned.error.message} (kod ${assigned.error.code}${assigned.error.error_subcode ? '/' + assigned.error.error_subcode : ''})`);
   if (assigned.data?.length) {
     const mine = assigned.data.find((a) => a.username === 'drcagribuyukkasap') || assigned.data[0];
     return (fbId = mine.id);

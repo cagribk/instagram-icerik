@@ -430,6 +430,15 @@ async function publishDue() {
       }
       await tg.send(`📢 <b>Yayınlandı</b> — ${tg.escHtml(headline(d))}\nKonu: ${tg.escHtml(d.topic)}${note}`);
     } catch (e) {
+      // Meta uygulamanın API erişimini engellediyse içerik bekletilir (hata sayılmaz), günde bir kez haber verilir.
+      if (/API access blocked|5258005/i.test(e.message)) {
+        if (state.igBlockedNotice !== today) {
+          state.igBlockedNotice = today;
+          await tg.send(`⚠️ <b>Meta, uygulamanın Instagram erişimini engelledi</b> (API access blocked).\nOnaylı içerikler kaybolmaz; erişim açılınca ilk akşam yayınlanır.\nNe yapılacağını Claude'a sorun: Meta geliştirici panelinde uygulamanın <b>Required actions</b> / <b>Alert Inbox</b> bölümlerine bakılmalı.`);
+        }
+        console.warn(e.message);
+        break;
+      }
       d.publishErrors = (d.publishErrors || 0) + 1;
       if (d.publishErrors >= 3) d.status = 'failed';
       await tg.send(`⚠️ Yayınlanamadı (${d.publishErrors}. deneme): ${tg.escHtml(headline(d))}\n${tg.escHtml(e.message)}`);
