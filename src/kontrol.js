@@ -6,6 +6,7 @@ import { nowTR } from './state.js';
 const state = fs.existsSync('data/state.json') ? JSON.parse(fs.readFileSync('data/state.json', 'utf8')) : {};
 const publishHour = Number(fs.readFileSync('config.yaml', 'utf8').match(/yayin_saati:\s*(\d+)/)?.[1] ?? 20);
 const { today, hour } = nowTR();
+const special = [...fs.readFileSync('config.yaml', 'utf8').matchAll(/tarih:\s*"?(\d\d-\d\d)/g)].map((m) => m[1]);
 const reasons = [];
 
 // Kurulum tamamlanmadan takvimli iş yapılmaz (boşuna hata e-postası gelmesin).
@@ -16,6 +17,7 @@ const day = hour >= 8;
 if (ready && day && (!state.story || today >= state.story.next)) reasons.push('story zamanı');
 if (ready && day && (!state.post || today >= state.post.next)) reasons.push('gönderi zamanı');
 if (ready && day && (!state.extra || today >= state.extra.next)) reasons.push('ek story zamanı');
+if (ready && day && special.includes(today.slice(5)) && !Object.values(state.drafts || {}).some((d) => d.series === 'ozel-gun' && d.date === today)) reasons.push('özel gün story\'si');
 if (ready && hour >= 17 && state.awaiting?.series === 'son-makaleler' && state.awaiting.date === today && !state.awaiting.reminded) reasons.push('makale hatırlatması');
 if (ready && hour >= publishHour && Object.values(state.drafts || {}).some((d) => d.status === 'approved' && d.date <= today)) reasons.push('yayın zamanı');
 

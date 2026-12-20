@@ -23,7 +23,7 @@ for (const kind of ['story', 'post']) {
   }
 }
 
-for (const series of ['genel-cerrahi-notlari', 'son-makaleler']) {
+for (const series of ['genel-cerrahi-notlari', 'son-makaleler', 'ozel-gun']) {
   test(`story / ${series}`, async () => {
     const content = JSON.parse(await fs.readFile(`test/fixtures/story-${series}.json`, 'utf8'));
     assert.deepEqual(validate(specFor('story', series), content), []);

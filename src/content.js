@@ -79,6 +79,12 @@ const SPECS = {
     warn: str(110, 'Çalışmanın önemli bir sınırlılığı.'),
     source: str(90, 'Makale künyesi: "İlk yazar ve ark., Dergi kısaltması, Yıl"'),
   },
+  'story:ozel-gun': {
+    label: str(20, 'Kısa üst etiket, ör. yeni yıl için "2027"'),
+    title: str(50, 'Kutlama başlığı, ör. "Yeni yılınız *kutlu olsun*".' + EMPH),
+    message: str(220, '2-3 cümlelik sıcak, sade ve profesyonel kutlama mesajı; hekimin ağzından (biz değil, ben dili de olabilir).' + BOLD),
+    wish: str(80, 'Tek satırlık kısa dilek, ör. "Sağlıklı, huzurlu ve umut dolu bir yıl dilerim."'),
+  },
   post: {
     label: str(30, 'Kısa konu etiketi'),
     cover_title: str(60, 'Kapak başlığı.' + EMPH),
@@ -130,6 +136,7 @@ const SERIES_DESC = {
   literaturden: 'LİTERATÜRDEN: Güncel kılavuzlar ve bilimsel bulgular, halkın anlayacağı dilde. Akademik kimliği yansıtır; sayılar ve kaynak yalnızca kesin biliniyorsa.',
   'sik-sorulanlar': 'SIK SORULANLAR: Hastaların sık sorduğu bir soruya net, samimi cevap.',
   'genel-cerrahi-notlari': 'GENEL CERRAHİ NOTLARI: Hedef kitle TIP FAKÜLTESİ ÖĞRENCİLERİ (hastalar değil). Ekteki ders notu / kitap bölümünden sınavda ve klinikte işe yarayacak önemli spot bilgiler. Tıbbi terimler serbesttir, halk dilinde açıklama gerekmez; dil net, akılda kalıcı ve öğretici olsun.',
+  'ozel-gun': 'ÖZEL GÜN: Tıbbi bilgi içermeyen kutlama story\'si. Sıcak, sade, samimi ama profesyonel. Sağlık dileği uygundur; tıbbi tavsiye, reklam, randevu çağrısı, ameliyat/tedavi tanıtımı YOK. Dini ya da siyasi ifade kullanmayın.',
   'son-makaleler': 'SON MAKALELER: Hekimin paylaştığı güncel bir makalenin kısa ve doğru özeti. Okur hem meslektaşlar hem de meraklı hastalar; terimleri kısa açıklayın.',
 };
 
@@ -169,6 +176,7 @@ function userPrompt({ kind, series, topic, history, feedback, previous, errors, 
   let s = `Hazırlanacak içerik: ${kind === 'post' ? 'Instagram kaydırmalı gönderi (kapak + 2 içerik karesi + özet karesi)' : 'Instagram story (tek görsel)'}\n`;
   s += `Seri: ${SERIES_DESC[series]}\n`;
   if (article) s += `\n${series === 'genel-cerrahi-notlari' ? NOTE_RULES : ARTICLE_RULES}\n`;
+  else if (series === 'ozel-gun') s += `Tema: ${topic}\n`;
   else s += topic
     ? `Konu: ${topic}\nKonu bir hastalık, ameliyat ya da tedavi alanıdır; bu seriye uygun, belirli ve ilgi çekici bir açı seçin (ör. hastalık nedir, kimlere uygulanır, iyileşme süreci, güncel kanıt, sık sorulan bir soru). Aynı alan daha önce başka bir seride işlendiyse farklı bir açıdan ele alın.\n`
     : `Konu: Hekimin ilgi alanlarından, aşağıdaki geçmiş konulardan farklı, hastalar için faydalı bir konu seçin.\n`;

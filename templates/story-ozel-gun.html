@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="lib.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.slide{width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 30%,#1d3566 0%,#0e1b38 55%,#091327 100%);color:#f3ecd9;font-family:Manrope,sans-serif;position:relative;overflow:hidden}
+.stars{position:absolute;inset:0}
+.stars i{position:absolute;background:#d8b46a;border-radius:50%}
+.stars i.s{clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);border-radius:0}
+.frame{position:absolute;inset:70px;border:2px solid rgba(216,180,106,.45)}
+.frame:after{content:"";position:absolute;inset:14px;border:1px solid rgba(216,180,106,.25)}
+.content{position:absolute;inset:200px 130px 360px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.year{font-family:"DM Serif Display",serif;font-size:250px;line-height:1;color:transparent;-webkit-text-stroke:3px #d8b46a;letter-spacing:.04em}
+.rule{display:flex;align-items:center;gap:22px;margin:46px 0 10px;color:#d8b46a;font-size:30px}
+.rule:before,.rule:after{content:"";width:150px;height:2px;background:linear-gradient(90deg,transparent,#d8b46a)}
+.rule:after{transform:scaleX(-1)}
+h1{font-family:"DM Serif Display",serif;font-weight:400;font-size:104px;line-height:1.05;margin-top:34px}
+h1 i{color:#d8b46a}
+.msg{font-size:38px;line-height:1.5;color:rgba(243,236,217,.85);margin-top:54px}
+.msg b{color:#f3ecd9}
+.wish{font-family:"DM Serif Display",serif;font-style:italic;font-size:44px;line-height:1.3;color:#d8b46a;margin-top:50px}
+.sig{position:absolute;left:0;right:0;bottom:170px;text-align:center}
+.name{font-family:"DM Serif Display",serif;font-size:52px}
+.role{font-size:27px;letter-spacing:.2em;text-transform:uppercase;color:#d8b46a;margin-top:10px;font-weight:700}
+</style></head><body>
+<div class="slide"><div class="stars"></div><div class="frame"></div>
+<div class="content">
+  <div class="year"></div>
+  <div class="rule">✦</div>
+  <h1></h1>
+  <p class="msg"></p>
+  <p class="wish"></p>
+</div>
+<div class="sig"><div class="name"></div><div class="role"></div></div></div>
+<script>
+// Sabit yerleşimli yıldızlar (her çizimde aynı)
+let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+document.querySelector('.stars').innerHTML = Array.from({ length: 90 }, () => {
+  const big = rnd() < .18, s = big ? 18 + rnd() * 22 : 3 + rnd() * 5, x = rnd() * 1060, y = rnd() * 1900;
+  if ((x > 100 && x < 980 && y > 560 && y < 1480) || (x > 180 && x < 900 && y > 1600 && y < 1780)) return ''; // yazıların üstüne gelmesin
+  return `<i class="${big ? 's' : ''}" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;opacity:${.25 + rnd() * .6}"></i>`;
+}).join('');
+window.render = (d) => {
+  const c = d.content;
+  setHTML('.year', esc(c.label));
+  setHTML('h1', fmt(c.title));
+  setHTML('.msg', fmt(c.message));
+  setHTML('.wish', esc(c.wish));
+  setHTML('.name', esc(d.profile.name)); setHTML('.role', esc(d.profile.title));
+};
+</script></body></html>

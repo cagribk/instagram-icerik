@@ -14,13 +14,14 @@ const cfg = YAML.parse(await fs.readFile(path.join(ROOT, 'config.yaml'), 'utf8')
 const AREAS = Object.entries(cfg.alanlar || {}).flatMap(([cat, list]) => (list || []).map((t) => ({ cat, t })));
 const profile = { ad: cfg.profil.ad, unvan: cfg.profil.unvan, alanlar: Object.keys(cfg.alanlar || {}) };
 const renderProfile = { name: cfg.profil.ad, title: cfg.profil.unvan, disclaimer: cfg.profil.uyari };
-const SERIES_NAME = { 'klinik-not': 'Klinik Not', literaturden: 'Literatürden', 'sik-sorulanlar': 'Sık Sorulanlar', 'genel-cerrahi-notlari': 'Genel Cerrahi Notları', 'son-makaleler': 'Son Makaleler' };
+const SERIES_NAME = { 'klinik-not': 'Klinik Not', literaturden: 'Literatürden', 'sik-sorulanlar': 'Sık Sorulanlar', 'genel-cerrahi-notlari': 'Genel Cerrahi Notları', 'son-makaleler': 'Son Makaleler', 'ozel-gun': 'Özel Gün' };
 // Normal story olmayan akşamlar sırayla bu iki seriye ayrılır.
 const EXTRA = ['genel-cerrahi-notlari', 'son-makaleler'];
 const NOTE_CAPTION = /\b(not|notu|notlar|notları|ders|kitap)\b|genel cerrahi/i;
 const KIND_NAME = { story: 'story', post: 'gönderi' };
 const INTERVAL = { story: cfg.takvim.story_her_kac_gunde, post: cfg.takvim.gonderi_her_kac_gunde };
 const PUBLISH_HOUR = cfg.takvim.yayin_saati;
+const SPECIAL = cfg.ozel_gunler || [];
 
 const { today, hour } = nowTR(process.env.FAKE_NOW ? new Date(process.env.FAKE_NOW) : new Date());
 
@@ -161,7 +162,7 @@ function pickSeries(kind) {
   return series;
 }
 
-async function createDraft(kind, { extra = false, article, series: forced } = {}) {
+async function createDraft(kind, { extra = false, article, series: forced, topic: forcedTopic } = {}) {
   const sched = state[kind];
   let series;
   if (forced) series = forced;
@@ -177,7 +178,7 @@ async function createDraft(kind, { extra = false, article, series: forced } = {}
   }
   let id = `${today}-${kind}`;
   for (let i = 2; state.drafts[id]; i++) id = `${today}-${kind}-${i}`;
-  const { topic, requested } = article ? { topic: null, requested: false } : pickTopic(series);
+  const { topic, requested } = article ? { topic: null, requested: false } : forcedTopic ? { topic: forcedTopic, requested: false } : pickTopic(series);
   const d = { id, kind, series, date: today, topic, requested, article, status: 'new', createdAt: new Date().toISOString() };
   d.number = seriesNumber(series, id);
   state.drafts[id] = d;
@@ -203,9 +204,19 @@ async function createNoteDraft() {
 }
 
 // Normal story olmayan akşamlar: sırayla Genel Cerrahi Notları ve Son Makaleler.
+// Özel gün (ör. 31 Aralık): seri story'si yerine kutlama story'si.
+const specialToday = () => SPECIAL.find((g) => String(g.tarih) === today.slice(5));
+async function runSpecial() {
+  const g = specialToday();
+  if (!g || drafts().some((d) => d.series === 'ozel-gun' && d.date === today)) return;
+  await createDraft('story', { extra: true, series: 'ozel-gun', topic: `${g.tema} (tarih: ${trDate(today)} ${today.slice(0, 4)})` });
+  await save(state);
+}
+
 async function runExtra() {
   const ex = state.extra;
   if (state.awaiting && state.awaiting.date < today) state.awaiting = null; // sırası geçen bekleme kapanır
+  if (specialToday()) { if (today >= ex.next) ex.next = addDays(today, 1); return; } // ek seri bir sonraki boş akşama kayar
   const regularStoryToday = state.story.next === today || drafts().some((d) => d.kind === 'story' && !EXTRA.includes(d.series) && d.date === today && !['cancelled', 'expired'].includes(d.status));
   if (today >= ex.next) {
     if (regularStoryToday) { ex.next = addDays(today, 1); return; } // normal story günüyle çakışmasın
@@ -506,7 +517,9 @@ try {
     console.log('TELEGRAM_CHAT_ID tanımlı değil: yalnızca kurulum modu çalıştı.');
   } else {
     const day = hour >= 8; // gece taslak ve hatırlatma gönderilmez
+    if (day) await runSpecial();
     for (const kind of ['story', 'post']) {
+      if (day && kind === 'story' && specialToday() && today >= state.story.next) state.story.next = addDays(today, 1); // özel günde seri story'si ertesi güne kayar
       if (day && today >= state[kind].next) {
         await createDraft(kind); // Hata olursa takvim ilerlemez, sonraki çalışmada tekrar denenir.
         state[kind].next = addDays(today, INTERVAL[kind]);
