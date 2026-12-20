@@ -1,5 +1,5 @@
 {
-  "tgOffset": 862035709,
+  "tgOffset": 862035752,
   "story": {
     "next": "2026-12-22",
     "seriesIdx": 2
@@ -162,9 +162,301 @@
     "klinik-not|Safra kesesi taşı ve ne zaman ameliyat gerektiği",
     "literaturden|Ameliyat öncesi açlık süreleri (güncel anestezi kılavuzları)"
   ],
-  "library": [],
+  "library": [
+    {
+      "fileId": "BQACAgQAAxkBAAMyayghPqxYSI7OAd7IutllLRSGvbYAAugmAAJyZEBRl6eL7SG3Lqw9BA",
+      "name": "Abdülkadir BEDİRLİ I.pdf",
+      "uniqueId": "AgAD6CYAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAAMzayghPnir4rV-ZtRkPWlmtcTM7ykAAukmAAJyZEBRCU5UwCuhZbk9BA",
+      "name": "Abdülkadir BEDİRLİ II.pdf",
+      "uniqueId": "AgAD6SYAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAAM0ayghPgedA8cshRfWetUlponMse4AAuomAAJyZEBRjHcruAlUzTM9BA",
+      "name": "Ahmet KARAMERCAN.pdf",
+      "uniqueId": "AgAD6iYAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAAM1ayghPuOw2sJhRTXX3jm5-3T-tQ4AAusmAAJyZEBRvL5a4Dumg5I9BA",
+      "name": "Aydın DALGIÇ I.pdf",
+      "uniqueId": "AgAD6yYAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAAM2ayghPj_aMnXzyt0jNiD-yQQqg8oAAu4mAAJyZEBRtBvfLKHUxuU9BA",
+      "name": "Aydın DALGIÇ II.pdf",
+      "uniqueId": "AgAD7iYAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAAM3ayghPjer5LdUEVxiA7xE0zUJPpcAAuwmAAJyZEBRFpKm3OHNi2k9BA",
+      "name": "Aydın YAVUZ I.pdf",
+      "uniqueId": "AgAD7CYAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAAM4ayghPhWnzQFZ6XRrxZaz2ZeWKc4AAu0mAAJyZEBRZMbTp1i6ojs9BA",
+      "name": "Aydın YAVUZ II.pdf",
+      "uniqueId": "AgAD7SYAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAAM5ayghPjtA7s1C2zK1kEtt_h_DhUgAAu8mAAJyZEBRl-vwD7mXCf09BA",
+      "name": "Çağrı BÜYÜKKASAP I.pdf",
+      "uniqueId": "AgAD7yYAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAAM6ayghPiKaAtoOl_F5sKuyJqA-sfQAAvAmAAJyZEBR9Nl9bqaypTk9BA",
+      "name": "Çağrı BÜYÜKKASAP II.pdf",
+      "uniqueId": "AgAD8CYAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAAM7ayghPvz3hUJPLcKz4qx6Wqf4wigAAvEmAAJyZEBRj6QD_1e0z8Y9BA",
+      "name": "Ekmel TEZEL I ve II.pdf",
+      "uniqueId": "AgAD8SYAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAAM8ayghQJPYgH9NIPKpHxvpfE4zdT0AAvImAAJyZEBR9kiXWUuwho09BA",
+      "name": "Ekmel TEZEL III ve IV.pdf",
+      "uniqueId": "AgAD8iYAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAAM9ayghQNMyR6PmFtgHqVfNbUcyHcsAAvQmAAJyZEBR9d-arH31tfw9BA",
+      "name": "Ekmel TEZEL V ve VI.pdf",
+      "uniqueId": "AgAD9CYAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAAM-ayghQH5zCy0OiA9fSB-angXIeYYAAvMmAAJyZEBRCyApztnwIqM9BA",
+      "name": "Ekmel TEZEL VII BB mua.pdf",
+      "uniqueId": "AgAD8yYAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAAM_ayghQJKyK-yVBJHsK0SAtS1RpI0AAvUmAAJyZEBRu-vNYluaLc09BA",
+      "name": "Hasan BOSTANCI I.pdf",
+      "uniqueId": "AgAD9SYAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANAayghQEPDH5WAJfG5Xf1aXsqdN0cAAvYmAAJyZEBRCxh7YqxONeE9BA",
+      "name": "Hasan BOSTANCI II.pdf",
+      "uniqueId": "AgAD9iYAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANBayghQG01jUNuhxdbdLYFhp8dCTIAAvcmAAJyZEBRNxsWvM8yMZg9BA",
+      "name": "Hüseyin Göbüt I.pdf",
+      "uniqueId": "AgAD9yYAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANCayghQLDKfgt05FUsBfOW4iwUNOkAAvkmAAJyZEBRvfcQt2qdxeA9BA",
+      "name": "Hüseyin Göbüt II ve III.pdf",
+      "uniqueId": "AgAD-SYAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANDayghQJ9yFJrICRTqUV6gry5WXPIAAvgmAAJyZEBRCt8qsbf2piA9BA",
+      "name": "Kürşat Dikmen I.pdf",
+      "uniqueId": "AgAD-CYAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANEayghQGNgI351waEITjRYn7OgaCAAAvomAAJyZEBR35vAB5GLyrQ9BA",
+      "name": "Kürşat DIKMEN II.pdf",
+      "uniqueId": "AgAD-iYAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANFayghQLUFSPhDWEKRXvdOnPGUL0MAAvsmAAJyZEBRY0mS3H8uUsA9BA",
+      "name": "Mehmet Akif TÜRKOĞLU I.pdf",
+      "uniqueId": "AgAD-yYAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANGayghQe-UisFmQHLl52YtpqzOckEAAvwmAAJyZEBRwDL8vwTX3349BA",
+      "name": "Mehmet Akif TÜRKOĞLU II.pdf",
+      "uniqueId": "AgAD_CYAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANHayghQYN63PkWqzvNbMGuDwckcdMAAv4mAAJyZEBRV2NoOPHPaFg9BA",
+      "name": "Mesut YAVAŞ I.pdf",
+      "uniqueId": "AgAD_iYAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANIayghQeTF1TymCZ359NpmbMapnpkAAv0mAAJyZEBRLWksdU2DFeU9BA",
+      "name": "Mesut YAVAŞ II.pdf",
+      "uniqueId": "AgAD_SYAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANJayghQVjaGr8iEww3G2XGBXdX0YMAAv8mAAJyZEBRmNP8V4FtkUI9BA",
+      "name": "Murat AKIN I ve II.pdf",
+      "uniqueId": "AgAD_yYAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANKayghQeElcbl6UYg2_v1KDWR_IWEAAgInAAJyZEBRExlGrEuPCA09BA",
+      "name": "Mustafa KEREM I ve II.pdf",
+      "uniqueId": "AgADAicAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANLayghQcyJmKarfLNvX_cv5MWeQIwAAycAAnJkQFH0eokPrTXD-j0E",
+      "name": "Mustafa ŞARE selim.pdf",
+      "uniqueId": "AgAEJwACcmRAUQ",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANMayghQWLrh07HnotE7SUhLnyC3ioAAgEnAAJyZEBR4gaUgeYTdW89BA",
+      "name": "Osman KURUKAHVECIOĞLU I.pdf",
+      "uniqueId": "AgADAScAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANNayghQQF8NMmySW94J2gkTEdS7lYAAgMnAAJyZEBR3Yi76bslBIw9BA",
+      "name": "Osman KURUKAHVECIOĞLU II.pdf",
+      "uniqueId": "AgADAycAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANOayghQYsEAdfhueQrWQ6LP6KcLIcAAgUnAAJyZEBR9PGSxVlwEBs9BA",
+      "name": "Osman YÜKSEL I.pdf",
+      "uniqueId": "AgADBScAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANPayghQZA04KVM-Kr3BB8LYN4O2u4AAgQnAAJyZEBRTrPqnvsXMeU9BA",
+      "name": "Osman YÜKSEL II.pdf",
+      "uniqueId": "AgADBCcAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANQayghQpGukRa4g30SWCTAu4s3WloAAhAnAAJyZEBRqmgj-hlIcsw9BA",
+      "name": "Ziya ANADOL.pdf",
+      "uniqueId": "AgADECcAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANRayghQpndoi5Wh0B3o5nruYifdVAAAgYnAAJyZEBRcu3jhOal1ws9BA",
+      "name": "Ramazan Kozan I ve II.pdf",
+      "uniqueId": "AgADBicAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANSayghQqwZnQxXCIYM6DM_8NBMdKkAAgcnAAJyZEBR0nMuSno5Jck9BA",
+      "name": "Ramazan Kozan III.pdf",
+      "uniqueId": "AgADBycAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANTayghQrxophQrK0IQr0fwFmNRDdEAAggnAAJyZEBRRr_xe9D_EI89BA",
+      "name": "Ramazan Kozan IV.pdf",
+      "uniqueId": "AgADCCcAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANUayghQrt-U7c5Iev7xUx2PCidI24AAgknAAJyZEBR8O8LMAP5vsM9BA",
+      "name": "Saygın Altıner I.pdf",
+      "uniqueId": "AgADCScAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANVayghQmbPvPDR41bVc3HQnk9bMxIAAgonAAJyZEBRFWHUP2v9Nes9BA",
+      "name": "Saygın ALTINER II.pdf",
+      "uniqueId": "AgADCicAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANWayghQl0NxeZIyZa8MwEiKzjBdXYAAg0nAAJyZEBRvtaBcdcsyEg9BA",
+      "name": "Selim Keçeoğlu I.pdf",
+      "uniqueId": "AgADDScAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANXayghQucbIFBu6jbfq4FLw9wYSz4AAgwnAAJyZEBRU0U2NWgAAdRpPQQ",
+      "name": "Selim KEÇEOĞLU II.pdf",
+      "uniqueId": "AgADDCcAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANYayghQhhZkt50bA2KzW9fd0hjv8MAAgsnAAJyZEBRdpnLG4erxTk9BA",
+      "name": "Sezai Leventoğlu I.pdf",
+      "uniqueId": "AgADCycAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANZayghQimKAAEegI9ldmOIHcty0UFoAAIOJwACcmRAUaoqNyZsdTvtPQQ",
+      "name": "Sezai LEVENTOĞLU II ve III.pdf",
+      "uniqueId": "AgADDicAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    },
+    {
+      "fileId": "BQACAgQAAxkBAANaayghQkTiWyp7TaGIgexFVqvz9EkAAg8nAAJyZEBRSSI1dpKSlAQ9BA",
+      "name": "Sezai LEVENTOĞLU IV.pdf",
+      "uniqueId": "AgADDycAAnJkQFE",
+      "addedAt": "2026-12-20",
+      "uses": 0
+    }
+  ],
   "extra": {
     "next": "2026-12-21",
     "idx": 0
+  },
+  "libraryMode": {
+    "until": "2026-12-20T21:43:23.321Z",
+    "added": 41
   }
 }
