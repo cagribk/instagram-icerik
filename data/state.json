@@ -152,7 +152,8 @@
         41
       ],
       "tgMessageId": 42,
-      "approvedAt": "2026-12-20T04:49:45.020Z"
+      "approvedAt": "2026-12-20T04:49:45.020Z",
+      "publishErrors": 1
     }
   },
   "skipped": [
