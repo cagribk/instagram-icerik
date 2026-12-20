@@ -121,7 +121,7 @@
       "date": "2026-12-20",
       "topic": "Karaciğer Cerrahisi",
       "requested": false,
-      "status": "approved",
+      "status": "published",
       "createdAt": "2026-12-19T21:12:12.951Z",
       "number": 2,
       "version": 1,
@@ -153,7 +153,9 @@
       ],
       "tgMessageId": 42,
       "approvedAt": "2026-12-20T04:49:45.020Z",
-      "publishErrors": 1
+      "publishErrors": 1,
+      "mediaId": "17896443393457904",
+      "publishedAt": "2026-12-20T18:29:43.415Z"
     }
   },
   "skipped": [
