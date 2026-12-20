@@ -1,5 +1,5 @@
 {
-  "tgOffset": 862035707,
+  "tgOffset": 862035709,
   "story": {
     "next": "2026-12-22",
     "seriesIdx": 2
@@ -121,7 +121,7 @@
       "date": "2026-12-20",
       "topic": "Karaciğer Cerrahisi",
       "requested": false,
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-19T21:12:12.951Z",
       "number": 2,
       "version": 1,
@@ -151,7 +151,8 @@
       "photoIds": [
         41
       ],
-      "tgMessageId": 42
+      "tgMessageId": 42,
+      "approvedAt": "2026-12-20T04:49:45.020Z"
     }
   },
   "skipped": [
