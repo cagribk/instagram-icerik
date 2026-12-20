@@ -224,7 +224,7 @@ const HELP = `Komutlar:
 /story — hemen ek bir story taslağı hazırlar
 /gonderi — hemen ek bir gönderi taslağı hazırlar
 
-📚 Genel Cerrahi Notları: ders notu / kitap bölümü PDF'ini açıklamasına "not" yazarak gönderin; kitaplığa eklenir ve sırası gelen akşamlarda buradan story hazırlanır.
+📚 Genel Cerrahi Notları: ders notu / kitap bölümü PDF'ini açıklamasına "not" yazarak gönderin; kitaplığa eklenir ve sırası gelen akşamlarda buradan story hazırlanır. Çok sayıda PDF için önce /kitaplik yazın, hepsini gönderin, sonra /bitti yazın.
 
 📰 Son Makaleler: sırası gelen akşam size hatırlatılır; o gün göndereceğiniz makale PDF'i bu story'ye dönüşür. Açıklamaya "son makale" yazarak her zaman da gönderebilirsiniz.
 
@@ -306,9 +306,17 @@ async function handleMessage(m) {
   if (m.document) {
     if (m.document.mime_type !== 'application/pdf') return tg.send('Yalnızca PDF dosyaları kabul ediliyor.');
     const file = { fileId: m.document.file_id, name: m.document.file_name };
-    // Ders notu / kitap bölümü → Genel Cerrahi Notları kitaplığı
-    if (NOTE_CAPTION.test(text)) {
-      state.library.push({ ...file, addedAt: today, uses: 0 });
+    // Ders notu / kitap bölümü → Genel Cerrahi Notları kitaplığı.
+    // Kitaplık modu açıksa (/kitaplik) ya da aynı toplu gönderimdeki bir dosyanın açıklamasında "not" varsa.
+    const libMode = state.libraryMode && new Date(state.libraryMode.until) > new Date();
+    if (libMode || NOTE_CAPTION.test(text) || (m.media_group_id && noteGroups.has(m.media_group_id))) {
+      if (m.document.file_size > 20 * 1024 * 1024) return tg.send(`⚠️ ${tg.escHtml(file.name || 'PDF')} 20 MB'tan büyük; Telegram botları bu boyutu indiremiyor. Dosyayı bölerek gönderin.`);
+      if (state.library.some((x) => x.uniqueId === m.document.file_unique_id)) {
+        if (!libMode) await tg.send(`ℹ️ ${tg.escHtml(file.name || 'PDF')} zaten kitaplıkta.`);
+        return;
+      }
+      state.library.push({ ...file, uniqueId: m.document.file_unique_id, addedAt: today, uses: 0 });
+      if (libMode) { state.libraryMode.added++; return; } // toplu eklemede tek tek mesaj atılmaz; /bitti ile özet gelir
       await tg.send(`📚 Genel Cerrahi Notları kitaplığına eklendi: ${tg.escHtml(file.name || 'PDF')}\nKitaplıkta ${state.library.length} PDF var.`);
       if (state.awaiting?.series === 'genel-cerrahi-notlari') {
         state.awaiting = null;
@@ -346,6 +354,17 @@ async function handleMessage(m) {
     return tg.send(`📌 Konu sıraya eklendi: ${tg.escHtml(topic)}`);
   }
   if (text.startsWith('/durum')) return tg.send(statusText());
+  if (/^\/kitapl[iı]k/i.test(text)) {
+    state.libraryMode = { until: new Date(Date.now() + 3 * 3600e3).toISOString(), added: 0 };
+    return tg.send('📚 <b>Kitaplık modu açık.</b> Şimdi göndereceğiniz bütün PDF\'ler Genel Cerrahi Notları kitaplığına eklenecek (açıklama yazmanıza gerek yok).\nBitince <b>/bitti</b> yazın. (Mod 3 saat sonra kendiliğinden kapanır.)');
+  }
+  if (/^\/bitti/i.test(text)) {
+    const added = state.libraryMode?.added || 0;
+    state.libraryMode = null;
+    await tg.send(`📚 Kitaplık modu kapandı. Bu oturumda <b>${added}</b> PDF eklendi; kitaplıkta toplam <b>${state.library.length}</b> PDF var.`);
+    if (added && state.awaiting?.series === 'genel-cerrahi-notlari') { state.awaiting = null; return createNoteDraft(); }
+    return;
+  }
   if (text.startsWith('/story')) return createDraft('story', { extra: true });
   if (text.startsWith('/gonderi')) return createDraft('post', { extra: true });
   if (/^\s*(hepsini|tümünü|hepsi)\s+onayla/i.test(text) && pending.length) {
@@ -360,9 +379,13 @@ async function handleMessage(m) {
   return tg.send(HELP);
 }
 
+let noteGroups = new Set();
+
 async function processUpdates() {
   if (!tg.enabled()) return;
   const updates = await tg.getUpdates(state.tgOffset);
+  // Toplu gönderimde açıklama tek dosyada olur; aynı gruptaki tüm dosyalar kitaplığa gitsin.
+  noteGroups = new Set(updates.map((u) => u.message).filter((m) => m?.media_group_id && NOTE_CAPTION.test(m.caption || '')).map((m) => m.media_group_id));
   for (const u of updates) {
     state.tgOffset = u.update_id + 1;
     const chatId = String(u.message?.chat.id ?? u.callback_query?.message?.chat.id ?? '');

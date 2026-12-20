@@ -82,6 +82,7 @@ Telegram'dan bota `/story` yazın. Sistemin bir sonraki çalışmasında bir sto
 | **✏️ Düzeltme iste** düğmesi | Ne değişsin diye sorar, yanıtınıza göre taslağı yeniden hazırlar |
 | *Taslağa ya da görsele yanıt vermek* | Yazdığınız nota göre o taslağı düzeltir (ör. "başlığı kısalt, 2. maddeyi sadeleştir") |
 | *Serbest mesaj yazmak* | Onay bekleyen tek taslak varsa düzeltme olarak ona uygulanır |
+| `/kitaplik` … `/bitti` | Arada gönderilen bütün PDF'leri Genel Cerrahi Notları kitaplığına ekler (toplu yükleme için) |
 | *PDF + açıklamada "not"* | Ders notu / kitap bölümünü **Genel Cerrahi Notları** kitaplığına ekler |
 | *Son Makaleler akşamı PDF göndermek* | O akşamın **Son Makaleler** story'sini hazırlar (açıklamaya "son makale" yazarak her zaman da gönderebilirsiniz) |
 | *Diğer zamanlarda PDF göndermek* | Makaleden **Literatürden** gönderisi hazırlar (dosya açıklamasına "story" yazarsanız story hazırlar) |
