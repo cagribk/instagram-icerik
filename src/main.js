@@ -146,18 +146,27 @@ async function buildAndSend(d, feedback) {
   console.log(`Taslak hazır: ${d.id} (${d.topic}) -> ${d.images.join(', ')}`);
 }
 
+// Seri seçimi: dün, bugün ya da yarın (story ya da gönderi) kullanılan seri seçilmez;
+// kalanlar arasından bu türde en uzun süredir kullanılmayan seçilir.
+function pickSeries(kind) {
+  const n = cfg.seriler.length;
+  const near = new Set([addDays(today, -1), today, addDays(today, 1)]);
+  const live = drafts().filter((x) => !['cancelled', 'expired', 'failed'].includes(x.status));
+  const blocked = new Set(live.filter((x) => near.has(x.date)).map((x) => x.series));
+  const lastUse = (s) => live.filter((x) => x.kind === kind && x.series === s).map((x) => x.date).sort().pop() || '';
+  const order = Array.from({ length: n }, (_, i) => cfg.seriler[(state[kind].seriesIdx + i) % n]);
+  const pool = order.filter((s) => !blocked.has(s));
+  const series = (pool.length ? pool : order).reduce((a, b) => (lastUse(b) < lastUse(a) ? b : a));
+  state[kind].seriesIdx = cfg.seriler.indexOf(series) + 1;
+  return series;
+}
+
 async function createDraft(kind, { extra = false, article, series: forced } = {}) {
   const sched = state[kind];
   let series;
   if (forced) series = forced;
   else if (article) series = 'literaturden'; // Makaleler Literatürden serisinde, takvim sırasını bozmadan
-  else {
-    series = cfg.seriler[sched.seriesIdx++ % cfg.seriler.length];
-    // Aynı gün story ve gönderi aynı seriden olmasın.
-    if (drafts().some((x) => x.date === today && x.kind !== kind && x.series === series && x.status !== 'cancelled')) {
-      series = cfg.seriler[sched.seriesIdx++ % cfg.seriler.length];
-    }
-  }
+  else series = pickSeries(kind);
   // Aynı türde bekleyen eski taslak varsa süresi dolar (yalnızca takvimli üretimde).
   if (!extra) {
     for (const old of drafts().filter((x) => x.kind === kind && x.status === 'pending' && !EXTRA.includes(x.series))) {
