@@ -121,7 +121,11 @@ async function buildAndSend(d, feedback) {
     ? liveDrafts().filter((x) => x.id !== d.id && x.article?.fileId && x.article.fileId === d.article?.fileId).map((x) => x.topic)
     : usedTopics();
   const args = { kind: d.kind, series: d.series, topic: d.topic, history, feedback, previous: feedback ? d.content : undefined, profile, article: await loadArticle(d.article) };
-  let content = await generator.generate(args);
+  // Özel gün story'si sabit metindir; yapay zekâ kullanılmaz.
+  const g = d.series === 'ozel-gun' && SPECIAL.find((x) => String(x.tarih) === d.date.slice(5));
+  let content = g
+    ? { label: String(g.ust_yazi || '').replace('{yeni_yil}', Number(d.date.slice(0, 4)) + 1), title: String(g.yazi), message: '', wish: '' }
+    : await generator.generate(args);
   if (d.article) d.topic = content.label;
   d.topic ??= content.label;
   const dir = path.join(ROOT, 'drafts', d.id);
@@ -209,7 +213,7 @@ const specialToday = () => SPECIAL.find((g) => String(g.tarih) === today.slice(5
 async function runSpecial() {
   const g = specialToday();
   if (!g || drafts().some((d) => d.series === 'ozel-gun' && d.date === today)) return;
-  await createDraft('story', { extra: true, series: 'ozel-gun', topic: `${g.tema} (tarih: ${trDate(today)} ${today.slice(0, 4)})` });
+  await createDraft('story', { extra: true, series: 'ozel-gun', topic: String(g.yazi).replace(/\*/g, '') });
   await save(state);
 }
 

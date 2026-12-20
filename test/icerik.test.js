@@ -23,7 +23,7 @@ for (const kind of ['story', 'post']) {
   }
 }
 
-for (const series of ['genel-cerrahi-notlari', 'son-makaleler', 'ozel-gun']) {
+for (const series of ['genel-cerrahi-notlari', 'son-makaleler']) {
   test(`story / ${series}`, async () => {
     const content = JSON.parse(await fs.readFile(`test/fixtures/story-${series}.json`, 'utf8'));
     assert.deepEqual(validate(specFor('story', series), content), []);
@@ -32,6 +32,12 @@ for (const series of ['genel-cerrahi-notlari', 'son-makaleler', 'ozel-gun']) {
     assert.deepEqual(r.overflow, []);
   });
 }
+
+test('story / ozel-gun (sabit metin)', async () => {
+  const content = { label: '2027', title: 'Yeni yılınız *kutlu olsun*', message: '', wish: '' };
+  const r = await render({ kind: 'story', series: 'ozel-gun', number: 1, content, profile }, out, 'story-ozel-gun');
+  assert.deepEqual(r.overflow, []);
+});
 
 test('Türkiye saati ve gün ekleme', () => {
   assert.deepEqual(nowTR(new Date('2026-12-18T21:30:00Z')), { today: '2026-12-19', hour: 0 });

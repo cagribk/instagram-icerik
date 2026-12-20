@@ -17,10 +17,12 @@ takvim:
 # Gönderiler yayınlandıktan hemen sonra yorumlara kapatılır (story'lerde yorum yoktur).
 yorumlar_kapali: true
 
-# Özel günler (her yıl, AA-GG): o akşam seri story'si yerine bu temada kutlama story'si hazırlanır.
+# Özel günler (her yıl, AA-GG): o akşam seri story'si yerine sade bir kutlama story'si yayınlanır.
+# ust_yazi'da {yeni_yil} bir sonraki yılın sayısına dönüşür. *yıldızlı* kelime altın renkli yazılır.
 ozel_gunler:
   - tarih: "12-31"
-    tema: "Yeni yılınız kutlu olsun"
+    ust_yazi: "{yeni_yil}"
+    yazi: "Yeni yılınız *kutlu olsun*"
 
 # Seriler sırayla döner: Klinik Not → Literatürden → Sık Sorulanlar → ...
 seriler: [klinik-not, literaturden, sik-sorulanlar]
