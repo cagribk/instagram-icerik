@@ -57,7 +57,6 @@ const SPECS = {
     title: str(64, 'Spot bilginin başlığı; soru ya da net bir ifade.' + EMPH),
     items: strArr(3, 135, 'Tam 3 spot bilgi; sınavda ve klinikte işe yarayan, kısa ve net.' + BOLD + ' Vurgu için *tek yıldız* da kullanabilirsiniz.'),
     tip: str(130, '"Akılda kalsın" kutusu: sık yapılan bir hata, ayırıcı bir ipucu ya da kısaltma (mnemonik).' + BOLD),
-    source: str(90, 'PDF\'in kaynağı (kitap/bölüm/kılavuz adı) PDF\'te yazdığı şekliyle; belirtilmemişse boş bırakın.'),
   },
   'story:son-makaleler': {
     label: str(30, 'Kısa etiket: konu ve çalışma türü, ör. "Obezite cerrahisi · RCT"'),
@@ -127,7 +126,7 @@ const NOTE_RULES = `Bu içerik, hekimin paylaştığı ders notu / kitap bölüm
 - Bilgileri YALNIZCA bu metinden alın; metinde olmayan sayı, eşik değer ya da bilgi eklemeyin.
 - Metinden tek bir konu/alt başlık seçin ve ondan 3 önemli spot bilgi çıkarın; konuyu dağıtmayın.
 - Aşağıda "Bu PDF'ten daha önce işlenen başlıklar" varsa onları tekrar etmeyin; metnin farklı bir bölümünü seçin.
-- "source" alanına PDF'te yazan kitap/bölüm/kılavuz adını yazın; yoksa boş bırakın.`;
+- Görselde kaynak gösterilmez; kitap, yazar ya da ders notu adını hiçbir alana yazmayın.`;
 
 function systemPrompt(profile) {
   return `Siz, ${profile.ad} (${profile.unvan}) adına Instagram içeriği hazırlayan bir tıbbi içerik editörüsünüz. Her içerik yayından önce hekimin kendisi tarafından kontrol edilip onaylanacak.

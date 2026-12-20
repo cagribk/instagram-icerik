@@ -35,7 +35,6 @@ li b{font-weight:700;color:#1f3b73} li i{font-style:normal;background:linear-gra
   <h1></h1>
   <ul></ul>
   <div class="tip"><h3>Akılda kalsın</h3><p></p></div>
-  <p class="src"></p>
   <div class="sig"><div class="name"></div><div class="role"></div></div>
 </div>
 <div class="note">Eğitim amaçlıdır.</div></div>
@@ -46,7 +45,6 @@ window.render = (d) => {
   setHTML('h1', fmt(c.title));
   setHTML('ul', c.items.map((t) => `<li><div class="ck">✓</div><div>${fmt(t)}</div></li>`).join(''));
   setHTML('.tip p', fmt(c.tip));
-  setHTML('.src', c.source ? 'Kaynak: ' + esc(c.source) : '');
   setHTML('.name', esc(d.profile.name)); setHTML('.role', esc(d.profile.title));
 };
 </script></body></html>

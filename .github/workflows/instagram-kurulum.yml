@@ -6,11 +6,16 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: instagram-icerik
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main # sıradaki çalışma her zaman en güncel durumla başlasın
       - uses: actions/setup-node@v4
         with:
           node-version: 22

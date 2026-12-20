@@ -20,6 +20,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main # sıradaki çalışma her zaman en güncel durumla başlasın
 
       - uses: actions/setup-node@v4
         with:
