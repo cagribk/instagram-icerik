@@ -11,8 +11,12 @@ const reasons = [];
 // Kurulum tamamlanmadan takvimli iş yapılmaz (boşuna hata e-postası gelmesin).
 const ready = Boolean(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID && process.env.HAS_ANTHROPIC_KEY === 'true');
 if (!ready) console.log('Kurulum henüz tamamlanmadı: yalnızca Telegram mesajlarına bakılıyor.');
-if (ready && (!state.story || today >= state.story.next)) reasons.push('story zamanı');
-if (ready && (!state.post || today >= state.post.next)) reasons.push('gönderi zamanı');
+// Yeni taslaklar ve hatırlatmalar gündüz (08:00'den sonra) gelir; Telegram mesajları her saat işlenir.
+const day = hour >= 8;
+if (ready && day && (!state.story || today >= state.story.next)) reasons.push('story zamanı');
+if (ready && day && (!state.post || today >= state.post.next)) reasons.push('gönderi zamanı');
+if (ready && day && (!state.extra || today >= state.extra.next)) reasons.push('ek story zamanı');
+if (ready && hour >= 17 && state.awaiting?.series === 'son-makaleler' && state.awaiting.date === today && !state.awaiting.reminded) reasons.push('makale hatırlatması');
 if (ready && hour >= publishHour && Object.values(state.drafts || {}).some((d) => d.status === 'approved' && d.date <= today)) reasons.push('yayın zamanı');
 
 const token = process.env.TELEGRAM_BOT_TOKEN;

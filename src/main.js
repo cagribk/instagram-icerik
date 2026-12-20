@@ -458,14 +458,15 @@ try {
   } else if (!tg.CHAT_ID) {
     console.log('TELEGRAM_CHAT_ID tanımlı değil: yalnızca kurulum modu çalıştı.');
   } else {
+    const day = hour >= 8; // gece taslak ve hatırlatma gönderilmez
     for (const kind of ['story', 'post']) {
-      if (today >= state[kind].next) {
+      if (day && today >= state[kind].next) {
         await createDraft(kind); // Hata olursa takvim ilerlemez, sonraki çalışmada tekrar denenir.
         state[kind].next = addDays(today, INTERVAL[kind]);
         await save(state);
       }
     }
-    await runExtra();
+    if (day) await runExtra();
     await maintainInstagram();
     await publishDue();
     await cleanup();
