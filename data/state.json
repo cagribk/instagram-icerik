@@ -1,11 +1,11 @@
 {
   "tgOffset": 862035757,
   "story": {
-    "next": "2026-12-22",
+    "next": "2026-12-23",
     "seriesIdx": 2
   },
   "post": {
-    "next": "2026-12-24",
+    "next": "2026-12-25",
     "seriesIdx": 3
   },
   "topicQueue": [],
@@ -154,7 +154,7 @@
       "id": "2026-12-21-post",
       "kind": "post",
       "series": "sik-sorulanlar",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "topic": "Pankreas Cerrahisi",
       "requested": false,
       "status": "approved",
@@ -223,7 +223,7 @@
       "id": "2026-12-21-story",
       "kind": "story",
       "series": "genel-cerrahi-notlari",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "topic": "Dumping sendromu",
       "requested": false,
       "article": {
@@ -549,7 +549,7 @@
     }
   ],
   "extra": {
-    "next": "2026-12-23",
+    "next": "2026-12-24",
     "idx": 1
   },
   "libraryMode": null,
