@@ -232,7 +232,7 @@
       "status": "pending",
       "createdAt": "2026-12-21T05:14:27.842Z",
       "number": 1,
-      "version": 1,
+      "version": 2,
       "content": {
         "label": "Dumping sendromu",
         "title": "*Dumping*: erken mi, geç mi?",
@@ -245,12 +245,12 @@
       },
       "overflow": [],
       "images": [
-        "drafts/2026-12-21-story/v1-1.jpg"
+        "drafts/2026-12-21-story/v2-1.jpg"
       ],
       "photoIds": [
-        100
+        102
       ],
-      "tgMessageId": 101
+      "tgMessageId": 103
     }
   },
   "skipped": [
@@ -551,7 +551,5 @@
     "idx": 1
   },
   "libraryMode": null,
-  "rerender": [
-    "2026-12-21-story"
-  ]
+  "rerender": []
 }
