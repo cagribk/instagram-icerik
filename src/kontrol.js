@@ -18,6 +18,7 @@ if (ready && day && (!state.story || today >= state.story.next)) reasons.push('s
 if (ready && day && (!state.post || today >= state.post.next)) reasons.push('gönderi zamanı');
 if (ready && day && (!state.extra || today >= state.extra.next)) reasons.push('ek story zamanı');
 if (ready && day && special.includes(today.slice(5)) && !Object.values(state.drafts || {}).some((d) => d.series === 'ozel-gun' && d.date === today)) reasons.push('özel gün story\'si');
+if (ready && state.rerender?.length) reasons.push('taslak yeniden çizimi');
 if (ready && hour >= 17 && state.awaiting?.series === 'son-makaleler' && state.awaiting.date === today && !state.awaiting.reminded) reasons.push('makale hatırlatması');
 if (ready && hour >= publishHour && Object.values(state.drafts || {}).some((d) => d.status === 'approved' && d.date <= today)) reasons.push('yayın zamanı');
 

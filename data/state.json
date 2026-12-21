@@ -550,5 +550,8 @@
     "next": "2026-12-23",
     "idx": 1
   },
-  "libraryMode": null
+  "libraryMode": null,
+  "rerender": [
+    "2026-12-21-story"
+  ]
 }

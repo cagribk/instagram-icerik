@@ -116,23 +116,23 @@ async function loadArticle(ref) {
   return { type: 'text', text, url: ref.url };
 }
 
-async function buildAndSend(d, feedback) {
+async function buildAndSend(d, feedback, { keepContent = false } = {}) {
   const history = d.series === 'genel-cerrahi-notlari'
     ? liveDrafts().filter((x) => x.id !== d.id && x.article?.fileId && x.article.fileId === d.article?.fileId).map((x) => x.topic)
     : usedTopics();
-  const args = { kind: d.kind, series: d.series, topic: d.topic, history, feedback, previous: feedback ? d.content : undefined, profile, article: await loadArticle(d.article) };
+  const args = { kind: d.kind, series: d.series, topic: d.topic, history, feedback, previous: feedback ? d.content : undefined, profile, article: keepContent ? undefined : await loadArticle(d.article) };
   // Özel gün story'si sabit metindir; yapay zekâ kullanılmaz.
   const g = d.series === 'ozel-gun' && SPECIAL.find((x) => String(x.tarih) === d.date.slice(5));
   let content = g
     ? { label: String(g.ust_yazi || '').replace('{yeni_yil}', Number(d.date.slice(0, 4)) + 1), title: String(g.yazi), message: '', wish: '' }
-    : await generator.generate(args);
+    : keepContent ? d.content : await generator.generate(args);
   if (d.article) d.topic = content.label;
   d.topic ??= content.label;
   const dir = path.join(ROOT, 'drafts', d.id);
   const oldFiles = d.images || [];
   d.version = (d.version || 0) + 1;
   let out = await render({ kind: d.kind, series: d.series, number: d.number, content, profile: renderProfile }, dir, `v${d.version}`);
-  if (out.overflow.length && generator.shorten) {
+  if (out.overflow.length && generator.shorten && !keepContent) {
     content = await generator.shorten({ ...args, previous: content }, out.overflow);
     out = await render({ kind: d.kind, series: d.series, number: d.number, content, profile: renderProfile }, dir, `v${d.version}`);
   }
@@ -521,6 +521,12 @@ try {
     console.log('TELEGRAM_CHAT_ID tanımlı değil: yalnızca kurulum modu çalıştı.');
   } else {
     const day = hour >= 8; // gece taslak ve hatırlatma gönderilmez
+    // Tasarım değişikliğinden sonra bekleyen taslakları aynı metinle yeniden çizer.
+    for (const id of state.rerender || []) {
+      const d = state.drafts[id];
+      if (d?.status === 'pending' && d.content) await buildAndSend(d, undefined, { keepContent: true });
+    }
+    if (state.rerender?.length) { state.rerender = []; await save(state); }
     if (day) await runSpecial();
     for (const kind of ['story', 'post']) {
       if (day && kind === 'story' && specialToday() && today >= state.story.next) state.story.next = addDays(today, 1); // özel günde seri story'si ertesi güne kayar
