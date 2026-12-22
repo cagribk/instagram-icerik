@@ -212,7 +212,7 @@ async function createNoteDraft() {
 const specialToday = () => SPECIAL.find((g) => String(g.tarih) === today.slice(5));
 async function runSpecial() {
   const g = specialToday();
-  if (!g || drafts().some((d) => d.series === 'ozel-gun' && d.date === today)) return;
+  if (!g || drafts().some((d) => d.series === 'ozel-gun' && (d.date === today || d.id.startsWith(today)))) return;
   await createDraft('story', { extra: true, series: 'ozel-gun', topic: String(g.yazi).replace(/\*/g, '') });
   await save(state);
 }
@@ -253,6 +253,7 @@ const HELP = `Komutlar:
 /konu <konu> — sıradaki içeriğin konusunu belirler
 /story — hemen ek bir story taslağı hazırlar
 /gonderi — hemen ek bir gönderi taslağı hazırlar
+/ertele — bugün paylaşım yapılmaz, takvim bir gün kayar ("bugün paylaşma" yazmanız da yeterli)
 
 📚 Genel Cerrahi Notları: ders notu / kitap bölümü PDF'ini açıklamasına "not" yazarak gönderin; kitaplığa eklenir ve sırası gelen akşamlarda buradan story hazırlanır. Çok sayıda PDF için önce /kitaplik yazın, hepsini gönderin, sonra /bitti yazın.
 
@@ -329,8 +330,25 @@ async function revise(d, text) {
   return buildAndSend(d, text);
 }
 
+// "Bugün paylaşma": bugünkü yayınlar ve tüm takvim bir gün ileri kayar.
+const POSTPONE_TEXT = /^\s*\/ertele\b|bug[üu]n(k[üu]|[üu])?\s+(de\s+|da\s+)?(hi[çc]\s*bir\s+[şs]ey\s+)?(payla[şs](ma(?!k)|[ıi]m\s+yapma(?!k))|yay[ıi]nlama(?!k)|ertele|olmas[ıi]n)/i;
+async function postponeToday() {
+  const tomorrow = addDays(today, 1);
+  if (state.postponed === today) return tg.send(`ℹ️ Bugün zaten ertelendi. Yayınlar ${trDay(tomorrow)} günü kaldığımız yerden devam edecek.`);
+  const moved = drafts().filter((d) => ['pending', 'approved'].includes(d.status) && d.date <= today);
+  for (const d of moved) d.date = tomorrow;
+  for (const k of ['story', 'post', 'extra']) state[k].next = addDays(state[k].next < today ? today : state[k].next, 1);
+  if (state.awaiting?.date === today) state.awaiting = { ...state.awaiting, date: tomorrow, reminded: false };
+  state.postponed = today;
+  await save(state);
+  const list = moved.map((d) => `• ${tg.escHtml(headline(d))} — ${tg.escHtml(d.topic)} (${d.status === 'approved' ? 'onaylı' : 'onay bekliyor'})`).join('\n');
+  const published = drafts().filter((d) => d.status === 'published' && d.publishedAt?.startsWith(today)).length;
+  return tg.send(`⏸ Tamam, bugün paylaşım yapılmayacak; takvim bir gün ileri kaydırıldı.${list ? `\n\n${trDay(tomorrow)}, saat ${PUBLISH_HOUR}:00'e kaydırılanlar:\n${list}` : ''}${published ? `\n\nℹ️ Bugün daha önce yayınlanmış ${published} içerik etkilenmez.` : ''}\n\nSıradaki story taslağı: ${trDay(state.story.next)}\nSıradaki gönderi taslağı: ${trDay(state.post.next)}`);
+}
+
 async function handleMessage(m) {
   const text = (m.text || m.caption || '').trim();
+  if (!m.document && POSTPONE_TEXT.test(text)) return postponeToday();
   // Makale: PDF dosyası ya da bağlantı. Mesajda "story" geçerse story, yoksa gönderi hazırlanır.
   const kindFor = () => (/story/i.test(text) ? 'story' : 'post');
   if (m.document) {

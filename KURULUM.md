@@ -76,6 +76,7 @@ Telegram'dan bota `/story` yazın. Sistemin bir sonraki çalışmasında bir sto
 | Komut | Ne yapar |
 |---|---|
 | `/durum` | Onay bekleyen ve yayın sırasındaki içerikleri listeler |
+| `/ertele` ya da "bugün paylaşma" | Bugün hiçbir şey yayınlanmaz; bugünkü içerikler ve tüm takvim bir gün ileri kayar |
 | `/konu Mide balonu kimlere uygun` | Sıradaki içeriğin konusunu belirler |
 | `/story` | Takvimi beklemeden ek bir story taslağı hazırlar |
 | `/gonderi` | Takvimi beklemeden ek bir gönderi taslağı hazırlar |
