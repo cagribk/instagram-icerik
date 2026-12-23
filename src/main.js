@@ -559,10 +559,19 @@ try {
     await publishDue();
     await cleanup();
   }
+  state.netFails = 0;
 } catch (e) {
   console.error(e);
-  await tg.send(`⚠️ Sistemde hata oluştu: ${tg.escHtml(e.message)}`).catch(() => {});
-  process.exitCode = 1;
+  // Geçici ağ hatası (Telegram/Instagram'a o an ulaşılamadı): sonraki çalışmada kendiliğinden tekrar denenir.
+  // Üst üste 3 kez olursa bildirilir.
+  const transient = e.message === 'fetch failed' || ['ETIMEDOUT', 'ECONNRESET', 'ENOTFOUND', 'EAI_AGAIN', 'UND_ERR_CONNECT_TIMEOUT'].includes(e.cause?.code) || e.name === 'TimeoutError';
+  if (transient) {
+    state.netFails = (state.netFails || 0) + 1;
+    if (state.netFails === 3) await tg.send('⚠️ Son üç çalışmada internet bağlantısı kurulamadı (Telegram/Instagram\'a ulaşılamadı). Sistem denemeye devam ediyor; sorun sürerse bildireceğim.').catch(() => {});
+  } else {
+    await tg.send(`⚠️ Sistemde hata oluştu: ${tg.escHtml(e.message)}`).catch(() => {});
+    process.exitCode = 1;
+  }
 } finally {
   await save(state);
 }

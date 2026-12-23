@@ -11,11 +11,23 @@ export const escHtml = (s) => String(s ?? '').replace(/[&<>]/g, (c) => ({ '&': '
 async function call(method, body) {
   if (!TOKEN) { console.log(`[telegram:kapalı] ${method}`, body instanceof FormData ? '(dosya)' : JSON.stringify(body).slice(0, 300)); return { message_id: 0 }; }
   const isForm = body instanceof FormData;
-  const res = await fetch(`${process.env.TELEGRAM_API_BASE || 'https://api.telegram.org'}/bot${TOKEN}/${method}`, {
-    method: 'POST',
-    headers: isForm ? undefined : { 'content-type': 'application/json' },
-    body: isForm ? body : JSON.stringify(body),
-  });
+  // Geçici bağlantı hatalarında (zaman aşımı vb.) birkaç kez yeniden dener.
+  let res;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      res = await fetch(`${process.env.TELEGRAM_API_BASE || 'https://api.telegram.org'}/bot${TOKEN}/${method}`, {
+        method: 'POST',
+        headers: isForm ? undefined : { 'content-type': 'application/json' },
+        body: isForm ? body : JSON.stringify(body),
+        signal: AbortSignal.timeout(60000),
+      });
+      break;
+    } catch (e) {
+      if (attempt >= 4) throw e;
+      console.warn(`Telegram ${method}: bağlantı hatası (${e.cause?.code || e.message}), ${attempt}. tekrar deneniyor…`);
+      await new Promise((r) => setTimeout(r, attempt * 5000));
+    }
+  }
   const json = await res.json();
   if (!json.ok) throw new Error(`Telegram ${method} hatası: ${json.description}`);
   return json.result;
