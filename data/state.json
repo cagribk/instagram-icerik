@@ -138,9 +138,7 @@
         "source": ""
       },
       "overflow": [],
-      "images": [
-        "drafts/2026-12-20-story/v1-1.jpg"
-      ],
+      "images": [],
       "photoIds": [
         41
       ],
@@ -553,5 +551,6 @@
     "idx": 1
   },
   "libraryMode": null,
-  "rerender": []
+  "rerender": [],
+  "netFails": 0
 }
