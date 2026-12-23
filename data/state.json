@@ -155,7 +155,7 @@
       "date": "2026-12-23",
       "topic": "Pankreas Cerrahisi",
       "requested": false,
-      "status": "approved",
+      "status": "published",
       "createdAt": "2026-12-21T05:13:30.116Z",
       "number": 1,
       "version": 1,
@@ -215,7 +215,9 @@
         97
       ],
       "tgMessageId": 98,
-      "approvedAt": "2026-12-21T07:39:46.487Z"
+      "approvedAt": "2026-12-21T07:39:46.487Z",
+      "mediaId": "18293338057291215",
+      "publishedAt": "2026-12-23T17:25:32.008Z"
     },
     "2026-12-21-story": {
       "id": "2026-12-21-story",
@@ -228,7 +230,7 @@
         "fileId": "BQACAgQAAxkBAAMyayghPqxYSI7OAd7IutllLRSGvbYAAugmAAJyZEBRl6eL7SG3Lqw9BA",
         "name": "Abdülkadir BEDİRLİ I.pdf"
       },
-      "status": "approved",
+      "status": "published",
       "createdAt": "2026-12-21T05:14:27.842Z",
       "number": 1,
       "version": 2,
@@ -250,7 +252,9 @@
         102
       ],
       "tgMessageId": 103,
-      "approvedAt": "2026-12-21T07:39:46.037Z"
+      "approvedAt": "2026-12-21T07:39:46.037Z",
+      "mediaId": "18419811244093528",
+      "publishedAt": "2026-12-23T17:25:48.871Z"
     }
   },
   "skipped": [
