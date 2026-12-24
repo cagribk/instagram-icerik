@@ -1,8 +1,8 @@
 {
   "tgOffset": 862035757,
   "story": {
-    "next": "2026-12-24",
-    "seriesIdx": 2
+    "next": "2026-12-26",
+    "seriesIdx": 1
   },
   "post": {
     "next": "2026-12-26",
@@ -255,6 +255,36 @@
       "approvedAt": "2026-12-21T07:39:46.037Z",
       "mediaId": "18419811244093528",
       "publishedAt": "2026-12-23T17:25:48.871Z"
+    },
+    "2026-12-24-story": {
+      "id": "2026-12-24-story",
+      "kind": "story",
+      "series": "klinik-not",
+      "date": "2026-12-24",
+      "topic": "Laparoskopik Safra Kesesi Ameliyatı (Kolesistektomi)",
+      "requested": false,
+      "status": "pending",
+      "createdAt": "2026-12-24T05:12:47.645Z",
+      "number": 2,
+      "version": 1,
+      "content": {
+        "label": "Kolesistektomi sonrası",
+        "title": "Ameliyattan sonra hangi belirtiler *önemli*?",
+        "lead": "Çoğu hasta birkaç günde toparlanır; ancak bazı belirtiler beklememelidir.",
+        "items": [
+          "Hafif karın ve omuz ağrısı (ameliyat gazına bağlı) sıktır, genelde kendiliğinden geçer.",
+          "**Ateş, artan karın ağrısı** veya yarada kızarıklık ve akıntıda hekiminize başvurun.",
+          "**Gözde veya ciltte sararma**, koyu idrar ya da geçmeyen kusmada acile başvurun."
+        ]
+      },
+      "overflow": [],
+      "images": [
+        "drafts/2026-12-24-story/v1-1.jpg"
+      ],
+      "photoIds": [
+        112
+      ],
+      "tgMessageId": 113
     }
   },
   "skipped": [
