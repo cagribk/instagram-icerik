@@ -1,5 +1,5 @@
 {
-  "tgOffset": 862035757,
+  "tgOffset": 862035759,
   "story": {
     "next": "2026-12-26",
     "seriesIdx": 1
@@ -263,7 +263,7 @@
       "date": "2026-12-24",
       "topic": "Laparoskopik Safra Kesesi Ameliyatı (Kolesistektomi)",
       "requested": false,
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-24T05:12:47.645Z",
       "number": 2,
       "version": 1,
@@ -284,7 +284,8 @@
       "photoIds": [
         112
       ],
-      "tgMessageId": 113
+      "tgMessageId": 113,
+      "approvedAt": "2026-12-24T07:55:36.551Z"
     }
   },
   "skipped": [
