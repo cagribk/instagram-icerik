@@ -263,7 +263,7 @@
       "date": "2026-12-24",
       "topic": "Laparoskopik Safra Kesesi Ameliyatı (Kolesistektomi)",
       "requested": false,
-      "status": "approved",
+      "status": "published",
       "createdAt": "2026-12-24T05:12:47.645Z",
       "number": 2,
       "version": 1,
@@ -285,7 +285,9 @@
         112
       ],
       "tgMessageId": 113,
-      "approvedAt": "2026-12-24T07:55:36.551Z"
+      "approvedAt": "2026-12-24T07:55:36.551Z",
+      "mediaId": "17984161935173349",
+      "publishedAt": "2026-12-24T17:26:29.658Z"
     }
   },
   "skipped": [
