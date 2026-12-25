@@ -584,10 +584,15 @@
     }
   ],
   "extra": {
-    "next": "2026-12-25",
-    "idx": 1
+    "next": "2026-12-27",
+    "idx": 2
   },
   "libraryMode": null,
   "rerender": [],
-  "netFails": 0
+  "netFails": 0,
+  "awaiting": {
+    "series": "son-makaleler",
+    "date": "2026-12-25",
+    "reminded": false
+  }
 }
