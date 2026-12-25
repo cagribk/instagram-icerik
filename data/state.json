@@ -1,5 +1,5 @@
 {
-  "tgOffset": 862035759,
+  "tgOffset": 862035760,
   "story": {
     "next": "2026-12-26",
     "seriesIdx": 1
@@ -288,6 +288,49 @@
       "approvedAt": "2026-12-24T07:55:36.551Z",
       "mediaId": "17984161935173349",
       "publishedAt": "2026-12-24T17:26:29.658Z"
+    },
+    "2026-12-25-story": {
+      "id": "2026-12-25-story",
+      "kind": "story",
+      "series": "son-makaleler",
+      "date": "2026-12-25",
+      "topic": "Obezite tedavisi · Kohort",
+      "requested": false,
+      "article": {
+        "fileId": "BQACAgQAAxkBAAN2ay4GNmQLjPYm8PixMTbOk5vVqhYAAtcfAALOC3BRnkg01sv7KYQ9BA",
+        "name": "jamasurgery_neel_2026_oi_260087_1796763177.75869.pdf"
+      },
+      "status": "pending",
+      "createdAt": "2026-12-25T06:37:37.339Z",
+      "number": 1,
+      "version": 1,
+      "content": {
+        "label": "Obezite tedavisi · Kohort",
+        "title": "Ameliyat mı, *ilaç* mı? 2 yılda kilo kaybı",
+        "lead": "Diyabeti olmayan, VKİ ≥35 olan 2,3 milyon yetişkinde 24 ayda en fazla kilo kaybı **ameliyatla** sağlandı.",
+        "facts": [
+          {
+            "value": "%30,8",
+            "unit": "",
+            "text": "Gastrik bypass ile 24. ayda kilo kaybı (tüp mide %24,9)"
+          },
+          {
+            "value": "%14,7",
+            "unit": "",
+            "text": "Tirzepatid ile 24. ayda kilo kaybı (ilaçlarda en yüksek)"
+          }
+        ],
+        "warn": "Geriye dönük kayıt çalışması; neden-sonuç kanıtlamaz. Diyabetliler alınmadı, izlem 2 yıl.",
+        "source": "Neel ve ark., JAMA Surg, 2026"
+      },
+      "overflow": [],
+      "images": [
+        "drafts/2026-12-25-story/v1-1.jpg"
+      ],
+      "photoIds": [
+        120
+      ],
+      "tgMessageId": 121
     }
   },
   "skipped": [
@@ -590,9 +633,5 @@
   "libraryMode": null,
   "rerender": [],
   "netFails": 0,
-  "awaiting": {
-    "series": "son-makaleler",
-    "date": "2026-12-25",
-    "reminded": false
-  }
+  "awaiting": null
 }
