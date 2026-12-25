@@ -1,5 +1,5 @@
 {
-  "tgOffset": 862035760,
+  "tgOffset": 862035761,
   "story": {
     "next": "2026-12-26",
     "seriesIdx": 1
@@ -300,7 +300,7 @@
         "fileId": "BQACAgQAAxkBAAN2ay4GNmQLjPYm8PixMTbOk5vVqhYAAtcfAALOC3BRnkg01sv7KYQ9BA",
         "name": "jamasurgery_neel_2026_oi_260087_1796763177.75869.pdf"
       },
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-25T06:37:37.339Z",
       "number": 1,
       "version": 1,
@@ -330,7 +330,8 @@
       "photoIds": [
         120
       ],
-      "tgMessageId": 121
+      "tgMessageId": 121,
+      "approvedAt": "2026-12-25T07:46:49.058Z"
     }
   },
   "skipped": [
