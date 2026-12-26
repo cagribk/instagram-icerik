@@ -335,7 +335,7 @@
       "date": "2026-12-26",
       "topic": "Mide Kanseri Cerrahisi",
       "requested": false,
-      "status": "approved",
+      "status": "published",
       "createdAt": "2026-12-26T05:17:50.509Z",
       "number": 2,
       "version": 1,
@@ -357,7 +357,9 @@
         125
       ],
       "tgMessageId": 126,
-      "approvedAt": "2026-12-26T08:18:12.832Z"
+      "approvedAt": "2026-12-26T08:18:12.832Z",
+      "mediaId": "17992560056889419",
+      "publishedAt": "2026-12-26T17:20:23.334Z"
     },
     "2026-12-26-post": {
       "id": "2026-12-26-post",
@@ -366,7 +368,7 @@
       "date": "2026-12-26",
       "topic": "Median Arkuat Ligament Sendromu (MALS) Cerrahisi",
       "requested": false,
-      "status": "approved",
+      "status": "published",
       "createdAt": "2026-12-26T05:18:18.112Z",
       "number": 3,
       "version": 2,
@@ -426,7 +428,9 @@
         139
       ],
       "tgMessageId": 140,
-      "approvedAt": "2026-12-26T08:57:46.536Z"
+      "approvedAt": "2026-12-26T08:57:46.536Z",
+      "mediaId": "18000089208023568",
+      "publishedAt": "2026-12-26T17:20:53.509Z"
     }
   },
   "skipped": [
