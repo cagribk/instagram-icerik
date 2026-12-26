@@ -1,5 +1,5 @@
 {
-  "tgOffset": 862035761,
+  "tgOffset": 862035764,
   "story": {
     "next": "2026-12-28",
     "seriesIdx": 3
@@ -335,7 +335,7 @@
       "date": "2026-12-26",
       "topic": "Mide Kanseri Cerrahisi",
       "requested": false,
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-26T05:17:50.509Z",
       "number": 2,
       "version": 1,
@@ -356,7 +356,8 @@
       "photoIds": [
         125
       ],
-      "tgMessageId": 126
+      "tgMessageId": 126,
+      "approvedAt": "2026-12-26T08:18:12.832Z"
     },
     "2026-12-26-post": {
       "id": "2026-12-26-post",
@@ -368,39 +369,39 @@
       "status": "pending",
       "createdAt": "2026-12-26T05:18:18.112Z",
       "number": 3,
-      "version": 1,
+      "version": 2,
       "content": {
         "label": "KLİNİK NOT · MALS",
-        "cover_title": "MALS: Sıkışma *her zaman* ameliyat mı?",
-        "cover_lead": "Görüntüdeki sıkışma ile hastalık her zaman aynı şey değildir.",
+        "cover_title": "MALS'ta her damar sıkışması *ameliyat* gerektirir mi?",
+        "cover_lead": "Median Arkuat Ligament Sendromu (MALS): Görüntüdeki sıkışma her zaman hastalık değildir.",
         "slides": [
           {
             "heading": "Görüntü *tek başına* yetmez",
             "style": "numbered",
             "points": [
-              "Çölyak arter (mide ve karaciğeri besleyen damar) bir bağla sıkışabilir.",
-              "Bu sıkışma, şikâyetsiz kişilerde de rastlantısal görülebilir.",
-              "Tipik şikâyet: **yemek sonrası karın ağrısı** ve kilo kaybı.",
-              "Tanıda **diğer nedenlerin dışlanması** esastır."
+              "Mide, karaciğer ve dalağı besleyen çölyak arter, diyafram bağı tarafından sıkıştırılabilir.",
+              "Bu sıkışma, şikâyetsiz kişilerde de görülebilir.",
+              "Tipik şikâyet: **yemek sonrası karın ağrısı**, kilo kaybı.",
+              "Tanıda **diğer nedenler dışlanmalıdır**."
             ],
-            "box": "Daralma görülmesi tek başına ameliyat gerektirmez."
+            "box": "Daralma tek başına ameliyat gerektirmez."
           },
           {
-            "heading": "Ameliyat *kimlere* düşünülür?",
+            "heading": "Ameliyat *kimlerde* düşünülür?",
             "style": "check",
             "points": [
-              "Belirgin şikâyeti olup başka neden bulunamayanlara",
-              "Sıkışması Doppler ultrason veya BT anjiyografi (damar filmi) ile gösterilenlere",
-              "Bağ **laparoskopik/robotik** yöntemle gevşetilir.",
-              "Düzelme sık görülür; **herkeste aynı değildir**."
+              "Uyumlu şikâyetler varken **diğer hastalıklar dışlandığında**",
+              "Damar basısı **iki farklı görüntülemeyle** doğrulandığında",
+              "Bağ **laparoskopik veya robotik** yöntemle kesilir, damar serbestleşir.",
+              "Çoğunda şikâyet azalır; **sonuçlar kişiden kişiye değişir**."
             ],
-            "box": "Ani şiddetli ağrı, kanlı kusma veya siyah dışkıda acile başvurun."
+            "box": "Karar, şikâyet ve görüntüleme bulguları birlikte değerlendirilerek verilir."
           }
         ],
-        "summary": "MALS'ta kararı *görüntü değil*, şikâyetler ve değerlendirme belirler.",
+        "summary": "MALS'ta kararı şikâyet, görüntüleme ve *klinik değerlendirme* belirler.",
         "cta": "Bu notu **kaydedin**; ihtiyacı olanla **paylaşın**.",
         "source": "",
-        "caption": "Median arkuat ligament sendromu (MALS), bir bağ dokusunun çölyak arteri (mide ve karaciğeri besleyen damar) sıkıştırmasıyla ilişkili nadir bir durumdur. 🩺\n\nBu sıkışma şikâyeti olmayan kişilerde de görülebilir. Bu yüzden tanı; yemek sonrası karın ağrısı, kilo kaybı gibi şikâyetlere ve diğer nedenlerin dışlanmasına dayanır.\n\nUygun hastalarda bağ laparoskopik veya robotik yöntemle gevşetilir. Sonuç kişiden kişiye değişebilir.\n\nAni şiddetli karın ağrısı, kanlı kusma ya da siyah dışkıda beklemeden acile başvurun. ⚠️\n\nBu paylaşım genel bilgilendirme amaçlıdır; tanı ve tedavi kararı hekim muayenesiyle verilir.",
+        "caption": "Median Arkuat Ligament Sendromu (MALS), diyaframın bir bağının mide, karaciğer ve dalağı besleyen çölyak arteri sıkıştırmasıyla ilişkili nadir bir durumdur. 🩺\n\nBu sıkışma şikâyeti olmayan kişilerde de görülebilir. Bu yüzden tanı; yemek sonrası karın ağrısı, kilo kaybı gibi şikâyetlere, diğer nedenlerin dışlanmasına ve damar basısının görüntüleme yöntemleriyle doğrulanmasına dayanır.\n\nUygun hastalarda basıya yol açan bağ laparoskopik veya robotik yöntemle kesilerek damar serbestleştirilir. Hastaların çoğunda şikâyetler azalır; ancak sonuçlar kişiden kişiye değişebilir.\n\nAni ve şiddetli karın ağrısı, kanlı kusma ya da siyah dışkı olursa beklemeden acile başvurun. ⚠️\n\nBu paylaşım genel bilgilendirme amaçlıdır; tanı ve tedavi kararı hekim muayenesiyle verilir.",
         "hashtags": [
           "#MALS",
           "#MedianArkuatLigamentSendromu",
@@ -411,22 +412,20 @@
           "#NadirHastalıklar"
         ]
       },
-      "overflow": [
-        "kare 3: içerik 4px taşıyor"
-      ],
+      "overflow": [],
       "images": [
-        "drafts/2026-12-26-post/v1-1.jpg",
-        "drafts/2026-12-26-post/v1-2.jpg",
-        "drafts/2026-12-26-post/v1-3.jpg",
-        "drafts/2026-12-26-post/v1-4.jpg"
+        "drafts/2026-12-26-post/v2-1.jpg",
+        "drafts/2026-12-26-post/v2-2.jpg",
+        "drafts/2026-12-26-post/v2-3.jpg",
+        "drafts/2026-12-26-post/v2-4.jpg"
       ],
       "photoIds": [
-        127,
-        128,
-        129,
-        130
+        136,
+        137,
+        138,
+        139
       ],
-      "tgMessageId": 131
+      "tgMessageId": 140
     }
   },
   "skipped": [
