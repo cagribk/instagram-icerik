@@ -1,5 +1,5 @@
 {
-  "tgOffset": 862035764,
+  "tgOffset": 862035765,
   "story": {
     "next": "2026-12-28",
     "seriesIdx": 3
@@ -366,7 +366,7 @@
       "date": "2026-12-26",
       "topic": "Median Arkuat Ligament Sendromu (MALS) Cerrahisi",
       "requested": false,
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-26T05:18:18.112Z",
       "number": 3,
       "version": 2,
@@ -425,7 +425,8 @@
         138,
         139
       ],
-      "tgMessageId": 140
+      "tgMessageId": 140,
+      "approvedAt": "2026-12-26T08:57:46.536Z"
     }
   },
   "skipped": [
