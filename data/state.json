@@ -1,12 +1,12 @@
 {
   "tgOffset": 862035761,
   "story": {
-    "next": "2026-12-26",
-    "seriesIdx": 1
+    "next": "2026-12-28",
+    "seriesIdx": 3
   },
   "post": {
-    "next": "2026-12-26",
-    "seriesIdx": 3
+    "next": "2026-12-29",
+    "seriesIdx": 1
   },
   "topicQueue": [],
   "drafts": {
@@ -202,12 +202,7 @@
         ]
       },
       "overflow": [],
-      "images": [
-        "drafts/2026-12-21-post/v1-1.jpg",
-        "drafts/2026-12-21-post/v1-2.jpg",
-        "drafts/2026-12-21-post/v1-3.jpg",
-        "drafts/2026-12-21-post/v1-4.jpg"
-      ],
+      "images": [],
       "photoIds": [
         94,
         95,
@@ -245,9 +240,7 @@
         "tip": "**Erken = sıvı kayması, geç = hipoglisemi.** Ayırt ettiren: zamanlama."
       },
       "overflow": [],
-      "images": [
-        "drafts/2026-12-21-story/v2-1.jpg"
-      ],
+      "images": [],
       "photoIds": [
         102
       ],
@@ -334,6 +327,106 @@
       "approvedAt": "2026-12-25T07:46:49.058Z",
       "mediaId": "18104609579083784",
       "publishedAt": "2026-12-25T17:24:30.388Z"
+    },
+    "2026-12-26-story": {
+      "id": "2026-12-26-story",
+      "kind": "story",
+      "series": "sik-sorulanlar",
+      "date": "2026-12-26",
+      "topic": "Mide Kanseri Cerrahisi",
+      "requested": false,
+      "status": "pending",
+      "createdAt": "2026-12-26T05:17:50.509Z",
+      "number": 2,
+      "version": 1,
+      "content": {
+        "label": "Mide Kanseri",
+        "title_light": "Ameliyattan önce",
+        "title_bold": "kemoterapi gerekir mi?",
+        "answer_kind": "depends",
+        "answer": "Evreye göre değişir.",
+        "body": "Erken evrede çoğu zaman doğrudan ameliyat yapılır. Daha ilerlemiş tümörlerde ise **ameliyat öncesi ve sonrası kemoterapi** sık uygulanır. Karar, ekip olarak verilir.",
+        "alert_title": "Hekime başvurun",
+        "alert_text": "**Siyah dışkı, kan kusma, yutma güçlüğü** veya istemsiz kilo kaybında gecikmeden hekime başvurun."
+      },
+      "overflow": [],
+      "images": [
+        "drafts/2026-12-26-story/v1-1.jpg"
+      ],
+      "photoIds": [
+        125
+      ],
+      "tgMessageId": 126
+    },
+    "2026-12-26-post": {
+      "id": "2026-12-26-post",
+      "kind": "post",
+      "series": "klinik-not",
+      "date": "2026-12-26",
+      "topic": "Median Arkuat Ligament Sendromu (MALS) Cerrahisi",
+      "requested": false,
+      "status": "pending",
+      "createdAt": "2026-12-26T05:18:18.112Z",
+      "number": 3,
+      "version": 1,
+      "content": {
+        "label": "KLİNİK NOT · MALS",
+        "cover_title": "MALS: Sıkışma *her zaman* ameliyat mı?",
+        "cover_lead": "Görüntüdeki sıkışma ile hastalık her zaman aynı şey değildir.",
+        "slides": [
+          {
+            "heading": "Görüntü *tek başına* yetmez",
+            "style": "numbered",
+            "points": [
+              "Çölyak arter (mide ve karaciğeri besleyen damar) bir bağla sıkışabilir.",
+              "Bu sıkışma, şikâyetsiz kişilerde de rastlantısal görülebilir.",
+              "Tipik şikâyet: **yemek sonrası karın ağrısı** ve kilo kaybı.",
+              "Tanıda **diğer nedenlerin dışlanması** esastır."
+            ],
+            "box": "Daralma görülmesi tek başına ameliyat gerektirmez."
+          },
+          {
+            "heading": "Ameliyat *kimlere* düşünülür?",
+            "style": "check",
+            "points": [
+              "Belirgin şikâyeti olup başka neden bulunamayanlara",
+              "Sıkışması Doppler ultrason veya BT anjiyografi (damar filmi) ile gösterilenlere",
+              "Bağ **laparoskopik/robotik** yöntemle gevşetilir.",
+              "Düzelme sık görülür; **herkeste aynı değildir**."
+            ],
+            "box": "Ani şiddetli ağrı, kanlı kusma veya siyah dışkıda acile başvurun."
+          }
+        ],
+        "summary": "MALS'ta kararı *görüntü değil*, şikâyetler ve değerlendirme belirler.",
+        "cta": "Bu notu **kaydedin**; ihtiyacı olanla **paylaşın**.",
+        "source": "",
+        "caption": "Median arkuat ligament sendromu (MALS), bir bağ dokusunun çölyak arteri (mide ve karaciğeri besleyen damar) sıkıştırmasıyla ilişkili nadir bir durumdur. 🩺\n\nBu sıkışma şikâyeti olmayan kişilerde de görülebilir. Bu yüzden tanı; yemek sonrası karın ağrısı, kilo kaybı gibi şikâyetlere ve diğer nedenlerin dışlanmasına dayanır.\n\nUygun hastalarda bağ laparoskopik veya robotik yöntemle gevşetilir. Sonuç kişiden kişiye değişebilir.\n\nAni şiddetli karın ağrısı, kanlı kusma ya da siyah dışkıda beklemeden acile başvurun. ⚠️\n\nBu paylaşım genel bilgilendirme amaçlıdır; tanı ve tedavi kararı hekim muayenesiyle verilir.",
+        "hashtags": [
+          "#MALS",
+          "#MedianArkuatLigamentSendromu",
+          "#KarınAğrısı",
+          "#GenelCerrahi",
+          "#LaparoskopikCerrahi",
+          "#RobotikCerrahi",
+          "#NadirHastalıklar"
+        ]
+      },
+      "overflow": [
+        "kare 3: içerik 4px taşıyor"
+      ],
+      "images": [
+        "drafts/2026-12-26-post/v1-1.jpg",
+        "drafts/2026-12-26-post/v1-2.jpg",
+        "drafts/2026-12-26-post/v1-3.jpg",
+        "drafts/2026-12-26-post/v1-4.jpg"
+      ],
+      "photoIds": [
+        127,
+        128,
+        129,
+        130
+      ],
+      "tgMessageId": 131
     }
   },
   "skipped": [
