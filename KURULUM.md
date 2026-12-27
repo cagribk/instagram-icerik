@@ -76,6 +76,7 @@ Telegram'dan bota `/story` yazın. Sistemin bir sonraki çalışmasında bir sto
 | Komut | Ne yapar |
 |---|---|
 | `/durum` | Onay bekleyen ve yayın sırasındaki içerikleri listeler |
+| *Taslak mesajını yanıtlayarak fotoğraf göndermek* | Görsel taslağa eklenir: story'de metnin altına, gönderide kapaktan sonraki ayrı kareye. Açıklamaya isteğinizi yazabilirsiniz. "görseli kaldır" ile çıkarılır |
 | `/ertele` ya da "bugün paylaşma" | Bugün hiçbir şey yayınlanmaz; bugünkü içerikler ve tüm takvim bir gün ileri kayar |
 | `/konu Mide balonu kimlere uygun` | Sıradaki içeriğin konusunu belirler |
 | `/story` | Takvimi beklemeden ek bir story taslağı hazırlar |

@@ -29,6 +29,9 @@ li b{font-weight:800} li i{font-style:normal;color:var(--accent);font-weight:700
 .name small{display:block;font-family:Manrope;font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-top:6px}
 .swipe{font-family:var(--serif);font-style:italic;font-size:36px;color:var(--accent)}
 .note{font-size:22px;color:var(--muted);margin-top:24px;opacity:.85}
+.fig{flex:1 1 auto;min-height:0;margin:40px 0 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.fig img{display:block;max-width:100%;max-height:820px;object-fit:contain;border-radius:var(--radius)}
+.fig figcaption{flex:none;font-size:30px;line-height:1.4;color:var(--muted);text-align:center}
 
 /* ---------- Klinik Not ---------- */
 .t-klinik-not{--bg:#f4ece1;--ink:#3a1520;--accent:#7a1f33;--muted:#5a2a35;--serif:Fraunces,serif;--hw:600;--radius:6px}
@@ -67,7 +70,7 @@ li b{font-weight:800} li i{font-style:normal;color:var(--accent);font-weight:700
 <div id="root"></div>
 <script>
 window.render = (d) => {
-  const c = d.content, n = c.slides.length + 2, t = 't-' + d.series;
+  const c = d.content, n = c.slides.length + 2 + (d.image ? 1 : 0), t = 't-' + d.series;
   const label = { 'klinik-not': 'Klinik Not', 'literaturden': 'Literatürden', 'sik-sorulanlar': 'Sık Sorulanlar' }[d.series];
   const top = (i) => `<div class="top"><span class="lbl">${label}</span><span class="ln"></span><span class="pg">${i}/${n}</span></div>`;
   const foot = (extra = '') => `<div class="foot"><div class="name">${esc(d.profile.name)}<small>${esc(d.profile.title)}</small></div>${extra}</div>`;
@@ -75,9 +78,12 @@ window.render = (d) => {
   const marks = { numbered: (i) => i + 1, dont: () => '✕', check: () => '✓' };
   const slides = [];
   slides.push(`${top(1)}<div class="kicker">${kicker}</div><h1>${fmt(c.cover_title)}</h1><p class="lead">${fmt(c.cover_lead)}</p>${foot('<div class="swipe">kaydırın →</div>')}`);
+  // Hekimin eklediği görsel: kapaktan sonra ayrı bir kare.
+  if (d.image) slides.push(`${top(2)}<figure class="fig"><img src="${d.image}">${c.image_caption ? `<figcaption>${fmt(c.image_caption)}</figcaption>` : ''}</figure>${foot()}`);
+  const off = d.image ? 3 : 2;
   c.slides.forEach((s, k) => {
     const m = marks[s.style] || marks.numbered;
-    slides.push(`${top(k + 2)}<h2>${fmt(s.heading)}</h2><ul class="${esc(s.style)}">${s.points.map((p, i) => `<li><span class="m">${m(i)}</span><div>${fmt(p)}</div></li>`).join('')}</ul><div class="box">${fmt(s.box || '')}</div>`);
+    slides.push(`${top(k + off)}<h2>${fmt(s.heading)}</h2><ul class="${esc(s.style)}">${s.points.map((p, i) => `<li><span class="m">${m(i)}</span><div>${fmt(p)}</div></li>`).join('')}</ul><div class="box">${fmt(s.box || '')}</div>`);
   });
   const src = d.series === 'literaturden' && c.source ? `<p class="src">Kaynak: ${esc(c.source)}</p>` : '';
   slides.push(`${top(n)}<div class="big">${fmt(c.summary)}</div><p class="cta">${fmt(c.cta)}</p>${src}${foot()}<p class="note">${esc(d.profile.disclaimer)}</p>`);

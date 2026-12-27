@@ -97,9 +97,16 @@ const SPECS = {
   },
 };
 
-export function specFor(kind, series) {
-  if (kind === 'post') return obj(series === 'literaturden' ? { ...SPECS.post, ref: REF } : SPECS.post);
-  return obj(SPECS[`story:${series}`]);
+// Hekim taslağa görsel eklediğinde istenen ek alanlar.
+const IMAGE_FIELDS = {
+  image_caption: str(90, 'Eklenen görselin altına yazılacak kısa açıklama; görselde ne olduğunu doğru tanımlayın. Açıklamaya gerek yoksa boş bırakın.'),
+  image_warning: str(160, 'Görselde tanınabilir bir hasta yüzü, hasta adı/protokol no gibi kişisel bilgi, öncesi-sonrası karşılaştırması ya da reklam niteliği varsa bunu kısaca yazın; sorun yoksa boş bırakın.'),
+};
+
+export function specFor(kind, series, { image = false } = {}) {
+  let fields = kind === 'post' ? (series === 'literaturden' ? { ...SPECS.post, ref: REF } : SPECS.post) : SPECS[`story:${series}`];
+  if (image) fields = { ...fields, ...IMAGE_FIELDS };
+  return obj(fields);
 }
 
 // Uzunluk / adet kontrolü. Hata listesini döndürür.
@@ -180,10 +187,15 @@ function userPrompt({ kind, series, topic, history, feedback, previous, errors, 
   return s;
 }
 
+const IMAGE_NOTE = (kind) => `\nHekim bu içeriğe bir görsel ekledi (ekteki resim). Görsel ${kind === 'post' ? 'kapaktan sonra ayrı bir karede' : 'story\'de metnin altında, imzanın üstünde'} gösterilecek.
+- Metni görselle uyumlu tutun; görselde gösterilenle çelişmeyin. ${kind === 'post' ? '' : 'Görsele yer açmak için metni her zamankinden kısa yazın.'}
+- "image_caption" alanına görselin altına yazılacak kısa açıklamayı yazın (ör. "Laparoskopik kolesistektomide trokar yerleri"). Görselde ne olduğundan emin değilseniz genel ve doğru bir ifade kullanın ya da boş bırakın.
+- "image_warning" alanını yalnızca bir sakınca görürseniz doldurun.\n`;
+
 const client = () => new Anthropic();
 
-export async function generate({ kind, series, topic, history, feedback, previous, profile, article }) {
-  const spec = specFor(kind, series);
+export async function generate({ kind, series, topic, history, feedback, previous, profile, article, image }) {
+  const spec = specFor(kind, series, { image: Boolean(image) });
   let errors = [];
   let valid = null;
   for (let attempt = 1; attempt <= 3; attempt++) {
@@ -197,7 +209,8 @@ export async function generate({ kind, series, topic, history, feedback, previou
       system: systemPrompt(profile),
       messages: [{ role: 'user', content: [
         ...(article?.type === 'pdf' ? [{ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: article.base64 } }] : []),
-        { type: 'text', text: userPrompt({ kind, series, topic, history, feedback, previous, errors, article }) },
+        ...(image ? [{ type: 'image', source: { type: 'base64', media_type: image.mediaType, data: image.base64 } }] : []),
+        { type: 'text', text: userPrompt({ kind, series, topic, history, feedback, previous, errors, article }) + (image ? IMAGE_NOTE(kind) : '') },
       ] }],
     });
     if (response.stop_reason === 'refusal') throw new Error('Yapay zekâ bu konuda içerik üretmeyi reddetti: ' + (response.stop_details?.explanation || 'neden belirtilmedi'));

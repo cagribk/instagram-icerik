@@ -48,3 +48,16 @@ test('uzun metin reddedilir', () => {
   const errs = validate(specFor('story', 'klinik-not'), { label: 'x', title: 'a'.repeat(200), lead: 'b', items: ['1', '2', '3'] });
   assert.equal(errs.length, 1);
 });
+
+test('eklenen görsel: gönderide ayrı kare, story\'de imzanın üstünde', async () => {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="800" height="600" fill="#8aa"/></svg>';
+  const image = 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
+  const post = JSON.parse(await fs.readFile('test/fixtures/post-klinik-not.json', 'utf8'));
+  const r = await render({ kind: 'post', series: 'klinik-not', number: 3, content: { ...post, image_caption: 'Örnek' }, profile, image }, out, 'img-post');
+  assert.equal(r.files.length, 5);
+  assert.deepEqual(r.overflow, []);
+  const story = { label: 'Safra kesesi', title: 'Safra taşı *ne zaman* ameliyat?', lead: 'Ağrı yapan taşta ameliyat önerilir.', items: ['Ağrı varsa ameliyat.', 'Sessiz taş izlenebilir.', '**Ateş** varsa acile.'] };
+  const s = await render({ kind: 'story', series: 'klinik-not', number: 3, content: { ...story, image_caption: 'Örnek' }, profile, image }, out, 'img-story');
+  assert.deepEqual(s.overflow, []);
+  assert.deepEqual(validate(specFor('story', 'klinik-not', { image: true }), { ...story, image_caption: '', image_warning: '' }), []);
+});

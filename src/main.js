@@ -96,6 +96,8 @@ function draftText(d) {
   } else if (c.ref_problem) {
     t += `\n\n⚠️ <b>Kaynak doğrulanamadı</b>: ${tg.escHtml(c.ref_problem)}${c.source ? `\nGörselde: <i>${tg.escHtml(c.source)}</i> — lütfen kontrol edin.` : '\nGörsel kaynaksız hazırlandı. "Başka konudan hazırla" ya da "şu kılavuza dayan: …" yazabilirsiniz.'}`;
   } else if (c.source) t += `\n\n⚠️ Kaynak: <i>${tg.escHtml(c.source)}</i> — lütfen doğrulayın.`;
+  if (d.image) t += `\n\n🖼 Eklediğiniz görsel ${d.kind === 'post' ? '2. karede' : 'story\'de'} yer alıyor${c.image_caption ? ` (alt yazı: <i>${tg.escHtml(c.image_caption)}</i>)` : ''}. Kaldırmak için "görseli kaldır" yazın.`;
+  if (c.image_warning) t += `\n⚠️ <b>Görselle ilgili uyarı:</b> ${tg.escHtml(c.image_warning)}`;
   if (d.overflow?.length) t += `\n\n⚠️ Metin görsele tam sığmamış olabilir: ${tg.escHtml(d.overflow.join(', '))}`;
   t += `\n\n✏️ Düzeltme için <b>✏️ Düzeltme iste</b> düğmesine basın ya da bu mesajı yanıtlayıp yazın (ör. "3. maddeyi daha sade yaz").`;
   return t;
@@ -116,11 +118,20 @@ async function loadArticle(ref) {
   return { type: 'text', text, url: ref.url };
 }
 
+// Hekimin Telegram'dan eklediği görsel (depoya kaydedilmez; her çizimde Telegram'dan alınır).
+async function loadImage(ref) {
+  if (!ref) return undefined;
+  const buf = await tg.downloadFile(ref.fileId);
+  const mediaType = buf[0] === 0x89 ? 'image/png' : buf.slice(8, 12).toString() === 'WEBP' ? 'image/webp' : 'image/jpeg';
+  return { base64: buf.toString('base64'), mediaType };
+}
+
 async function buildAndSend(d, feedback, { keepContent = false } = {}) {
   const history = d.series === 'genel-cerrahi-notlari'
     ? liveDrafts().filter((x) => x.id !== d.id && x.article?.fileId && x.article.fileId === d.article?.fileId).map((x) => x.topic)
     : usedTopics();
-  const args = { kind: d.kind, series: d.series, topic: d.topic, history, feedback, previous: feedback ? d.content : undefined, profile, article: keepContent ? undefined : await loadArticle(d.article) };
+  const image = await loadImage(d.image);
+  const args = { kind: d.kind, series: d.series, topic: d.topic, history, feedback, previous: feedback ? d.content : undefined, profile, article: keepContent ? undefined : await loadArticle(d.article), image };
   // Özel gün story'si sabit metindir; yapay zekâ kullanılmaz.
   const g = d.series === 'ozel-gun' && SPECIAL.find((x) => String(x.tarih) === d.date.slice(5));
   let content = g
@@ -131,10 +142,11 @@ async function buildAndSend(d, feedback, { keepContent = false } = {}) {
   const dir = path.join(ROOT, 'drafts', d.id);
   const oldFiles = d.images || [];
   d.version = (d.version || 0) + 1;
-  let out = await render({ kind: d.kind, series: d.series, number: d.number, content, profile: renderProfile }, dir, `v${d.version}`);
-  if (out.overflow.length && generator.shorten && !keepContent) {
+  let out = await render({ kind: d.kind, series: d.series, number: d.number, content, profile: renderProfile, image: image && `data:${image.mediaType};base64,${image.base64}` }, dir, `v${d.version}`);
+  // Taşma varsa metin kısaltılır (görsel eklenmişse iki deneme).
+  for (let i = 0; i < (image ? 2 : 1) && out.overflow.length && generator.shorten && !keepContent; i++) {
     content = await generator.shorten({ ...args, previous: content }, out.overflow);
-    out = await render({ kind: d.kind, series: d.series, number: d.number, content, profile: renderProfile }, dir, `v${d.version}`);
+    out = await render({ kind: d.kind, series: d.series, number: d.number, content, profile: renderProfile, image: image && `data:${image.mediaType};base64,${image.base64}` }, dir, `v${d.version}`);
   }
   for (const f of oldFiles) await fs.rm(path.join(ROOT, f), { force: true });
   d.content = content;
@@ -261,7 +273,9 @@ const HELP = `Komutlar:
 
 📄 Diğer makaleler: PDF ya da bağlantı gönderin; Literatürden gönderisi hazırlanır. Story isterseniz mesaja "story" yazın.
 
-Taslaktaki düğmelerle onaylayabilir, yeniden ürettirebilir veya iptal edebilirsiniz. Taslak mesajını yanıtlayarak "onayla" ya da "iptal" de yazabilirsiniz; "hepsini onayla" bekleyen tüm taslakları onaylar. Düzeltme için taslak mesajını yanıtlayıp isteğinizi yazın.`;
+Taslaktaki düğmelerle onaylayabilir, yeniden ürettirebilir veya iptal edebilirsiniz. Taslak mesajını yanıtlayarak "onayla" ya da "iptal" de yazabilirsiniz; "hepsini onayla" bekleyen tüm taslakları onaylar. Düzeltme için taslak mesajını yanıtlayıp isteğinizi yazın.
+
+🖼 Görsel eklemek için taslak mesajını yanıtlayarak fotoğraf gönderin (açıklamasına isteğinizi yazabilirsiniz). Story'de metnin altına, gönderide kapaktan sonraki kareye yerleşir. "görseli kaldır" yazarak çıkarabilirsiniz.`;
 
 function statusText() {
   const list = (st) => drafts().filter((d) => d.status === st).map((d) => `• ${headline(d)} — ${d.topic} (${trDate(pubDate(d))})`).join('\n') || '—';
@@ -303,10 +317,17 @@ const RETOPIC = /(başka|farklı|yeni)\s+(bir\s+)?konu|konuyu\s+değiştir|konu\
 const APPROVE_TEXT = /^\s*(onayla|onaylıyorum|onay|tamam|evet|yayınla|ok)\s*[.!]*\s*$/i;
 const CANCEL_TEXT = /^\s*(iptal|iptal et|vazgeç|yayınlama)\s*[.!]*\s*$/i;
 
+const REMOVE_IMAGE = /(g[öo]rsel|foto[ğg]raf|resim)(i|ı)?\s*(kald[ıi]r|[çc][ıi]kar|sil)/i;
+
 async function revise(d, text) {
   // Düğme yerine yazıyla onay / iptal
   if (APPROVE_TEXT.test(text)) return handleCallback({ id: null, data: `ok:${d.id}` });
   if (CANCEL_TEXT.test(text)) return handleCallback({ id: null, data: `no:${d.id}` });
+  if (REMOVE_IMAGE.test(text) && d.image) {
+    d.image = undefined;
+    await tg.send('🖼 Görsel kaldırılıyor, taslak yeniden hazırlanıyor…');
+    return buildAndSend(d, text);
+  }
   if (RETOPIC.test(text) && d.series === 'genel-cerrahi-notlari') {
     await tg.send(`🔀 Aynı PDF'ten farklı bir başlık hazırlanıyor…`);
     return buildAndSend(d, `Bu PDF'ten tamamen farklı bir konu/alt başlık seçin ("${d.topic}" olmasın). ${text}`);
@@ -322,6 +343,7 @@ async function revise(d, text) {
     d.topic = topic;
     d.requested = requested;
     d.article = undefined;
+    d.image = undefined; // görsel eski konuya aitti
     d.content = undefined;
     await tg.send(`🔀 Konu değiştiriliyor: “${tg.escHtml(old)}” yerine “${tg.escHtml(topic || 'yeni bir konu')}” hazırlanıyor…`);
     return buildAndSend(d);
@@ -346,11 +368,32 @@ async function postponeToday() {
   return tg.send(`⏸ Tamam, bugün paylaşım yapılmayacak; takvim bir gün ileri kaydırıldı.${list ? `\n\n${trDay(tomorrow)}, saat ${PUBLISH_HOUR}:00'e kaydırılanlar:\n${list}` : ''}${published ? `\n\nℹ️ Bugün daha önce yayınlanmış ${published} içerik etkilenmez.` : ''}\n\nSıradaki story taslağı: ${trDay(state.story.next)}\nSıradaki gönderi taslağı: ${trDay(state.post.next)}`);
 }
 
+const imageGroups = new Set();
+async function addImage(m, photo, text) {
+  const pending = drafts().filter((d) => d.status === 'pending');
+  const replyTo = m.reply_to_message?.message_id;
+  const d = (replyTo && pending.find((x) => [x.tgMessageId, ...(x.photoIds || []), ...(x.promptIds || [])].includes(replyTo)))
+    || (pending.length === 1 ? pending[0] : null);
+  if (!d) return tg.send(pending.length ? '🖼 Görseli hangi taslağa ekleyeyim? Lütfen ilgili taslağın mesajını <b>yanıtlayarak</b> gönderin.' : '🖼 Şu an onay bekleyen bir taslak yok. Görseli, taslak geldiğinde o mesajı yanıtlayarak gönderin.');
+  if (m.media_group_id) {
+    if (imageGroups.has(m.media_group_id)) return; // her taslağa tek görsel
+    imageGroups.add(m.media_group_id);
+    await tg.send('ℹ️ Her taslağa tek görsel eklenebiliyor; gönderdiklerinizden ilki kullanılacak.');
+  }
+  if (photo.file_size > 20 * 1024 * 1024) return tg.send('⚠️ Görsel 20 MB\'tan büyük; daha küçük bir görsel gönderin.');
+  d.image = { fileId: photo.file_id };
+  await tg.send(`🖼 Görsel “${tg.escHtml(d.topic)}” taslağına ekleniyor…`);
+  return buildAndSend(d, text || 'Hekim bir görsel ekledi; görseli içeriğe uygun şekilde yerleştirin ve metni buna göre düzenleyin.');
+}
+
 async function handleMessage(m) {
   const text = (m.text || m.caption || '').trim();
   if (!m.document && POSTPONE_TEXT.test(text)) return postponeToday();
   // Makale: PDF dosyası ya da bağlantı. Mesajda "story" geçerse story, yoksa gönderi hazırlanır.
   const kindFor = () => (/story/i.test(text) ? 'story' : 'post');
+  // Görsel: taslağa eklenir (taslak mesajını yanıtlayarak ya da tek bekleyen taslak varken).
+  const photo = m.photo?.at(-1) || (m.document?.mime_type?.startsWith('image/') ? m.document : null);
+  if (photo) return addImage(m, photo, text);
   if (m.document) {
     if (m.document.mime_type !== 'application/pdf') return tg.send('Yalnızca PDF dosyaları kabul ediliyor.');
     const file = { fileId: m.document.file_id, name: m.document.file_name };
