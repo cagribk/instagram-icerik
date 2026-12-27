@@ -1,5 +1,5 @@
 {
-  "tgOffset": 862035766,
+  "tgOffset": 862035767,
   "story": {
     "next": "2026-12-28",
     "seriesIdx": 3
@@ -441,7 +441,7 @@
         "fileId": "BQACAgQAAxkBAAMzayghPnir4rV-ZtRkPWlmtcTM7ykAAukmAAJyZEBRCU5UwCuhZbk9BA",
         "name": "Abdülkadir BEDİRLİ II.pdf"
       },
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-27T05:31:27.402Z",
       "number": 2,
       "version": 2,
@@ -462,7 +462,8 @@
       "photoIds": [
         150
       ],
-      "tgMessageId": 151
+      "tgMessageId": 151,
+      "approvedAt": "2026-12-27T08:46:09.112Z"
     }
   },
   "skipped": [
