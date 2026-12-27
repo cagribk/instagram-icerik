@@ -271,9 +271,7 @@
         ]
       },
       "overflow": [],
-      "images": [
-        "drafts/2026-12-24-story/v1-1.jpg"
-      ],
+      "images": [],
       "photoIds": [
         112
       ],
@@ -431,6 +429,40 @@
       "approvedAt": "2026-12-26T08:57:46.536Z",
       "mediaId": "18000089208023568",
       "publishedAt": "2026-12-26T17:20:53.509Z"
+    },
+    "2026-12-27-story": {
+      "id": "2026-12-27-story",
+      "kind": "story",
+      "series": "genel-cerrahi-notlari",
+      "date": "2026-12-27",
+      "topic": "Akut mezenter iskemi",
+      "requested": false,
+      "article": {
+        "fileId": "BQACAgQAAxkBAAMzayghPnir4rV-ZtRkPWlmtcTM7ykAAukmAAJyZEBRCU5UwCuhZbk9BA",
+        "name": "Abdülkadir BEDİRLİ II.pdf"
+      },
+      "status": "pending",
+      "createdAt": "2026-12-27T05:31:27.402Z",
+      "number": 2,
+      "version": 1,
+      "content": {
+        "label": "Akut mezenter iskemi",
+        "title": "Akut mezenter iskemiyi *erken* tanımak",
+        "items": [
+          "En tipik bulgu: **pain out of proportion**. Muayene bulguları hafifken hasta çok şiddetli karın ağrısı tarif eder.",
+          "Mukozal dökülme **ilk 3 saatte**, tam kat intestinal enfarktüs **6 saat içinde** gelişir. Etiyolojiden bağımsızdır.",
+          "Bağırsak sesleri önce hiperaktif, enfarktüste **mezar sessizliği**. Geç bulgular: distansiyon, peritonit, kanlı gaita."
+        ],
+        "tip": "**AF + şiddetli karın ağrısı + hafif muayene = AMİ'yi düşün.** Emboli olgularının %95'inde kardiyak hastalık öyküsü vardır."
+      },
+      "overflow": [],
+      "images": [
+        "drafts/2026-12-27-story/v1-1.jpg"
+      ],
+      "photoIds": [
+        146
+      ],
+      "tgMessageId": 147
     }
   },
   "skipped": [
@@ -450,7 +482,7 @@
       "name": "Abdülkadir BEDİRLİ II.pdf",
       "uniqueId": "AgAD6SYAAnJkQFE",
       "addedAt": "2026-12-20",
-      "uses": 0
+      "uses": 1
     },
     {
       "fileId": "BQACAgQAAxkBAAM0ayghPgedA8cshRfWetUlponMse4AAuomAAJyZEBRjHcruAlUzTM9BA",
@@ -727,8 +759,8 @@
     }
   ],
   "extra": {
-    "next": "2026-12-27",
-    "idx": 2
+    "next": "2026-12-29",
+    "idx": 3
   },
   "libraryMode": null,
   "rerender": [],
