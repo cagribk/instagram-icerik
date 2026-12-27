@@ -1,5 +1,5 @@
 {
-  "tgOffset": 862035765,
+  "tgOffset": 862035766,
   "story": {
     "next": "2026-12-28",
     "seriesIdx": 3
@@ -444,25 +444,25 @@
       "status": "pending",
       "createdAt": "2026-12-27T05:31:27.402Z",
       "number": 2,
-      "version": 1,
+      "version": 2,
       "content": {
         "label": "Akut mezenter iskemi",
         "title": "Akut mezenter iskemiyi *erken* tanımak",
         "items": [
-          "En tipik bulgu: **pain out of proportion**. Muayene bulguları hafifken hasta çok şiddetli karın ağrısı tarif eder.",
-          "Mukozal dökülme **ilk 3 saatte**, tam kat intestinal enfarktüs **6 saat içinde** gelişir. Etiyolojiden bağımsızdır.",
-          "Bağırsak sesleri önce hiperaktif, enfarktüste **mezar sessizliği**. Geç bulgular: distansiyon, peritonit, kanlı gaita."
+          "Klasik erken bulgu: **pain out of proportion**. Fizik muayene bulgularıyla orantısız şiddette karın ağrısı görülür.",
+          "Hasar **mukozadan** başlar. Tam arteriyel tıkanıklıkta **6 saat içinde** kalıcı hasar olabilir; süre etiyoloji ve kollaterale bağlı.",
+          "İleri dönemde bağırsak sesleri azalır/kaybolur (**mezar sessizliği**). Distansiyon ve **peritonit = bağırsak nekrozu şüphesi**."
         ],
-        "tip": "**AF + şiddetli karın ağrısı + hafif muayene = AMİ'yi düşün.** Emboli olgularının %95'inde kardiyak hastalık öyküsü vardır."
+        "tip": "**AF + şiddetli karın ağrısı + silik muayene = AMİ'yi düşün!** Normal laktat tanıyı dışlamaz; şüphede hızla BT anjiyografi."
       },
       "overflow": [],
       "images": [
-        "drafts/2026-12-27-story/v1-1.jpg"
+        "drafts/2026-12-27-story/v2-1.jpg"
       ],
       "photoIds": [
-        146
+        150
       ],
-      "tgMessageId": 147
+      "tgMessageId": 151
     }
   },
   "skipped": [
