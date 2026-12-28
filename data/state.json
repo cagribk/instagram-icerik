@@ -1,8 +1,8 @@
 {
   "tgOffset": 862035767,
   "story": {
-    "next": "2026-12-28",
-    "seriesIdx": 3
+    "next": "2026-12-30",
+    "seriesIdx": 2
   },
   "post": {
     "next": "2026-12-29",
@@ -315,9 +315,7 @@
         "source": "Neel ve ark., JAMA Surg, 2026"
       },
       "overflow": [],
-      "images": [
-        "drafts/2026-12-25-story/v1-1.jpg"
-      ],
+      "images": [],
       "photoIds": [
         120
       ],
@@ -466,6 +464,56 @@
       "approvedAt": "2026-12-27T08:46:09.112Z",
       "mediaId": "17925589185553277",
       "publishedAt": "2026-12-27T17:20:46.328Z"
+    },
+    "2026-12-28-story": {
+      "id": "2026-12-28-story",
+      "kind": "story",
+      "series": "literaturden",
+      "date": "2026-12-28",
+      "topic": "Laparoskopik Cerrahi (Kapalı Ameliyat)",
+      "requested": false,
+      "status": "pending",
+      "createdAt": "2026-12-28T05:38:21.590Z",
+      "number": 3,
+      "version": 1,
+      "content": {
+        "label": "Hamilelikte Kapalı Ameliyat",
+        "title": "Hamilelikte *kapalı ameliyat* mümkün mü?",
+        "lead": "SAGES kılavuzuna göre laparoskopi, gerektiğinde **gebeliğin her döneminde** güvenle uygulanabilir.",
+        "facts": [
+          {
+            "value": "3",
+            "unit": "dönem",
+            "text": "Gebeliğin üç trimesterinde (üç aylık dönem) uygulanabilir"
+          },
+          {
+            "value": "10-15",
+            "unit": "mmHg",
+            "text": "Önerilen karın içi gaz basıncı aralığı"
+          }
+        ],
+        "warn": "Ameliyat kararı ve zamanlaması, cerrah ile kadın doğum uzmanının ortak değerlendirmesiyle verilir.",
+        "source": "Pearl JP ve ark., Surg Endosc, 2017 · doi:10.1007/s00464-017-5637-3",
+        "ref": {
+          "title": "Guidelines for the use of laparoscopy during pregnancy",
+          "doi": "10.1007/s00464-017-5637-3",
+          "year": "2017"
+        },
+        "ref_verified": {
+          "title": "SAGES guidelines for the use of laparoscopy during pregnancy",
+          "doi": "10.1007/s00464-017-5637-3",
+          "pmid": "",
+          "db": "Crossref"
+        }
+      },
+      "overflow": [],
+      "images": [
+        "drafts/2026-12-28-story/v1-1.jpg"
+      ],
+      "photoIds": [
+        155
+      ],
+      "tgMessageId": 156
     }
   },
   "skipped": [
