@@ -1,5 +1,5 @@
 {
-  "tgOffset": 862035767,
+  "tgOffset": 862035768,
   "story": {
     "next": "2026-12-30",
     "seriesIdx": 2
@@ -475,27 +475,27 @@
       "status": "pending",
       "createdAt": "2026-12-28T05:38:21.590Z",
       "number": 3,
-      "version": 1,
+      "version": 2,
       "content": {
         "label": "Hamilelikte Kapalı Ameliyat",
         "title": "Hamilelikte *kapalı ameliyat* mümkün mü?",
-        "lead": "SAGES kılavuzuna göre laparoskopi, gerektiğinde **gebeliğin her döneminde** güvenle uygulanabilir.",
+        "lead": "SAGES kılavuzuna göre laparoskopi, tıbbi gereklilik halinde **gebeliğin her döneminde** güvenle uygulanabilir.",
         "facts": [
           {
             "value": "3",
-            "unit": "dönem",
-            "text": "Gebeliğin üç trimesterinde (üç aylık dönem) uygulanabilir"
+            "unit": "trim.",
+            "text": "Gerektiğinde gebeliğin her üç döneminde de uygulanabilir."
           },
           {
-            "value": "10-15",
-            "unit": "mmHg",
-            "text": "Önerilen karın içi gaz basıncı aralığı"
+            "value": "?",
+            "unit": "",
+            "text": "Beklemeli mi? Gerekliyse hayır; planlı olan doğumdan sonra."
           }
         ],
-        "warn": "Ameliyat kararı ve zamanlaması, cerrah ile kadın doğum uzmanının ortak değerlendirmesiyle verilir.",
+        "warn": "Karar ve zamanlama; cerrah, kadın doğum uzmanı ve anestezi uzmanının ortak değerlendirmesiyle belirlenir.",
         "source": "Pearl JP ve ark., Surg Endosc, 2017 · doi:10.1007/s00464-017-5637-3",
         "ref": {
-          "title": "Guidelines for the use of laparoscopy during pregnancy",
+          "title": "SAGES guidelines for the use of laparoscopy during pregnancy",
           "doi": "10.1007/s00464-017-5637-3",
           "year": "2017"
         },
@@ -508,12 +508,12 @@
       },
       "overflow": [],
       "images": [
-        "drafts/2026-12-28-story/v1-1.jpg"
+        "drafts/2026-12-28-story/v2-1.jpg"
       ],
       "photoIds": [
-        155
+        159
       ],
-      "tgMessageId": 156
+      "tgMessageId": 160
     }
   },
   "skipped": [
