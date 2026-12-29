@@ -262,7 +262,7 @@ async function runExtra() {
 
 const HELP = `Komutlar:
 /durum — bekleyen ve onaylı içerikler
-/konu <konu> — sıradaki içeriğin konusunu belirler
+/konu &lt;konu&gt; — sıradaki içeriğin konusunu belirler
 /story — hemen ek bir story taslağı hazırlar
 /gonderi — hemen ek bir gönderi taslağı hazırlar
 /ertele — bugün paylaşım yapılmaz, takvim bir gün kayar ("bugün paylaşma" yazmanız da yeterli)
@@ -293,7 +293,8 @@ async function handleCallback(q) {
     const when = now ? 'birkaç dakika içinde' : `${trDay(pubDate(d))}, saat ${PUBLISH_HOUR}:00'de`;
     await tg.answerCallback(q.id, 'Onaylandı');
     await tg.editText(d.tgMessageId, `✅ <b>Onaylandı</b> — ${tg.escHtml(headline(d))}\nKonu: ${tg.escHtml(d.topic)}\nYayın: ${when}.`);
-    await tg.send(`✅ Tamam, onaylandı: <b>${tg.escHtml(headline(d))}</b>\nKonu: ${tg.escHtml(d.topic)}\n📅 Instagram'da ${when} yayınlanacak.`);
+    const ack = await tg.send(`✅ Tamam, onaylandı: <b>${tg.escHtml(headline(d))}</b>\nKonu: ${tg.escHtml(d.topic)}\n📅 Instagram'da ${when} yayınlanacak.`);
+    (d.promptIds ??= []).push(ack.message_id); // bu mesaja yanıt verilirse de bu taslak kastedilir
   } else if (action === 'no') {
     d.status = 'cancelled';
     await tg.answerCallback(q.id, 'İptal edildi');
@@ -354,18 +355,35 @@ async function revise(d, text) {
 
 // "Bugün paylaşma": bugünkü yayınlar ve tüm takvim bir gün ileri kayar.
 const POSTPONE_TEXT = /^\s*\/ertele\b|bug[üu]n(k[üu]|[üu])?\s+(de\s+|da\s+)?(hi[çc]\s*bir\s+[şs]ey\s+)?(payla[şs](ma(?!k)|[ıi]m\s+yapma(?!k))|yay[ıi]nlama(?!k)|ertele|olmas[ıi]n)/i;
-async function postponeToday() {
+// Yalnızca bir türü erteleme: "gönderi paylaşma", "story'yi paylaşmayalım" gibi.
+const KIND_NEG = {
+  post: /(g[öo]nderi|post)[a-zçğıöşü']*\s+(de\s+|da\s+)?(bug[üu]n\s+)?(payla[şs](ma(?!k)|[ıi]m\s+yapma(?!k))|yay[ıi]nlama(?!k)|ertele|olmas[ıi]n)/i,
+  story: /(story|hikaye)[a-zçğıöşü']*\s+(de\s+|da\s+)?(bug[üu]n\s+)?(payla[şs](ma(?!k)|[ıi]m\s+yapma(?!k))|yay[ıi]nla(ma(?!k))|ertele|olmas[ıi]n)/i,
+};
+const kindOf = (d) => (d.kind === 'post' ? 'post' : 'story');
+
+// Bugünkü yayınları bir gün erteler. kinds: ['story'], ['post'] ya da ikisi. Story ertelenince ek seriler de kayar.
+async function postponeToday(kinds = ['story', 'post'], only) {
   const tomorrow = addDays(today, 1);
-  if (state.postponed === today) return tg.send(`ℹ️ Bugün zaten ertelendi. Yayınlar ${trDay(tomorrow)} günü kaldığımız yerden devam edecek.`);
-  const moved = drafts().filter((d) => ['pending', 'approved'].includes(d.status) && d.date <= today);
+  if (state.postponed === today) state.postponed = { date: today, kinds: ['story', 'post'] }; // eski biçim
+  const done = state.postponed?.date === today ? state.postponed.kinds : [];
+  const todo = kinds.filter((k) => !done.includes(k));
+  if (!todo.length) return tg.send(`ℹ️ Bugün zaten ertelendi. Yayınlar ${trDay(tomorrow)} günü kaldığımız yerden devam edecek.`);
+  const moved = only ? [only] : drafts().filter((d) => ['pending', 'approved'].includes(d.status) && d.date <= today && todo.includes(kindOf(d)));
   for (const d of moved) d.date = tomorrow;
-  for (const k of ['story', 'post', 'extra']) state[k].next = addDays(state[k].next < today ? today : state[k].next, 1);
-  if (state.awaiting?.date === today) state.awaiting = { ...state.awaiting, date: tomorrow, reminded: false };
-  state.postponed = today;
+  const shift = (k) => { state[k].next = addDays(state[k].next < today ? today : state[k].next, 1); };
+  if (todo.includes('post')) shift('post');
+  if (todo.includes('story')) {
+    shift('story'); shift('extra');
+    if (state.awaiting?.date === today) state.awaiting = { ...state.awaiting, date: tomorrow, reminded: false };
+  }
+  state.postponed = { date: today, kinds: [...done, ...todo] };
   await save(state);
+  const what = todo.length === 2 ? 'bugün paylaşım yapılmayacak' : `bugün ${todo[0] === 'post' ? 'gönderi' : 'story'} paylaşılmayacak`;
   const list = moved.map((d) => `• ${tg.escHtml(headline(d))} — ${tg.escHtml(d.topic)} (${d.status === 'approved' ? 'onaylı' : 'onay bekliyor'})`).join('\n');
+  const staying = drafts().filter((d) => d.status === 'approved' && d.date === today);
   const published = drafts().filter((d) => d.status === 'published' && d.publishedAt?.startsWith(today)).length;
-  return tg.send(`⏸ Tamam, bugün paylaşım yapılmayacak; takvim bir gün ileri kaydırıldı.${list ? `\n\n${trDay(tomorrow)}, saat ${PUBLISH_HOUR}:00'e kaydırılanlar:\n${list}` : ''}${published ? `\n\nℹ️ Bugün daha önce yayınlanmış ${published} içerik etkilenmez.` : ''}\n\nSıradaki story taslağı: ${trDay(state.story.next)}\nSıradaki gönderi taslağı: ${trDay(state.post.next)}`);
+  return tg.send(`⏸ Tamam, ${what}; takvimi bir gün ileri kaydırdım.${list ? `\n\n${trDay(tomorrow)}, saat ${PUBLISH_HOUR}:00'e kaydırılanlar:\n${list}` : ''}${staying.length ? `\n\nBugün ${PUBLISH_HOUR}:00'de yine yayınlanacaklar:\n${staying.map((d) => `• ${tg.escHtml(headline(d))} — ${tg.escHtml(d.topic)}`).join('\n')}` : ''}${published ? `\n\nℹ️ Bugün daha önce yayınlanmış ${published} içerik etkilenmez.` : ''}\n\nSıradaki story taslağı: ${trDay(state.story.next)}\nSıradaki gönderi taslağı: ${trDay(state.post.next)}`);
 }
 
 const imageGroups = new Set();
@@ -388,7 +406,17 @@ async function addImage(m, photo, text) {
 
 async function handleMessage(m) {
   const text = (m.text || m.caption || '').trim();
-  if (!m.document && POSTPONE_TEXT.test(text)) return postponeToday();
+  if (!m.document && !m.photo) {
+    const negKinds = Object.keys(KIND_NEG).filter((k) => KIND_NEG[k].test(text));
+    if (negKinds.length || POSTPONE_TEXT.test(text)) {
+      // Belirli bir taslağın mesajına yanıt verilip "bunu bugün paylaşmayalım" denirse yalnızca o ertelenir.
+      const replyTo = m.reply_to_message?.message_id;
+      const target = replyTo && drafts().find((d) => ['pending', 'approved'].includes(d.status) && d.date <= today
+        && [d.tgMessageId, ...(d.photoIds || []), ...(d.promptIds || [])].includes(replyTo));
+      if (target && !negKinds.length) return postponeToday([kindOf(target)], target);
+      return postponeToday(negKinds.length ? negKinds : ['story', 'post']);
+    }
+  }
   // Makale: PDF dosyası ya da bağlantı. Mesajda "story" geçerse story, yoksa gönderi hazırlanır.
   const kindFor = () => (/story/i.test(text) ? 'story' : 'post');
   // Görsel: taslağa eklenir (taslak mesajını yanıtlayarak ya da tek bekleyen taslak varken).

@@ -940,5 +940,10 @@
   "rerender": [],
   "netFails": 0,
   "awaiting": null,
-  "postponed": "2026-12-29"
+  "postponed": {
+    "date": "2026-12-29",
+    "kinds": [
+      "post"
+    ]
+  }
 }
