@@ -605,7 +605,7 @@
         "fileId": "BQACAgQAAxkBAAOsazNdUvkZqeb3XsTBT0JTqjI9JNgAAoYjAALgzqBR07PS0djlf1g9BA",
         "name": "jamasurgery_abdelgadir_2026_oi_260086_1796763179.52662.pdf"
       },
-      "status": "approved",
+      "status": "published",
       "createdAt": "2026-12-29T07:48:59.318Z",
       "number": 2,
       "version": 1,
@@ -636,7 +636,9 @@
         180
       ],
       "tgMessageId": 181,
-      "approvedAt": "2026-12-29T10:26:52.316Z"
+      "approvedAt": "2026-12-29T10:26:52.316Z",
+      "mediaId": "18123081698615753",
+      "publishedAt": "2026-12-29T17:34:35.162Z"
     }
   },
   "skipped": [
