@@ -1,5 +1,5 @@
 {
-  "tgOffset": 862035769,
+  "tgOffset": 862035771,
   "story": {
     "next": "2026-12-30",
     "seriesIdx": 2
@@ -533,9 +533,9 @@
       "status": "pending",
       "createdAt": "2026-12-29T06:27:32.185Z",
       "number": 3,
-      "version": 1,
+      "version": 2,
       "content": {
-        "label": "Sık Sorulanlar · Karaciğer",
+        "label": "Karaciğer Cerrahisi",
         "cover_title": "Kapalı karaciğer ameliyatından sonra *iyileşme* nasıl olur?",
         "cover_lead": "Hastanede ilk günler, evde süreç ve dikkat edilmesi gereken işaretler.",
         "slides": [
@@ -543,29 +543,29 @@
             "heading": "Hastanede *ilk günler*",
             "style": "numbered",
             "points": [
-              "Genellikle ameliyatın **ertesi günü** yürümeye başlanır.",
-              "Sıvı ve hafif gıdalarla **erken beslenmeye** geçilir.",
-              "Küçük kesiler sayesinde ağrı çoğu zaman **daha azdır**; ilaçla kontrol edilir.",
-              "Taburculuk süresi **işlemin büyüklüğüne** göre değişir."
+              "Genel durumunuz uygunsa **ameliyat günü veya ertesi gün** yürümeye başlanır.",
+              "Erken dönemde **ağızdan beslenmeye** başlanır ve tolere edildikçe normal beslenmeye geçilir.",
+              "Küçük kesiler sayesinde ağrı çoğu zaman **daha azdır**.",
+              "Taburculuk süresi **ameliyatın kapsamına** ve iyileşme sürecine göre değişir."
             ],
-            "box": "Omuz ağrısı olabilir: Karına verilen gaza bağlı sık görülür ve genellikle birkaç günde geçer."
+            "box": "Gaza bağlı omuz ağrısı sık görülür; genellikle birkaç günde geçer."
           },
           {
             "heading": "Evde *iyileşme* süreci",
             "style": "check",
             "points": [
-              "Günlük **yürüyüşe** devam edin; ağır kaldırmak için cerrahınızın önerdiği süreyi bekleyin.",
-              "Hafif günlük işlere çoğu zaman **birkaç hafta** içinde dönülür.",
-              "Karaciğer kalan dokudan **yenilenir**; kontroller ve tahliller bu süreci izler.",
-              "Doktorunuza danışmadan **ilaç veya bitkisel ürün** kullanmayın, alkolden uzak durun."
+              "Her gün **yürüyün**; ağır kaldırmak için cerrahınızın önerisini bekleyin.",
+              "Hafif işlere çoğu zaman **birkaç hafta** içinde dönülür.",
+              "Kalan karaciğer zamanla büyüyerek kaybı **büyük ölçüde telafi** edebilir; kontrollerle izlenir.",
+              "Danışmadan **ilaç ya da bitkisel ürün** kullanmayın; alkolden uzak durun."
             ],
-            "box": "Ateş, artan karın ağrısı, sararma, nefes darlığı veya yarada akıntı varsa hemen başvurun."
+            "box": "Ateş, artan karın ağrısı, sarılık, yara akıntısında doktora başvurun. Nefes darlığı, göğüs ağrısında 112’yi arayın."
           }
         ],
-        "summary": "Erken hareket ve düzenli kontrol, *iyileşmenin* temelidir.",
+        "summary": "Erken hareket, yeterli beslenme ve düzenli kontrol *iyileşmenin* temelidir.",
         "cta": "Bu notu **kaydedin**; ihtiyacı olanla **paylaşın**.",
         "source": "",
-        "caption": "Kapalı (laparoskopik) karaciğer ameliyatı planlanan kişilerin sık sorduğu bir soru var: Ameliyattan sonra beni neler bekliyor? 🩺\n\nUygun hastalarda kapalı yöntem; küçük kesiler, genellikle daha az ağrı ve daha erken hareket imkânı sunar. Yine de iyileşme süresi; yapılan işlemin büyüklüğüne, karaciğerin genel durumuna ve kişinin sağlığına göre değişir.\n\nKaraciğer, kalan dokudan kendini yenileyebilen bir organdır. Bu süreç düzenli kontroller ve tahlillerle takip edilir. Ateş, artan karın ağrısı, ciltte ya da gözlerde sararma, nefes darlığı veya yarada akıntı gibi belirtilerde vakit kaybetmeden sağlık kuruluşuna başvurmak gerekir. ⚠️\n\nBilgilendirme: Bu içerik genel bilgi amaçlıdır; tanı ve tedavi yerine geçmez. Size özel değerlendirme için hekiminize danışın.",
+        "caption": "Kapalı (laparoskopik) karaciğer ameliyatı planlanan kişilerin sık sorduğu bir soru var: Ameliyattan sonra beni neler bekliyor? 🩺\n\nUygun hastalarda kapalı yöntem; küçük kesiler, genellikle daha az ağrı ve daha erken hareket imkânı sunar. Yine de iyileşme süresi; ameliyatın kapsamına, karaciğerin genel durumuna ve kişinin sağlığına göre değişir.\n\nKaraciğerin geride kalan kısmı zamanla büyüyerek kaybedilen hacmi büyük ölçüde telafi edebilir. Bu süreç düzenli kontrollerle takip edilir. Ateş, artan karın ağrısı, sarılık veya yarada akıntı olması durumunda hemen doktorunuza başvurun. Ani nefes darlığı veya göğüs ağrısında 112’yi arayın. ⚠️\n\nBilgilendirme: Bu içerik genel bilgi amaçlıdır; tanı ve tedavi yerine geçmez. Size özel değerlendirme için hekiminize danışın.",
         "hashtags": [
           "#karaciğercerrahisi",
           "#laparoskopikcerrahi",
@@ -576,20 +576,65 @@
           "#sıksorulanlar"
         ]
       },
-      "overflow": [],
+      "overflow": [
+        "kare 2: içerik 36px taşıyor"
+      ],
       "images": [
-        "drafts/2026-12-29-post-2/v1-1.jpg",
-        "drafts/2026-12-29-post-2/v1-2.jpg",
-        "drafts/2026-12-29-post-2/v1-3.jpg",
-        "drafts/2026-12-29-post-2/v1-4.jpg"
+        "drafts/2026-12-29-post-2/v2-1.jpg",
+        "drafts/2026-12-29-post-2/v2-2.jpg",
+        "drafts/2026-12-29-post-2/v2-3.jpg",
+        "drafts/2026-12-29-post-2/v2-4.jpg"
       ],
       "photoIds": [
-        165,
-        166,
-        167,
-        168
+        174,
+        175,
+        176,
+        177
       ],
-      "tgMessageId": 169
+      "tgMessageId": 178
+    },
+    "2026-12-29-story": {
+      "id": "2026-12-29-story",
+      "kind": "story",
+      "series": "son-makaleler",
+      "date": "2026-12-29",
+      "topic": "Obezite cerrahisi · Kohort",
+      "requested": false,
+      "article": {
+        "fileId": "BQACAgQAAxkBAAOsazNdUvkZqeb3XsTBT0JTqjI9JNgAAoYjAALgzqBR07PS0djlf1g9BA",
+        "name": "jamasurgery_abdelgadir_2026_oi_260086_1796763179.52662.pdf"
+      },
+      "status": "pending",
+      "createdAt": "2026-12-29T07:48:59.318Z",
+      "number": 2,
+      "version": 1,
+      "content": {
+        "label": "Obezite cerrahisi · Kohort",
+        "title": "Obezite cerrahisi *kanser* riskini azaltır mı?",
+        "lead": "Obezite ve diyabeti olan 27.083 erişkinde, ameliyat olanlarda **obeziteyle ilişkili kanser riski daha düşük** bulundu.",
+        "facts": [
+          {
+            "value": "%2,1",
+            "unit": "",
+            "text": "Ameliyat olanlarda 5 yılda kanser görülme oranı"
+          },
+          {
+            "value": "%3,2",
+            "unit": "",
+            "text": "Ameliyat olmayanlarda 5 yılda kanser görülme oranı"
+          }
+        ],
+        "warn": "Gözlemsel çalışma; neden-sonuç kanıtlamaz. Tek sağlık sistemi, ameliyatlı grupta az olay (36).",
+        "source": "Abdelgadir ve ark., JAMA Surg, 2026"
+      },
+      "overflow": [],
+      "images": [
+        "drafts/2026-12-29-story/v1-1.jpg"
+      ],
+      "photoIds": [
+        180
+      ],
+      "tgMessageId": 181
     }
   },
   "skipped": [
@@ -892,9 +937,5 @@
   "libraryMode": null,
   "rerender": [],
   "netFails": 0,
-  "awaiting": {
-    "series": "son-makaleler",
-    "date": "2026-12-29",
-    "reminded": false
-  }
+  "awaiting": null
 }
