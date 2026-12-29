@@ -1,7 +1,7 @@
 {
   "tgOffset": 862035775,
   "story": {
-    "next": "2026-12-31",
+    "next": "2026-12-30",
     "seriesIdx": 2
   },
   "post": {
@@ -598,7 +598,7 @@
       "id": "2026-12-29-story",
       "kind": "story",
       "series": "son-makaleler",
-      "date": "2026-12-30",
+      "date": "2026-12-29",
       "topic": "Obezite cerrahisi · Kohort",
       "requested": false,
       "article": {
@@ -933,7 +933,7 @@
     }
   ],
   "extra": {
-    "next": "2027-01-01",
+    "next": "2026-12-31",
     "idx": 4
   },
   "libraryMode": null,
