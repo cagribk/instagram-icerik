@@ -6,7 +6,7 @@
   },
   "post": {
     "next": "2026-12-29",
-    "seriesIdx": 1
+    "seriesIdx": 3
   },
   "topicQueue": [],
   "drafts": {
@@ -517,6 +517,18 @@
       "approvedAt": "2026-12-28T17:30:14.327Z",
       "mediaId": "17966646228081470",
       "publishedAt": "2026-12-28T17:30:25.741Z"
+    },
+    "2026-12-29-post": {
+      "id": "2026-12-29-post",
+      "kind": "post",
+      "series": "sik-sorulanlar",
+      "date": "2026-12-29",
+      "topic": "Metabolik Cerrahi (Tip 2 Diyabet Cerrahisi)",
+      "requested": false,
+      "status": "failed",
+      "createdAt": "2026-12-29T05:03:17.733Z",
+      "number": 3,
+      "error": "İçerik kurallara uygun üretilemedi: label: 34 karakter, en fazla 30 olmalı; slides[1].box: 130 karakter, en fazla 120 olmalı; summary: 95 karakter, en fazla 80 olmalı"
     }
   },
   "skipped": [
