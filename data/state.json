@@ -1,11 +1,11 @@
 {
-  "tgOffset": 862035773,
+  "tgOffset": 862035774,
   "story": {
-    "next": "2026-12-30",
+    "next": "2026-12-31",
     "seriesIdx": 2
   },
   "post": {
-    "next": "2027-01-01",
+    "next": "2027-01-02",
     "seriesIdx": 3
   },
   "topicQueue": [],
@@ -527,7 +527,7 @@
       "id": "2026-12-29-post-2",
       "kind": "post",
       "series": "sik-sorulanlar",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "topic": "Laparoskopik Karaciğer Cerrahisi",
       "requested": false,
       "status": "approved",
@@ -598,7 +598,7 @@
       "id": "2026-12-29-story",
       "kind": "story",
       "series": "son-makaleler",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "topic": "Obezite cerrahisi · Kohort",
       "requested": false,
       "article": {
@@ -933,11 +933,12 @@
     }
   ],
   "extra": {
-    "next": "2026-12-31",
+    "next": "2027-01-01",
     "idx": 4
   },
   "libraryMode": null,
   "rerender": [],
   "netFails": 0,
-  "awaiting": null
+  "awaiting": null,
+  "postponed": "2026-12-29"
 }
