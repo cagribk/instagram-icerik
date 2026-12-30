@@ -1,8 +1,8 @@
 {
   "tgOffset": 862035775,
   "story": {
-    "next": "2026-12-30",
-    "seriesIdx": 2
+    "next": "2027-01-01",
+    "seriesIdx": 1
   },
   "post": {
     "next": "2027-01-02",
@@ -447,9 +447,7 @@
         "tip": "**AF + şiddetli karın ağrısı + silik muayene = AMİ'yi düşün!** Normal laktat tanıyı dışlamaz; şüphede hızla BT anjiyografi."
       },
       "overflow": [],
-      "images": [
-        "drafts/2026-12-27-story/v2-1.jpg"
-      ],
+      "images": [],
       "photoIds": [
         150
       ],
@@ -639,6 +637,36 @@
       "approvedAt": "2026-12-29T10:26:52.316Z",
       "mediaId": "18123081698615753",
       "publishedAt": "2026-12-29T17:34:35.162Z"
+    },
+    "2026-12-30-story": {
+      "id": "2026-12-30-story",
+      "kind": "story",
+      "series": "klinik-not",
+      "date": "2026-12-30",
+      "topic": "Laparoskopik Pankreas Cerrahisi",
+      "requested": false,
+      "status": "pending",
+      "createdAt": "2026-12-30T05:45:41.367Z",
+      "number": 4,
+      "version": 1,
+      "content": {
+        "label": "Laparoskopik pankreas",
+        "title": "Pankreas ameliyatı sonrası *hangi belirtiler* önemli?",
+        "lead": "Kapalı yöntem iyileşmeyi kolaylaştırsa da evde bazı belirtiler hekime hızla başvurmayı gerektirir.",
+        "items": [
+          "**Ateş, titreme**, artan karın ağrısı ya da yarada kızarıklık ve akıntı; enfeksiyon veya sızıntı (pankreas fistülü) belirtisi olabilir.",
+          "**Ciltte ve gözde sararma**, koyu idrar, tekrarlayan kusma ya da beslenememe ameliyat ekibinize vakit kaybetmeden bildirilmelidir.",
+          "**Kusmukta veya drende kan**, siyah dışkı, nefes darlığı ve bacakta tek taraflı şişlik acil başvuru gerektirir."
+        ]
+      },
+      "overflow": [],
+      "images": [
+        "drafts/2026-12-30-story/v1-1.jpg"
+      ],
+      "photoIds": [
+        191
+      ],
+      "tgMessageId": 192
     }
   },
   "skipped": [
