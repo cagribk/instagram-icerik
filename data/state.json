@@ -528,7 +528,7 @@
       "date": "2026-12-30",
       "topic": "Laparoskopik Karaciğer Cerrahisi",
       "requested": false,
-      "status": "approved",
+      "status": "published",
       "createdAt": "2026-12-29T06:27:32.185Z",
       "number": 3,
       "version": 2,
@@ -590,7 +590,9 @@
         177
       ],
       "tgMessageId": 178,
-      "approvedAt": "2026-12-29T10:26:51.854Z"
+      "approvedAt": "2026-12-29T10:26:51.854Z",
+      "mediaId": "18102498890123988",
+      "publishedAt": "2026-12-30T17:22:24.545Z"
     },
     "2026-12-29-story": {
       "id": "2026-12-29-story",
@@ -645,7 +647,7 @@
       "date": "2026-12-30",
       "topic": "Pankreas Kanseri Cerrahisi",
       "requested": false,
-      "status": "approved",
+      "status": "published",
       "createdAt": "2026-12-30T05:45:41.367Z",
       "number": 4,
       "version": 2,
@@ -670,7 +672,9 @@
       "approvedAt": "2026-12-30T08:37:55.325Z",
       "promptIds": [
         198
-      ]
+      ],
+      "mediaId": "18025829849957334",
+      "publishedAt": "2026-12-30T17:22:34.866Z"
     }
   },
   "skipped": [
