@@ -1,5 +1,5 @@
 {
-  "tgOffset": 862035776,
+  "tgOffset": 862035777,
   "story": {
     "next": "2027-01-01",
     "seriesIdx": 1
@@ -645,7 +645,7 @@
       "date": "2026-12-30",
       "topic": "Pankreas Kanseri Cerrahisi",
       "requested": false,
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-30T05:45:41.367Z",
       "number": 4,
       "version": 2,
@@ -666,7 +666,11 @@
       "photoIds": [
         195
       ],
-      "tgMessageId": 196
+      "tgMessageId": 196,
+      "approvedAt": "2026-12-30T08:37:55.325Z",
+      "promptIds": [
+        198
+      ]
     }
   },
   "skipped": [
