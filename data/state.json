@@ -1,5 +1,5 @@
 {
-  "tgOffset": 862035775,
+  "tgOffset": 862035776,
   "story": {
     "next": "2027-01-01",
     "seriesIdx": 1
@@ -643,35 +643,36 @@
       "kind": "story",
       "series": "klinik-not",
       "date": "2026-12-30",
-      "topic": "Laparoskopik Pankreas Cerrahisi",
+      "topic": "Pankreas Kanseri Cerrahisi",
       "requested": false,
       "status": "pending",
       "createdAt": "2026-12-30T05:45:41.367Z",
       "number": 4,
-      "version": 1,
+      "version": 2,
       "content": {
-        "label": "Laparoskopik pankreas",
-        "title": "Pankreas ameliyatı sonrası *hangi belirtiler* önemli?",
-        "lead": "Kapalı yöntem iyileşmeyi kolaylaştırsa da evde bazı belirtiler hekime hızla başvurmayı gerektirir.",
+        "label": "Pankreas kanseri",
+        "title": "Ağrısız *sarılık* neden önemsenmeli?",
+        "lead": "Ağrısız sarılık pankreas başı tümörlerinin ilk işareti olabilir; gecikmeden değerlendirilmelidir.",
         "items": [
-          "**Ateş, titreme**, artan karın ağrısı ya da yarada kızarıklık ve akıntı; enfeksiyon veya sızıntı (pankreas fistülü) belirtisi olabilir.",
-          "**Ciltte ve gözde sararma**, koyu idrar, tekrarlayan kusma ya da beslenememe ameliyat ekibinize vakit kaybetmeden bildirilmelidir.",
-          "**Kusmukta veya drende kan**, siyah dışkı, nefes darlığı ve bacakta tek taraflı şişlik acil başvuru gerektirir."
+          "Göz akı sararması, **koyu idrar** ve açık renkli dışkı hekime başvuru nedenidir; ateş ve titreme eşlik ederse acile gidin.",
+          "Açıklanamayan kilo kaybı, **50 yaş sonrası yeni başlayan diyabet** ve sırta vuran karın ağrısı da araştırılması gereken işaretlerdir.",
+          "Erken tanı ameliyat şansını artırır; tümör çıkarılabilir durumdaysa cerrahi, çoğunlukla **kemoterapiyle birlikte** tedavinin temelidir."
         ]
       },
       "overflow": [],
       "images": [
-        "drafts/2026-12-30-story/v1-1.jpg"
+        "drafts/2026-12-30-story/v2-1.jpg"
       ],
       "photoIds": [
-        191
+        195
       ],
-      "tgMessageId": 192
+      "tgMessageId": 196
     }
   },
   "skipped": [
     "klinik-not|Safra kesesi taşı ve ne zaman ameliyat gerektiği",
-    "literaturden|Ameliyat öncesi açlık süreleri (güncel anestezi kılavuzları)"
+    "literaturden|Ameliyat öncesi açlık süreleri (güncel anestezi kılavuzları)",
+    "klinik-not|Laparoskopik Pankreas Cerrahisi"
   ],
   "library": [
     {
