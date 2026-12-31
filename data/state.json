@@ -1,5 +1,5 @@
 {
-  "tgOffset": 862035777,
+  "tgOffset": 862035778,
   "story": {
     "next": "2027-01-01",
     "seriesIdx": 1
@@ -681,7 +681,7 @@
       "date": "2026-12-31",
       "topic": "Yeni yılınız kutlu olsun",
       "requested": false,
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2026-12-31T05:24:37.024Z",
       "number": 1,
       "version": 1,
@@ -698,7 +698,11 @@
       "photoIds": [
         201
       ],
-      "tgMessageId": 202
+      "tgMessageId": 202,
+      "approvedAt": "2026-12-31T10:53:02.859Z",
+      "promptIds": [
+        204
+      ]
     }
   },
   "skipped": [
