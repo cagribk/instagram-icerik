@@ -498,9 +498,7 @@
         }
       },
       "overflow": [],
-      "images": [
-        "drafts/2026-12-28-story/v2-1.jpg"
-      ],
+      "images": [],
       "photoIds": [
         159
       ],
@@ -675,6 +673,32 @@
       ],
       "mediaId": "18025829849957334",
       "publishedAt": "2026-12-30T17:22:34.866Z"
+    },
+    "2026-12-31-story": {
+      "id": "2026-12-31-story",
+      "kind": "story",
+      "series": "ozel-gun",
+      "date": "2026-12-31",
+      "topic": "Yeni yılınız kutlu olsun",
+      "requested": false,
+      "status": "pending",
+      "createdAt": "2026-12-31T05:24:37.024Z",
+      "number": 1,
+      "version": 1,
+      "content": {
+        "label": "2027",
+        "title": "Yeni yılınız *kutlu olsun*",
+        "message": "",
+        "wish": ""
+      },
+      "overflow": [],
+      "images": [
+        "drafts/2026-12-31-story/v1-1.jpg"
+      ],
+      "photoIds": [
+        201
+      ],
+      "tgMessageId": 202
     }
   },
   "skipped": [
@@ -972,7 +996,7 @@
     }
   ],
   "extra": {
-    "next": "2026-12-31",
+    "next": "2027-01-01",
     "idx": 4
   },
   "libraryMode": null,
