@@ -681,7 +681,7 @@
       "date": "2026-12-31",
       "topic": "Yeni yılınız kutlu olsun",
       "requested": false,
-      "status": "approved",
+      "status": "published",
       "createdAt": "2026-12-31T05:24:37.024Z",
       "number": 1,
       "version": 1,
@@ -702,7 +702,9 @@
       "approvedAt": "2026-12-31T10:53:02.859Z",
       "promptIds": [
         204
-      ]
+      ],
+      "mediaId": "18080403191772261",
+      "publishedAt": "2026-12-31T17:23:05.794Z"
     }
   },
   "skipped": [
