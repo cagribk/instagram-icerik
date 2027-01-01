@@ -1,5 +1,5 @@
 {
-  "tgOffset": 862035780,
+  "tgOffset": 862035781,
   "story": {
     "next": "2027-01-03",
     "seriesIdx": 3
@@ -711,7 +711,7 @@
       "date": "2027-01-01",
       "topic": "Safra Kesesi Taşı Tedavisi",
       "requested": false,
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2027-01-01T05:42:11.461Z",
       "number": 4,
       "version": 3,
@@ -732,7 +732,11 @@
       "photoIds": [
         214
       ],
-      "tgMessageId": 215
+      "tgMessageId": 215,
+      "approvedAt": "2027-01-01T16:40:26.114Z",
+      "promptIds": [
+        217
+      ]
     }
   },
   "skipped": [
