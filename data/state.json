@@ -1,8 +1,8 @@
 {
   "tgOffset": 862035778,
   "story": {
-    "next": "2027-01-01",
-    "seriesIdx": 1
+    "next": "2027-01-03",
+    "seriesIdx": 3
   },
   "post": {
     "next": "2027-01-02",
@@ -627,9 +627,7 @@
         "source": "Abdelgadir ve ark., JAMA Surg, 2026"
       },
       "overflow": [],
-      "images": [
-        "drafts/2026-12-29-story/v1-1.jpg"
-      ],
+      "images": [],
       "photoIds": [
         180
       ],
@@ -705,6 +703,36 @@
       ],
       "mediaId": "18080403191772261",
       "publishedAt": "2026-12-31T17:23:05.794Z"
+    },
+    "2027-01-01-story": {
+      "id": "2027-01-01-story",
+      "kind": "story",
+      "series": "sik-sorulanlar",
+      "date": "2027-01-01",
+      "topic": "Safra Kesesi Taşı Tedavisi",
+      "requested": false,
+      "status": "pending",
+      "createdAt": "2027-01-01T05:42:11.461Z",
+      "number": 4,
+      "version": 1,
+      "content": {
+        "label": "Safra Kesesi Taşı",
+        "title_light": "Belirti vermeyen safra taşı",
+        "title_bold": "ameliyat gerektirir mi?",
+        "answer_kind": "depends",
+        "answer": "Çoğu zaman gerekmez.",
+        "body": "Tesadüfen bulunan ve şikâyet yapmayan taşlarda genellikle **izlem yeterlidir**. Bazı özel durumlarda ameliyat önerilebilir. Karar muayene ve görüntülemeye göre verilir.",
+        "alert_title": "Ne zaman acil?",
+        "alert_text": "**Sağ üst karında şiddetli ağrı**, ateş, gözlerde sararma veya koyu idrar olursa acile başvurun."
+      },
+      "overflow": [],
+      "images": [
+        "drafts/2027-01-01-story/v1-1.jpg"
+      ],
+      "photoIds": [
+        206
+      ],
+      "tgMessageId": 207
     }
   },
   "skipped": [
@@ -1002,7 +1030,7 @@
     }
   ],
   "extra": {
-    "next": "2027-01-01",
+    "next": "2027-01-02",
     "idx": 4
   },
   "libraryMode": null,
