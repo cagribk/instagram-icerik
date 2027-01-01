@@ -1,5 +1,5 @@
 {
-  "tgOffset": 862035778,
+  "tgOffset": 862035779,
   "story": {
     "next": "2027-01-03",
     "seriesIdx": 3
@@ -714,25 +714,25 @@
       "status": "pending",
       "createdAt": "2027-01-01T05:42:11.461Z",
       "number": 4,
-      "version": 1,
+      "version": 2,
       "content": {
         "label": "Safra Kesesi Taşı",
-        "title_light": "Belirti vermeyen safra taşı",
-        "title_bold": "ameliyat gerektirir mi?",
+        "title_light": "Belirti vermeyen safra kesesi",
+        "title_bold": "taşı ameliyat gerektirir mi?",
         "answer_kind": "depends",
         "answer": "Çoğu zaman gerekmez.",
-        "body": "Tesadüfen bulunan ve şikâyet yapmayan taşlarda genellikle **izlem yeterlidir**. Bazı özel durumlarda ameliyat önerilebilir. Karar muayene ve görüntülemeye göre verilir.",
+        "body": "Tesadüfen bulunan, şikâyetsiz taşlarda genellikle **izlem yeterlidir**. Ameliyat düşünülebilir: >3 cm taş, ≥1 cm polip, porselen kese, taşla dolu kese, şüpheli duvar kalınlığı. Karar kişiye özeldir.",
         "alert_title": "Ne zaman acil?",
-        "alert_text": "**Sağ üst karında şiddetli ağrı**, ateş, gözlerde sararma veya koyu idrar olursa acile başvurun."
+        "alert_text": "Sağ üst karında şiddetli veya geçmeyen ağrı, ateş, gözlerde sararma ya da koyu idrar olursa acile başvurun."
       },
       "overflow": [],
       "images": [
-        "drafts/2027-01-01-story/v1-1.jpg"
+        "drafts/2027-01-01-story/v2-1.jpg"
       ],
       "photoIds": [
-        206
+        210
       ],
-      "tgMessageId": 207
+      "tgMessageId": 211
     }
   },
   "skipped": [
