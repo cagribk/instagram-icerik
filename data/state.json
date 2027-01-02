@@ -1,5 +1,5 @@
 {
-  "tgOffset": 862035781,
+  "tgOffset": 862035783,
   "story": {
     "next": "2027-01-03",
     "seriesIdx": 3
@@ -743,37 +743,39 @@
       "status": "pending",
       "createdAt": "2027-01-02T05:12:38.167Z",
       "number": 4,
-      "version": 1,
+      "version": 2,
       "content": {
-        "label": "Literatürden",
-        "cover_title": "İleri evre mide kanserinde *kapalı ameliyat* güvenli mi?",
-        "cover_lead": "1.056 hastalı randomize bir çalışma 3 yıllık yanıt verdi.",
+        "label": "CLASS-01 · JAMA 2019",
+        "cover_title": "Lokal ileri mide kanserinde *kapalı ameliyat* güvenli mi?",
+        "cover_lead": "1.056 hastanın katıldığı çok merkezli, randomize çalışmanın 3 yıllık sonuçları.",
         "slides": [
           {
-            "heading": "Çalışma *ne yaptı*?",
+            "heading": "Çalışma *nasıl* yapıldı?",
             "style": "numbered",
             "points": [
-              "CLASS-01: **1.056 hasta** kurayla iki gruba ayrıldı.",
-              "Tümörler **lokal ileri evre** idi (uzak organa yayılmamış).",
-              "Midenin alt kısmı ve lenf bezleri **kapalı** ya da **açık** yöntemle alındı."
+              "Çin'de **14 merkezde** toplam **1.056 hasta** rastgele iki gruba ayrıldı.",
+              "Hastalar, uzak metastazı olmayan **lokal ileri evre** mide kanseri tanısıyla alındı.",
+              "**Kapalı** ve **açık** distal gastrektomi (midenin alt kısmının çıkarılması) karşılaştırıldı.",
+              "**D2 lenf bezi temizliği** yapıldı; ameliyatları **deneyimli cerrahlar** yaptı."
             ],
             "box": ""
           },
           {
-            "heading": "*3 yıl* sonra ne bulundu?",
+            "heading": "*3 yıl* sonra sonuçlar nasıldı?",
             "style": "check",
             "points": [
-              "Hastalıksız yaşam: **%76,5** (kapalı), **%77,8** (açık).",
-              "Sağkalım ve nüks (geri dönme) oranları benzerdi.",
-              "Kapalı yöntem **geri kalmadı**; cerrahlar deneyimliydi."
+              "Hastalıksız sağkalım: Kapalı **%76,5** · Açık **%77,8**",
+              "Genel sağkalım: Kapalı **%83,1** · Açık **%85,2**",
+              "Nüks (tekrarlama): Kapalı **%18,8** · Açık **%16,5**",
+              "Kapalı cerrahi, hastalıksız sağkalımda açıktan **geri kalmadı**."
             ],
-            "box": "Yöntem, muayeneye göre kişiye özel seçilir."
+            "box": "Yöntem; tümörün evresi, yerleşimi ve hastanın genel durumuna göre belirlenir."
           }
         ],
-        "summary": "Deneyimli ellerde kapalı ameliyat, açıktan *geri kalmadı*.",
+        "summary": "Uygun hastada deneyimli ellerde kapalı cerrahi *açıkla benzer* sonuç verebilir.",
         "cta": "Bu notu **kaydedin**; ihtiyacı olanla **paylaşın**.",
         "source": "Yu J ve ark., JAMA, 2019 · doi:10.1001/jama.2019.5359",
-        "caption": "Kapalı (laparoskopik) mide kanseri ameliyatı erken evrede güvenli kabul ediliyor. Peki tümör daha ilerlemişse? 🔬\n\nCLASS-01 çalışmasında lokal ileri evre mide kanseri olan 1.056 hasta kurayla kapalı ya da açık ameliyata ayrıldı. Üç yılda hastalıksız yaşam, sağkalım ve nüks oranları benzerdi.\n\nYine de en uygun yöntem; tümörün evresi, yeri ve genel sağlık durumuna göre belirlenir.\n\nYutma güçlüğü, kanlı kusma, siyah dışkı veya açıklanamayan kilo kaybında gecikmeden hekime başvurun. 🩺\n\nBilgilendirme: Bu içerik genel bilgi amaçlıdır; tanı ve tedavi yerine geçmez.",
+        "caption": "Kapalı (laparoskopik) mide kanseri ameliyatı erken evrede güvenli kabul ediliyor. Peki tümör daha ilerlemişse, kanser kontrolü açısından da güvenli mi? 🔬\n\nCLASS-01 çalışmasında Çin'de 14 merkezde, uzak metastazı olmayan lokal ileri evre mide kanseri tanılı 1.056 hasta rastgele kapalı ya da açık distal gastrektomi ve D2 lenf bezi temizliğine ayrıldı. Üç yılda hastalıksız sağkalım, genel sağkalım ve nüks oranları benzerdi; kapalı cerrahi açık cerrahiden geri kalmadı.\n\nUygun hastalarda, deneyimli cerrahlar tarafından uygulanan kapalı mide kanseri ameliyatı, açık cerrahiyle benzer onkolojik sonuçlar sağlayabilir. Yöntem; tümörün evresi, yerleşimi ve hastanın genel durumuna göre belirlenir.\n\nYutma güçlüğü, kanlı kusma, siyah dışkı veya açıklanamayan kilo kaybında gecikmeden hekime başvurun. 🩺\n\nBilgilendirme: Bu içerik genel bilgi amaçlıdır; tanı ve tedavi yerine geçmez.",
         "hashtags": [
           "#midekanseri",
           "#laparoskopikcerrahi",
@@ -797,18 +799,18 @@
       },
       "overflow": [],
       "images": [
-        "drafts/2027-01-02-post/v1-1.jpg",
-        "drafts/2027-01-02-post/v1-2.jpg",
-        "drafts/2027-01-02-post/v1-3.jpg",
-        "drafts/2027-01-02-post/v1-4.jpg"
+        "drafts/2027-01-02-post/v2-1.jpg",
+        "drafts/2027-01-02-post/v2-2.jpg",
+        "drafts/2027-01-02-post/v2-3.jpg",
+        "drafts/2027-01-02-post/v2-4.jpg"
       ],
       "photoIds": [
-        219,
-        220,
-        221,
-        222
+        230,
+        231,
+        232,
+        233
       ],
-      "tgMessageId": 223
+      "tgMessageId": 234
     },
     "2027-01-02-story": {
       "id": "2027-01-02-story",
@@ -824,7 +826,7 @@
       "status": "pending",
       "createdAt": "2027-01-02T05:13:54.771Z",
       "number": 3,
-      "version": 1,
+      "version": 2,
       "content": {
         "label": "Kolon obstrüksiyonu",
         "title": "Obstrüksiyonda neden *çekum* delinir?",
