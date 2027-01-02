@@ -320,7 +320,17 @@ const CANCEL_TEXT = /^\s*(iptal|iptal et|vazgeç|yayınlama)\s*[.!]*\s*$/i;
 
 const REMOVE_IMAGE = /(g[öo]rsel|foto[ğg]raf|resim)(i|ı)?\s*(kald[ıi]r|[çc][ıi]kar|sil)/i;
 
+// Anthropic hesabında kredi bitince: onay ve yayın sürer, yapay zekâ gerektiren işler kredi gelince yapılır.
+const isCreditError = (e) => /credit balance is too low|billing/i.test(e?.message || '');
+async function creditNotice(extra = '') {
+  if (state.creditNotice === today) { if (extra) await tg.send(extra); return; }
+  state.creditNotice = today;
+  await tg.send(`⚠️ <b>Yapay zekâ hesabındaki kredi bitti.</b> Yeni taslak ve düzeltmeler, kredi yüklenene kadar hazırlanamıyor. Onaylar ve yayınlar çalışmaya devam ediyor.\n\nKredi yüklemek için: <b>console.anthropic.com</b> → Settings → Billing → "Buy credits". İsterseniz aynı sayfadan "auto-reload" (otomatik yükleme) açabilirsiniz.${extra ? `\n\n${extra}` : ''}`);
+}
+let revising = null; // hata olursa isteği kaybetmemek için
+
 async function revise(d, text) {
+  revising = { d, text };
   // Düğme yerine yazıyla onay / iptal
   if (APPROVE_TEXT.test(text)) return handleCallback({ id: null, data: `ok:${d.id}` });
   if (CANCEL_TEXT.test(text)) return handleCallback({ id: null, data: `no:${d.id}` });
@@ -519,7 +529,15 @@ async function processUpdates() {
       else if (u.message) await handleMessage(u.message);
     } catch (e) {
       console.error(e);
-      await tg.send(`⚠️ İşlem sırasında hata: ${tg.escHtml(e.message)}`);
+      if (isCreditError(e)) {
+        const r = revising;
+        if (r && r.d.status === 'pending') {
+          r.d.retry = { feedback: r.d.content ? r.text : null };
+          await creditNotice(`📝 “${tg.escHtml(r.d.topic)}” için düzeltme isteğiniz kaydedildi; kredi yüklenince kendiliğinden uygulanıp yeni taslak gönderilecek.`);
+        } else await creditNotice();
+      } else await tg.send(`⚠️ İşlem sırasında hata: ${tg.escHtml(e.message)}`);
+    } finally {
+      revising = null;
     }
     await save(state);
   }
@@ -611,21 +629,35 @@ try {
   } else {
     const day = hour >= 8; // gece taslak ve hatırlatma gönderilmez
     // Tasarım değişikliğinden sonra bekleyen taslakları aynı metinle yeniden çizer.
-    for (const id of state.rerender || []) {
-      const d = state.drafts[id];
-      if (d?.status === 'pending' && d.content) await buildAndSend(d, undefined, { keepContent: true });
-    }
-    if (state.rerender?.length) { state.rerender = []; await save(state); }
-    if (day) await runSpecial();
-    for (const kind of ['story', 'post']) {
-      if (day && kind === 'story' && specialToday() && today >= state.story.next) state.story.next = addDays(today, 1); // özel günde seri story'si ertesi güne kayar
-      if (day && today >= state[kind].next) {
-        await createDraft(kind); // Hata olursa takvim ilerlemez, sonraki çalışmada tekrar denenir.
-        state[kind].next = addDays(today, INTERVAL[kind]);
+    // Yapay zekâ gerektiren işler: kredi biterse atlanır, onay ve yayın yine çalışır.
+    try {
+      // Kredi bittiği için bekleyen düzeltmeler
+      for (const d of drafts().filter((x) => x.status === 'pending' && x.retry)) {
+        const fb = d.retry.feedback || undefined;
+        await buildAndSend(d, fb);
+        delete d.retry;
         await save(state);
       }
+      for (const id of state.rerender || []) {
+        const d = state.drafts[id];
+        if (d?.status === 'pending' && d.content) await buildAndSend(d, undefined, { keepContent: true });
+      }
+      if (state.rerender?.length) { state.rerender = []; await save(state); }
+      if (day) await runSpecial();
+      for (const kind of ['story', 'post']) {
+        if (day && kind === 'story' && specialToday() && today >= state.story.next) state.story.next = addDays(today, 1); // özel günde seri story'si ertesi güne kayar
+        if (day && today >= state[kind].next) {
+          await createDraft(kind); // Hata olursa takvim ilerlemez, sonraki çalışmada tekrar denenir.
+          state[kind].next = addDays(today, INTERVAL[kind]);
+          await save(state);
+        }
+      }
+      if (day) await runExtra();
+    } catch (e) {
+      if (!isCreditError(e)) throw e;
+      console.error(e.message);
+      await creditNotice();
     }
-    if (day) await runExtra();
     await maintainInstagram();
     await publishDue();
     await cleanup();
@@ -636,7 +668,9 @@ try {
   // Geçici ağ hatası (Telegram/Instagram'a o an ulaşılamadı): sonraki çalışmada kendiliğinden tekrar denenir.
   // Üst üste 3 kez olursa bildirilir.
   const transient = e.message === 'fetch failed' || ['ETIMEDOUT', 'ECONNRESET', 'ENOTFOUND', 'EAI_AGAIN', 'UND_ERR_CONNECT_TIMEOUT'].includes(e.cause?.code) || e.name === 'TimeoutError';
-  if (transient) {
+  if (isCreditError(e)) {
+    await creditNotice().catch(() => {}); // günde bir kez bildirilir
+  } else if (transient) {
     state.netFails = (state.netFails || 0) + 1;
     if (state.netFails === 3) await tg.send('⚠️ Son üç çalışmada internet bağlantısı kurulamadı (Telegram/Instagram\'a ulaşılamadı). Sistem denemeye devam ediyor; sorun sürerse bildireceğim.').catch(() => {});
   } else {
