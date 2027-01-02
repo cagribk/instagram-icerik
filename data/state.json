@@ -1,5 +1,5 @@
 {
-  "tgOffset": 862035788,
+  "tgOffset": 862035789,
   "story": {
     "next": "2027-01-03",
     "seriesIdx": 3
@@ -827,7 +827,7 @@
         "fileId": "BQACAgQAAxkBAAM0ayghPgedA8cshRfWetUlponMse4AAuomAAJyZEBRjHcruAlUzTM9BA",
         "name": "Ahmet KARAMERCAN.pdf"
       },
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2027-01-02T05:13:54.771Z",
       "number": 3,
       "version": 4,
@@ -848,7 +848,11 @@
       "photoIds": [
         251
       ],
-      "tgMessageId": 252
+      "tgMessageId": 252,
+      "approvedAt": "2027-01-02T16:29:49.801Z",
+      "promptIds": [
+        254
+      ]
     }
   },
   "skipped": [
