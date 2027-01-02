@@ -5,8 +5,8 @@
     "seriesIdx": 3
   },
   "post": {
-    "next": "2027-01-02",
-    "seriesIdx": 3
+    "next": "2027-01-05",
+    "seriesIdx": 2
   },
   "topicQueue": [],
   "drafts": {
@@ -575,12 +575,7 @@
       "overflow": [
         "kare 2: içerik 36px taşıyor"
       ],
-      "images": [
-        "drafts/2026-12-29-post-2/v2-1.jpg",
-        "drafts/2026-12-29-post-2/v2-2.jpg",
-        "drafts/2026-12-29-post-2/v2-3.jpg",
-        "drafts/2026-12-29-post-2/v2-4.jpg"
-      ],
+      "images": [],
       "photoIds": [
         174,
         175,
@@ -658,9 +653,7 @@
         ]
       },
       "overflow": [],
-      "images": [
-        "drafts/2026-12-30-story/v2-1.jpg"
-      ],
+      "images": [],
       "photoIds": [
         195
       ],
@@ -739,6 +732,117 @@
       ],
       "mediaId": "17924204052603120",
       "publishedAt": "2027-01-01T17:22:40.064Z"
+    },
+    "2027-01-02-post": {
+      "id": "2027-01-02-post",
+      "kind": "post",
+      "series": "literaturden",
+      "date": "2027-01-02",
+      "topic": "Laparoskopik Mide Kanseri Cerrahisi",
+      "requested": false,
+      "status": "pending",
+      "createdAt": "2027-01-02T05:12:38.167Z",
+      "number": 4,
+      "version": 1,
+      "content": {
+        "label": "Literatürden",
+        "cover_title": "İleri evre mide kanserinde *kapalı ameliyat* güvenli mi?",
+        "cover_lead": "1.056 hastalı randomize bir çalışma 3 yıllık yanıt verdi.",
+        "slides": [
+          {
+            "heading": "Çalışma *ne yaptı*?",
+            "style": "numbered",
+            "points": [
+              "CLASS-01: **1.056 hasta** kurayla iki gruba ayrıldı.",
+              "Tümörler **lokal ileri evre** idi (uzak organa yayılmamış).",
+              "Midenin alt kısmı ve lenf bezleri **kapalı** ya da **açık** yöntemle alındı."
+            ],
+            "box": ""
+          },
+          {
+            "heading": "*3 yıl* sonra ne bulundu?",
+            "style": "check",
+            "points": [
+              "Hastalıksız yaşam: **%76,5** (kapalı), **%77,8** (açık).",
+              "Sağkalım ve nüks (geri dönme) oranları benzerdi.",
+              "Kapalı yöntem **geri kalmadı**; cerrahlar deneyimliydi."
+            ],
+            "box": "Yöntem, muayeneye göre kişiye özel seçilir."
+          }
+        ],
+        "summary": "Deneyimli ellerde kapalı ameliyat, açıktan *geri kalmadı*.",
+        "cta": "Bu notu **kaydedin**; ihtiyacı olanla **paylaşın**.",
+        "source": "Yu J ve ark., JAMA, 2019 · doi:10.1001/jama.2019.5359",
+        "caption": "Kapalı (laparoskopik) mide kanseri ameliyatı erken evrede güvenli kabul ediliyor. Peki tümör daha ilerlemişse? 🔬\n\nCLASS-01 çalışmasında lokal ileri evre mide kanseri olan 1.056 hasta kurayla kapalı ya da açık ameliyata ayrıldı. Üç yılda hastalıksız yaşam, sağkalım ve nüks oranları benzerdi.\n\nYine de en uygun yöntem; tümörün evresi, yeri ve genel sağlık durumuna göre belirlenir.\n\nYutma güçlüğü, kanlı kusma, siyah dışkı veya açıklanamayan kilo kaybında gecikmeden hekime başvurun. 🩺\n\nBilgilendirme: Bu içerik genel bilgi amaçlıdır; tanı ve tedavi yerine geçmez.",
+        "hashtags": [
+          "#midekanseri",
+          "#laparoskopikcerrahi",
+          "#kapalıameliyat",
+          "#gastrektomi",
+          "#genelcerrahi",
+          "#onkolojikcerrahi",
+          "#literatürden"
+        ],
+        "ref": {
+          "title": "Effect of Laparoscopic vs Open Distal Gastrectomy on 3-Year Disease-Free Survival in Patients With Locally Advanced Gastric Cancer: The CLASS-01 Randomized Clinical Trial",
+          "doi": "10.1001/jama.2019.5359",
+          "year": "2019"
+        },
+        "ref_verified": {
+          "title": "Effect of Laparoscopic vs Open Distal Gastrectomy on 3-Year Disease-Free Survival in Patients With Locally Advanced Gastric Cancer",
+          "doi": "10.1001/jama.2019.5359",
+          "pmid": "",
+          "db": "Crossref"
+        }
+      },
+      "overflow": [],
+      "images": [
+        "drafts/2027-01-02-post/v1-1.jpg",
+        "drafts/2027-01-02-post/v1-2.jpg",
+        "drafts/2027-01-02-post/v1-3.jpg",
+        "drafts/2027-01-02-post/v1-4.jpg"
+      ],
+      "photoIds": [
+        219,
+        220,
+        221,
+        222
+      ],
+      "tgMessageId": 223
+    },
+    "2027-01-02-story": {
+      "id": "2027-01-02-story",
+      "kind": "story",
+      "series": "genel-cerrahi-notlari",
+      "date": "2027-01-02",
+      "topic": "Kolon obstrüksiyonu",
+      "requested": false,
+      "article": {
+        "fileId": "BQACAgQAAxkBAAM0ayghPgedA8cshRfWetUlponMse4AAuomAAJyZEBRjHcruAlUzTM9BA",
+        "name": "Ahmet KARAMERCAN.pdf"
+      },
+      "status": "pending",
+      "createdAt": "2027-01-02T05:13:54.771Z",
+      "number": 3,
+      "version": 1,
+      "content": {
+        "label": "Kolon obstrüksiyonu",
+        "title": "Obstrüksiyonda neden *çekum* delinir?",
+        "items": [
+          "En sık neden: **kolorektal karsinom**.",
+          "Etiyoloji ve iskemi/perforasyon için **kontrastlı BT** öndedir.",
+          "**Kompetan ileoçekal valv** → kapalı segment oluşur, basınç hızla artar."
+        ],
+        "tip": "**Laplace:** En geniş çap **çekumda**. Gerilim, nekroz ve perforasyon riski en yüksek orada."
+      },
+      "overflow": [],
+      "images": [
+        "drafts/2027-01-02-story/v1-1.jpg"
+      ],
+      "photoIds": [
+        225
+      ],
+      "tgMessageId": 226
     }
   },
   "skipped": [
@@ -766,7 +870,7 @@
       "name": "Ahmet KARAMERCAN.pdf",
       "uniqueId": "AgAD6iYAAnJkQFE",
       "addedAt": "2026-12-20",
-      "uses": 0
+      "uses": 1
     },
     {
       "fileId": "BQACAgQAAxkBAAM1ayghPuOw2sJhRTXX3jm5-3T-tQ4AAusmAAJyZEBRvL5a4Dumg5I9BA",
@@ -1036,8 +1140,8 @@
     }
   ],
   "extra": {
-    "next": "2027-01-02",
-    "idx": 4
+    "next": "2027-01-04",
+    "idx": 5
   },
   "libraryMode": null,
   "rerender": [],
