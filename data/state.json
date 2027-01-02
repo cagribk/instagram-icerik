@@ -1,5 +1,5 @@
 {
-  "tgOffset": 862035783,
+  "tgOffset": 862035784,
   "story": {
     "next": "2027-01-03",
     "seriesIdx": 3
@@ -740,7 +740,7 @@
       "date": "2027-01-02",
       "topic": "Laparoskopik Mide Kanseri Cerrahisi",
       "requested": false,
-      "status": "pending",
+      "status": "approved",
       "createdAt": "2027-01-02T05:12:38.167Z",
       "number": 4,
       "version": 2,
@@ -810,7 +810,11 @@
         232,
         233
       ],
-      "tgMessageId": 234
+      "tgMessageId": 234,
+      "approvedAt": "2027-01-02T09:00:34.522Z",
+      "promptIds": [
+        238
+      ]
     },
     "2027-01-02-story": {
       "id": "2027-01-02-story",
