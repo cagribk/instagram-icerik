@@ -1,5 +1,5 @@
 {
-  "tgOffset": 862035784,
+  "tgOffset": 862035785,
   "story": {
     "next": "2027-01-03",
     "seriesIdx": 3
@@ -830,25 +830,25 @@
       "status": "pending",
       "createdAt": "2027-01-02T05:13:54.771Z",
       "number": 3,
-      "version": 2,
+      "version": 3,
       "content": {
         "label": "Kolon obstrüksiyonu",
         "title": "Obstrüksiyonda neden *çekum* delinir?",
         "items": [
-          "En sık neden: **kolorektal karsinom**.",
-          "Etiyoloji ve iskemi/perforasyon için **kontrastlı BT** öndedir.",
-          "**Kompetan ileoçekal valv** → kapalı segment oluşur, basınç hızla artar."
+          "Mekanik kolon obstrüksiyonunun en sık nedeni **kolorektal karsinom**dur.",
+          "İlk adım seviyeyi belirlemek ve **ince bağırsak–kolon ayrımı**dır. Etiyoloji ve iskemi/perforasyon için **kontrastlı BT** öndedir.",
+          "**Kompetan ileoçekal valv** varsa çekum ile tıkanıklık arası kapalı segment olur ve basınç hızla artar."
         ],
-        "tip": "**Laplace:** En geniş çap **çekumda**. Gerilim, nekroz ve perforasyon riski en yüksek orada."
+        "tip": "**Laplace Kanunu:** Gerilim en geniş çaplı yerde, yani **çekumda** en yüksektir. Bu da çekal nekroz ve perforasyon riski demektir."
       },
       "overflow": [],
       "images": [
-        "drafts/2027-01-02-story/v1-1.jpg"
+        "drafts/2027-01-02-story/v3-1.jpg"
       ],
       "photoIds": [
-        225
+        241
       ],
-      "tgMessageId": 226
+      "tgMessageId": 242
     }
   },
   "skipped": [
